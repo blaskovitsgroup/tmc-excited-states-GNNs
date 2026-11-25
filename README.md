@@ -1,7 +1,8 @@
 # Graph Neural Networks for Accelerated Prediction of Excited-State Properties in Transition-Metal Complexes
 
-Code, trained models, input data, and evaluation records for predicting excited-state
-properties of transition-metal complexes. The study compares nine configurations:
+This repository contains the code, model configurations and example structures
+for predicting excited-state properties of transition-metal complexes. Prediction
+also requires the [trained-model assets](#trained-model-assets). The study compares nine configurations:
 XGBoost; Connectivity Graph, u-NatQ, d-NatQ; SchNet, PaiNN; and PaiNN combined
 with each of the three graph representations.
 
@@ -37,13 +38,11 @@ and assume it is identical.
 All paths are relative to the downloaded package. No author-specific username,
 home directory, cluster account, or installation location is required.
 
-For the supplied handoff, open a terminal in the `GitHub` folder. After online
-publication, users can instead download the code below, replacing `OWNER/REPOSITORY`
-with the actual repository address:
+Clone the repository and open its directory.
 
 ```bash
-git clone https://github.com/OWNER/REPOSITORY.git
-cd REPOSITORY
+git clone https://github.com/blaskovitsgroup/tmc-excited-states-GNNs.git
+cd tmc-excited-states-GNNs
 ```
 
 Install Python 3.11 first if `python3.11 --version` is not available. Then run
@@ -102,10 +101,10 @@ dependencies for additional archived experiments; it is not needed for PaiNN.
 
 ### Trained-model assets
 
-The local handoff already contains the assets. For an online Git clone, the
-maintainer must supply separate download links; these have not yet been assigned.
-Extract the assets into the repository root without changing their directory names.
-The PaiNN application uses:
+The checkout includes the model manifest and example structures. Running the
+predictor also requires the five checkpoints; the self-test uses saved reference
+predictions. This README currently has no public download link for those files.
+If you have the study bundle, use the following layout relative to the repository root:
 
 - `manifests/final_ensemble_manifest.json`: ensemble members and checkpoint hashes.
 - `outputs/runs/painn_3d_seed*/best.pt`: the five selected checkpoints.
@@ -113,9 +112,8 @@ The PaiNN application uses:
   and ensemble-disagreement comparison.
 - `examples/ABAJOF.xyz`: the structure used by the self-test.
 
-The full handoff also contains data and results for retraining and analysis. These
-large files are excluded from ordinary Git commits. Only load model files obtained
-from the trusted project distribution.
+Retraining and analysis also require the corresponding data and run records from
+the study bundle.
 
 ## Use PaiNN
 
@@ -177,7 +175,8 @@ bash predictor_webapp/start_painn.sh --selftest
 
 This checks checkpoint hashes and compares the bundled example's PaiNN energies,
 oscillator strengths, and band-presence outputs against the stored predictions.
-To verify every file in the full handoff:
+With the full study bundle in place, check its contents against
+`publication/BUNDLE_MANIFEST.json`:
 
 ```bash
 .venv/bin/python tools/verify_bundle.py
