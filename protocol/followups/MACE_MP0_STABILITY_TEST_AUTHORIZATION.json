@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "authorized_utc": "2026-07-27T20:18:20.927520+00:00",
+  "git_commit_before_authorization_record": "8ff95c16f6938a52327086f908a0001e981684f3",
+  "status": "post_confirmatory_exploratory_evaluation_authorized",
+  "model_id": "mace_mp0_stable_finetune",
+  "ensemble_manifest_sha256": "f6f1a74fec3221a9e7449215181fc3e70397a8168d55668c81dfc3b3dcc1fb08",
+  "ensemble_manifest_content_sha256": "9a2563fd5146563c9a7521266d291e990d043581678876b2e11dae560f360bf9",
+  "data_fingerprint_sha256": "05d5da9c64f2c5d5eb025f34e5e11b637833ccb53d061531259ecf24ef998704",
+  "locked_test_ids_sha256": "0cfcf691d8403cf879840c7db97f6bb69d6ecf7df3c3e211f7be6b35c5b5a700",
+  "n_test_molecules": 7425,
+  "followup_protocol_sha256": "a4fe75aa9f7ec41c44a12417af41e051d7713bd92eb9a52eeb63bc89d88e7459",
+  "original_v2_test_was_already_unlocked": true,
+  "original_v2_unlock_utc": "2026-07-26T16:15:48.552835+00:00",
+  "original_v2_unlock_record_sha256": "095bcdce52353723e6e9bcd721981c7e88cfcff1c5999e531f35e44835c548a2",
+  "selection_completed_before_this_record": true,
+  "test_information_used_for_ensemble_selection": false,
+  "authorized_scope": "one post-confirmatory exploratory prediction and metric pass for the frozen five-seed MACE-MP-0 stability ensemble"
+}

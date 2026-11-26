@@ -1,0 +1,14 @@
+{
+  "status": "frozen_before_successful_baseline_calculation",
+  "created_utc": "2026-10-14T10:27:00Z",
+  "parent_protocol_sha256": "e1a01456912d889cbffeff7b1f50011146ab0ebec8e3c6cccb6b35f5881cd096",
+  "failed_job": "1700505",
+  "failed_execution": "trivial_baselines_20261014",
+  "reason": "Training table has one undefined state energy: YEJXOB, acetone S1. All other training energies and all training logf labels are finite. Validation energies/logf are complete. Initial runner rejected this before fitting constants or evaluating validation; no results directory was created. Original source/protocol/log are retained.",
+  "missing_training_state_energy": [{"id": "YEJXOB", "solvent": "acetone", "state": 1}],
+  "regression": "Keep all original training IDs; use existing finite-label masks for per-state means, as already specified. For solvent shifts require both environment labels at the same index; record paired counts and leave unsupported indices undefined.",
+  "training_average_spectrum": "Average only training complexes with finite energy and logf for every one of the30 states in that environment. Exclude YEJXOB only from acetone spectrum averaging, not gas-phase averaging, other labels, or any model training. Report complete counts59417gas/59416acetone and excluded IDs; never impute its missing energy or insert a zero-intensity S1. Uniform f is unchanged: all finite training raw-f labels in that environment, including valid YEJXOB oscillator strengths.",
+  "validation": "Still require complete30-state energy/logf labels for every validation spectrum; no validation selection or exclusions. No threshold/hyperparameter changes or selection based on prediction errors.",
+  "test_inference_authorized": false,
+  "held_domain_inference_authorized": false
+}

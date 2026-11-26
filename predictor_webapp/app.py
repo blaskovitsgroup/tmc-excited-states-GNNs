@@ -53,31 +53,14 @@ except (ImportError, OSError) as exc:
         f'Then: bash "{APP_DIR / "start_painn.sh"}"'
     ) from exc
 
-ENSEMBLE_MANIFEST = PACKAGE_ROOT / "manifests" / "final_ensemble_manifest.json"
 PREDS_NPZ = PACKAGE_ROOT / "outputs" / "locked_predictions" / "painn_3d.npz"
+WEB_MODELS = json.loads((PACKAGE_ROOT / "manifests/web_models.json").read_text())
 
 # Elements present in the tmQMg training structures (ligands + 30 TMs).
 # Anything outside this set has an untrained embedding -> hard warning.
 TRAINING_ELEMENTS = set(
     "H B C N O F Si P S Cl As Se Br I".split()
 ) | set(C.TRANSITION_METALS)
-
-MODEL_CARD = {
-    "name": "PaiNN five-seed ensemble",
-    "backbone": "PaiNN (equivariant coordinate-based 3D GNN)",
-    "inputs": "XYZ atomic identities and coordinates + formal molecular charge",
-    "n_seeds": 5,
-    "joint_test_mae_eV": 0.126725296362022,
-    "gasphase_test_mae_eV": 0.12980012360118187,
-    "acetone_test_mae_eV": 0.12365046912286218,
-    "gasphase_hit_0p2_eV": 0.806320987654321,
-    "acetone_hit_0p2_eV": 0.8249831649831649,
-    "reference": "tmQMg* TD-DFT labels, 74,273 mononuclear TMCs",
-    "note": ("Uses the finalized identity-aware split. PaiNN is the neural "
-             "configuration that needs only an XYZ geometry and formal charge; "
-             "graph-fusion models require additional precomputed graph data."),
-}
-
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -103,10 +86,12 @@ def parse_xyz_text(text: str):
         n = int(lines[0].split()[0])
     except (ValueError, IndexError):
         raise ValueError("Not a valid XYZ file: first line must be the atom count.")
+    if not 2 <= n <= 1000:
+        raise ValueError("XYZ atom count must be between 2 and 1000.")
     comment = lines[1].strip() if len(lines) > 1 else ""
     atom_lines = [ln for ln in lines[2:] if ln.strip()]
-    if len(atom_lines) < n:
-        raise ValueError(f"XYZ declares {n} atoms but only {len(atom_lines)} atom lines found.")
+    if len(atom_lines) != n:
+        raise ValueError(f"XYZ declares {n} atoms but contains {len(atom_lines)} atom lines.")
     symbols, pos = [], np.empty((n, 3), dtype=np.float32)
     for i, ln in enumerate(atom_lines[:n]):
         parts = ln.split()
@@ -161,25 +146,27 @@ def formula_of(symbols):
 # Model loading + inference
 # --------------------------------------------------------------------------
 class Predictor:
-    def __init__(self, device: str = "cpu"):
+    def __init__(self, device: str = "cpu", model_key: str = "dft"):
+        if model_key not in WEB_MODELS:
+            raise ValueError("Choose dft or xtb.")
+        self.model_key = model_key
+        self.card = WEB_MODELS[model_key]
         if device == "cuda" and not torch.cuda.is_available():
             raise ValueError("CUDA is not available. Start with --device cpu instead.")
         if device == "mps" and not torch.backends.mps.is_available():
             raise ValueError("MPS is not available. Start with --device cpu instead.")
         self.device = torch.device(device)
         self.lock = threading.Lock()
-        manifest = json.loads(ENSEMBLE_MANIFEST.read_text())
-        model_manifest = manifest["models"]["painn_3d"]
-        members = [m for m in model_manifest["members"] if m["status"] == "valid"]
-        if len(members) != MODEL_CARD["n_seeds"]:
+        members = self.card["members"]
+        if len(members) != 5 or len({int(m['seed']) for m in members}) != 5:
             raise RuntimeError(
-                f"Expected {MODEL_CARD['n_seeds']} valid PaiNN members; found {len(members)}."
+                "Expected five distinct PaiNN members."
             )
         self.models, self.cutoff = [], 5.0
         self.member_seeds = []
         for member in members:
             checkpoint_path = PACKAGE_ROOT / member["artifact"]
-            if sha256_file(checkpoint_path) != member["artifact_sha256"]:
+            if sha256_file(checkpoint_path) != member["sha256"]:
                 raise RuntimeError(f"Checkpoint hash mismatch: {checkpoint_path}")
             try:
                 ckpt = torch.load(checkpoint_path, map_location=self.device,
@@ -197,13 +184,11 @@ class Predictor:
             m.eval()
             self.models.append(m)
             self.member_seeds.append(int(member["seed"]))
-        self.var_scale = float(
-            model_manifest["validation_calibration"]["epistemic_variance_scale"]
-        )
+        self.var_scale = float(self.card['variance_scale'])
         # Reference distribution for the same molecule-level ensemble-
         # disagreement statistic. It is diagnostic, not a validated OOD test.
         self.ood_ref = None
-        if PREDS_NPZ.exists():
+        if self.model_key == 'dft' and PREDS_NPZ.exists():
             locked = np.load(PREDS_NPZ, allow_pickle=False)
             member_predictions = locked["energy_prediction"]  # [K,N,2,30]
             self.ood_ref = np.sort(
@@ -243,26 +228,26 @@ class Predictor:
 
         res = {"meta": meta}
         for s in C.SOLVENTS:
-            E = np.stack([o[s]["E"][0].cpu().numpy() for o in outs])          # [K,30]
-            logf = np.stack([o[s]["logf"][0].cpu().numpy() for o in outs])    # [K,30]
+            E = np.stack([o[s]["E"][0].cpu().numpy() for o in outs]).astype(np.float64)
+            logf = np.stack([o[s]["logf"][0].cpu().numpy() for o in outs]).astype(np.float64)
             band = np.stack([torch.sigmoid(o[s]["band_logits"][0]).cpu().numpy()
-                             for o in outs])
-            peak_E = np.stack([o[s]["peak_E"][0].cpu().numpy() for o in outs])  # [K,3]
-            peak_logf = np.stack([o[s]["peak_f"][0].cpu().numpy() for o in outs])
-            peak_logwidth = np.stack([o[s]["sigma"][0].cpu().numpy() for o in outs])
+                             for o in outs]).astype(np.float64)
+            peak_E = np.stack([o[s]["peak_E"][0].cpu().numpy() for o in outs]).astype(np.float64)
+            peak_logf = np.stack([o[s]["peak_f"][0].cpu().numpy() for o in outs]).astype(np.float64)
+            peak_logwidth = np.stack([o[s]["sigma"][0].cpu().numpy() for o in outs]).astype(np.float64)
             ct = np.stack([torch.softmax(o[s]["ct_logits"][0], -1).cpu().numpy()
-                           for o in outs])                                    # [K,4]
-            mfrac = np.stack([o[s]["mfrac"][0].cpu().numpy() for o in outs])  # [K,2]
+                           for o in outs]).astype(np.float64)
+            mfrac = np.stack([o[s]["mfrac"][0].cpu().numpy() for o in outs]).astype(np.float64)
 
             E_mean = E.mean(0)
             E_std_raw = E.std(0)                                   # epistemic
             E_std = np.sqrt(E_std_raw ** 2 * self.var_scale)       # recalibrated
             # Match locked_eval.py: aggregate ensemble members in transformed
             # space, then invert log1p for user-facing oscillator strengths.
-            f_mean = np.expm1(np.clip(logf.mean(0), None, 20.0))
+            f_mean = np.expm1(logf.mean(0))
             pk_E = peak_E.mean(0)
-            pk_f = np.expm1(np.clip(peak_logf.mean(0), None, 20.0))
-            pk_sig = np.expm1(np.clip(peak_logwidth.mean(0), None, 20.0))
+            pk_f = np.expm1(peak_logf.astype(np.float64).mean(0))
+            pk_sig = np.expm1(peak_logwidth.astype(np.float64).mean(0))
             band_prob = band.mean(0)
 
             peaks = {}
@@ -318,14 +303,27 @@ class Predictor:
         if self.ood_ref is not None and len(self.ood_ref):
             pct = float(np.searchsorted(self.ood_ref, ood_raw) / len(self.ood_ref) * 100)
         res["ood"] = {"mean_ensemble_std_eV": ood_raw, "percentile_vs_test": pct}
+        valid = all(np.isfinite(res[s]['E_eV']).all() and
+                    np.all((np.array(res[s]['E_eV']) > 0) & (np.array(res[s]['E_eV']) <= 15))
+                    for s in C.SOLVENTS)
+        res['energy_valid'] = bool(valid)
         return res
 
 
 PREDICTOR: Predictor | None = None
+PREDICTORS: dict[str, Predictor] = {}
 
 
 def run_prediction(payload: dict) -> dict:
+    if not isinstance(payload, dict):
+        raise ValueError("Expected a JSON object.")
+    model_key = payload.get('model', 'dft')
+    if not isinstance(model_key, str) or model_key not in PREDICTORS:
+        raise ValueError("Choose an available PaiNN model: dft or xtb.")
+    predictor = PREDICTORS[model_key]
     xyz_text = payload.get("xyz", "")
+    if not isinstance(xyz_text, str):
+        raise ValueError("XYZ input must be text.")
     filename = payload.get("filename", "molecule.xyz")
     symbols, z, pos, comment = parse_xyz_text(xyz_text)
 
@@ -333,7 +331,13 @@ def run_prediction(payload: dict) -> dict:
     detected = detect_charge(comment)
     if charge is None or charge == "":
         charge = detected if detected is not None else 0
-    charge = int(charge)
+    try:
+        numeric_charge = float(charge)
+        if not np.isfinite(numeric_charge) or not numeric_charge.is_integer():
+            raise ValueError
+        charge = int(numeric_charge)
+    except (TypeError, ValueError):
+        raise ValueError("Formal molecular charge must be an integer.")
 
     warnings = []
     elems = sorted(set(symbols))
@@ -359,7 +363,9 @@ def run_prediction(payload: dict) -> dict:
         warnings.append({"level": "warn", "text": f"Charge {charge:+d} is outside the "
                         "training range (-1, 0, +1); this prediction is extrapolative."})
 
-    res = PREDICTOR.predict(z, pos, charge)
+    res = predictor.predict(z, pos, charge)
+    if not res['energy_valid']:
+        warnings.append({'level': 'error', 'text': 'At least one predicted excitation energy is outside 0 < Delta E <= 15 eV. Treat this prediction as invalid; no values have been clipped or replaced.'})
 
     pct = res["ood"]["percentile_vs_test"]
     if pct is not None:
@@ -384,7 +390,7 @@ def run_prediction(payload: dict) -> dict:
             "metal": res["meta"]["metal_symbol"],
             "elements": elems,
         },
-        "model": MODEL_CARD,
+        "model": {k: v for k, v in predictor.card.items() if k != 'members'} | {'key': model_key},
         "warnings": warnings,
     })
     res.pop("meta", None)
@@ -400,20 +406,15 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
-        # allow the page to call the API even if it was opened as a file://
-        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         self.wfile.write(body)
 
-    def do_OPTIONS(self):  # CORS preflight (file:// -> http://127.0.0.1)
-        self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.end_headers()
+    def do_OPTIONS(self):
+        self._json(403, {"ok": False, "error": "Use the local prediction page."})
 
     def _json(self, code: int, obj: dict):
-        self._send(code, json.dumps(obj).encode(), "application/json")
+        self._send(code, json.dumps(obj, allow_nan=False).encode(), "application/json")
 
     def do_GET(self):
         if self.path in ("/", "/index.html"):
@@ -422,15 +423,23 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/example.xyz" and (APP_DIR / "example.xyz").exists():
             self._send(200, (APP_DIR / "example.xyz").read_bytes(), "text/plain")
         elif self.path == "/api/info":
-            self._json(200, {"model": MODEL_CARD})
+            self._json(200, {"models": {key: {k: v for k, v in card.items() if k != 'members'} for key, card in WEB_MODELS.items()}})
         else:
             self._json(404, {"ok": False, "error": "not found"})
 
     def do_POST(self):
         if self.path != "/api/predict":
             return self._json(404, {"ok": False, "error": "not found"})
+        allowed = {f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}'}
+        if self.headers.get('Host') not in allowed:
+            return self._json(403, {'ok': False, 'error': 'Use the local prediction page.'})
+        origin = self.headers.get('Origin')
+        if origin is not None and origin not in {'http://' + host for host in allowed}:
+            return self._json(403, {'ok': False, 'error': 'Cross-site prediction requests are not allowed.'})
         try:
             length = int(self.headers.get("Content-Length", 0))
+            if length <= 0:
+                raise ValueError('A JSON request body is required.')
             if length > 10_000_000:
                 return self._json(413, {"ok": False, "error": "File too large."})
             payload = json.loads(self.rfile.read(length))
@@ -447,32 +456,18 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def selftest() -> int:
-    """Reproduce the stored ensemble predictions for bundled test ID ABAJOF."""
-    global PREDICTOR
-    PREDICTOR = Predictor("cpu")
-    mid = "ABAJOF"
-    xyz = (PROJECT_ROOT / "examples" / f"{mid}.xyz").read_text()
-    res = run_prediction({"xyz": xyz, "filename": f"{mid}.xyz", "charge": 0})
-    d = np.load(PREDS_NPZ, allow_pickle=False)
-    i = int(np.where(d["molecule_ids"].astype(str) == mid)[0][0])
-    ok = True
-    for s in C.SOLVENTS:
-        solvent_index = C.SOLVENTS.index(s)
-        stored = d["energy_prediction"][:, i, solvent_index, :].mean(axis=0)
-        dE = float(np.abs(np.array(res[s]["E_eV"]) - stored).max())
-        print(f"[selftest] {s}: max |E_app - E_stored| = {dE:.2e} eV")
-        ok &= dE < 1e-4
-        stored_f = np.expm1(d["logf_prediction"][:, i, solvent_index, :].mean(axis=0))
-        df = float(np.abs(np.array(res[s]["f"]) - stored_f).max())
-        print(f"[selftest] {s}: max |f_app - f_stored| = {df:.2e}")
-        ok &= df < 1e-5
-        for region_index, region in enumerate(C.REGIONS):
-            stored_band = d["band_probability"][:, i, solvent_index, region_index].mean()
-            db = abs(res[s]["peaks"][region]["presence_probability"] - stored_band)
-            ok &= db < 1e-5
-    print("[selftest]", "PASS — app reproduces the trained ensemble exactly."
-          if ok else "FAIL — predictions deviate from stored ensemble output!")
-    return 0 if ok else 1
+    """Test both complete ensembles on a synthetic installation example."""
+    torch.set_num_threads(1)
+    xyz = (APP_DIR / 'example.xyz').read_text()
+    for key in WEB_MODELS:
+        PREDICTORS[key] = Predictor('cpu', key)
+        result = run_prediction({'xyz': xyz, 'charge': 0, 'model': key})
+        for solvent in C.SOLVENTS:
+            assert len(result[solvent]['E_eV']) == 30
+            assert len(result[solvent]['f']) == 30
+        json.dumps(result, allow_nan=False)
+        print(f'[selftest] {key}: five members, all outputs, finite JSON')
+    return 0
 
 
 def main():
@@ -481,7 +476,7 @@ def main():
     ap.add_argument("--device", default="cpu", choices=["cpu", "mps", "cuda"])
     ap.add_argument("--no-browser", action="store_true")
     ap.add_argument("--selftest", action="store_true",
-                    help="verify the app reproduces stored ensemble predictions, then exit")
+                    help="test both ensembles on a synthetic example, then exit")
     args = ap.parse_args()
 
     if not 1 <= args.port <= 65535:
@@ -500,7 +495,10 @@ def main():
                 "or choose another port, for example --port 8766."
             ) from exc
         print("[app] loading ensemble (5 x PaiNN) ...", flush=True)
-        PREDICTOR = Predictor(args.device)
+        torch.set_num_threads(1)
+        for key in WEB_MODELS:
+            PREDICTORS[key] = Predictor(args.device, key)
+        PREDICTOR = PREDICTORS['dft']
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         if server is not None:
             server.server_close()

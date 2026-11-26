@@ -11,9 +11,9 @@ Looking repeatedly at test error turns the test set into another validation
 set. This can happen even without feeding test labels into gradient descent.
 For example, replacing a seed because its test error is high is test leakage.
 
-## rule
+## V2 rule
 
-training code must not instantiate a test data loader or calculate a test
+V2 training code must not instantiate a test data loader or calculate a test
 metric. The test IDs are stored separately from the training/validation split.
 Final evaluation requires a deliberate unlock file created only after the run
 manifest and ensemble membership are frozen.

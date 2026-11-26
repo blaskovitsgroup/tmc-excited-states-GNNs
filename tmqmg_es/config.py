@@ -96,10 +96,7 @@ PROTOCOL_PATH = REPO_ROOT / "protocol" / "frozen_protocol.yaml"
 
 
 def _default_source_root() -> Path:
-    """Locate bundled source inputs, falling back to the original layout."""
-    bundled = REPO_ROOT / "source_inputs"
-    if (bundled / "tmQMg_star-main").exists():
-        return bundled
+    """Locate the immutable revised inputs without copying them into the revised repo."""
     sibling = REPO_ROOT.parent
     if (sibling / "tmQMg_star-main").exists():
         return sibling

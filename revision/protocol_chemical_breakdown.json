@@ -1,0 +1,26 @@
+{
+  "status": "frozen_before_subgroup_error_calculation",
+  "created_utc": "2026-10-14T12:22:00Z",
+  "scope": "Descriptive chemical breakdown of four audited original coordinate-model validation conditions; no new model inference or selection",
+  "test_inference_authorized": false,
+  "held_domain_inference_authorized": false,
+  "states": 30,
+  "solvents": ["gasphase", "acetone"],
+  "parent_protocol_sha256": "f6469707474328ed0613f2b74b29d85c187f29c03289feed89e04bb96c71a744",
+  "input_sha256": {
+    "revision/results/model_baseline_comparison_validation/manifest.json": "4641305af2e0d317ff5c609fe315dc414f19fbe4220fda0bf98649c0b47e2cdd",
+    "revision/results/model_baseline_comparison_validation/native_audit.json": "8e6374a13f4f665785e5e00ac0a61c9fad79f1111d5355e96e5318284390a4b9",
+    "revision/results/model_baseline_comparison_validation/local_audit.json": "77ab8e5b5811b6f778d9b299f74dfda36f2711881998472582eb65c6508b8d83"
+  },
+  "metadata": "Use canonical development metal_center, formal molecular charge and n_atoms including hydrogens. Require nonmissing metal, integral charge in -1/0/+1, and positive integral atom count. Report all metals present in development, in lexical order, without error-based filtering. Do not infer formal oxidation state or formal d-electron count from charge, metal identity or NBO partial charge.",
+  "size_upper_bounds": [20, 40, 60],
+  "size_labels": ["1-20", "21-40", "41-60", "61+"],
+  "ct_labels": ["ddT", "LLCT", "MLCT", "LMCT", "no_visible", "visible_unlabeled"],
+  "grouping": "Separate univariate partitions: all, metal, formal molecular charge, atom-count bin, and TD-DFT visible CT class per environment. Each axis partitions all molecules exactly once. CT assignment uses the qualifying visible-transition label, not the states of the entire spectrum. No-visible and visible-but-missing-CT remain separate. Reference CT grouping is a retrospective diagnostic, not a deployment gating rule. Save training/validation counts and validation ID hashes for every group, including empty groups.",
+  "small_group_threshold": 30,
+  "metrics": "Reuse canonical float64 targets/masks, float64 five-member averaging and expm1(mean logf) from the parent protocol. For all continuous families report pooled/per-output MAE, RMSE, signed error and R2, with counts/unsupported labels. Include all30 energy/logf/rawf outputs, all regional properties and both NTO fractions. Conditional4-class CT, predicted-band-gated5-class CT and all band classifications use unchanged parent definitions. Report priors and full confusion matrices. Fixed-class macro-F1 in a single-reference-class subgroup is not directly comparable across groups; no ranking of groups by that macro-F1.",
+  "spectra": "Reuse hash-verified per-complex cosine/IAE for all four controls from the audited parent comparison; do not reconstruct/rescale or select states anew. Report means and denominator by subgroup.",
+  "bootstrap": {"seed": 20261013, "resamples": 2000, "interval": "percentile95%, identity-group bootstrap of molecule-weighted mean energy absolute error and S1 absolute error. Keep members of each identity group together within each subgroup. Fewer than2 identity groups: interval undefined. Flag groups smaller than30 molecules; report them without claiming reliable rankings. Conditional on fixed trained ensembles, not training-seed uncertainty; intervals not multiplicity-adjusted."},
+  "geometry_comparison": "For each model and subgroup, paired xTB-minus-DFT change in molecule-mean30 and S1 absolute error, same fixed identity-group bootstrap. Both models were trained on DFT inputs; xTB here is geometry substitution with unchanged DFT TD-DFT labels, not xTB retraining or matched TD-DFT calculations at xTB geometries.",
+  "limits": "Validation-only, historically examined data; no new holdout, no hypothesis testing or error-driven model choices. Univariate differences are confounded by metal/ligand/charge/size/target distributions and training support, not causal or mechanistic evidence. Zero/constant/singleton labels retain undefined R2. CT/NTO and regional missing labels remain masked. Other model families require separately bound inputs."
+}

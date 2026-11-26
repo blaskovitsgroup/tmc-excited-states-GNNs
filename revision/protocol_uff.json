@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-13",
+  "scope": "CSD-eligible validation complexes only; no test prediction",
+  "selection": "All validation structures passing topology/composition/charge checks and native UFF atom, bond and angle parameter checks; no selection by excited-state labels or model errors",
+  "input_geometry": "Unrelaxed CSD-export coordinates, with explicit supplied hydrogens",
+  "topology": "Original tmQMg SMILES, not recomputed from DFT bond orders or repaired; require exact element-labeled connectivity isomorphism to the CSD component",
+  "important_cost_limit": "This tests force-field relaxation with known supplied molecular topology, not a complete arbitrary-XYZ preparation workflow. SMILES provenance and preparation coverage must be reported.",
+  "method": "RDKit UFF, no coordinate constraints, no atom-type or metal-charge overrides",
+  "max_iterations": 1000,
+  "force_tolerance": 0.0001,
+  "energy_tolerance": 0.000001,
+  "vdw_threshold": 10.0,
+  "ignore_interfragment_interactions": false,
+  "acceptance": "Converged return code zero, finite coordinates/energy/gradient and non-increasing UFF energy within numerical tolerance; preserve failed/nonconverged records and finite coordinates for audit. Do not filter on TD-DFT errors or metal-ligand geometry deviation.",
+  "inference_gate": "Independent coordinate/input audit and new-geometry overlap check before validation inference. Compare only identical eligible molecule IDs across CSD/UFF/xTB/DFT inputs, and report support and convergence coverage.",
+  "claims": "UFF parameter availability is not evidence of accurate transition-metal energetics. No guarantee is made for unsupported metals or coordination environments.",
+  "timing": "Record preparation and UFF setup/optimization wall times separately; inference separate. Existing source xTB/DFT coordinates do not provide optimization runtime measurements."
+}

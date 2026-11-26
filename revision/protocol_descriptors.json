@@ -1,0 +1,29 @@
+{
+  "study": "referee1_descriptor_baselines",
+  "date": "2026-10-13",
+  "scope": "training_and_validation_only_until_separate_test_authorization",
+  "historical_test_exposure": true,
+  "split": "unchanged original identity-aware development split",
+  "initial_tiers": ["nine", "nine_metal", "all_gs_metal"],
+  "tier_scope": "Initial global-scalar controls, not the complete planned RAC/ligand/geometry baseline study",
+  "solvent_modes": ["separate", "shared_flag"],
+  "states": 30,
+  "solvents": ["gasphase", "acetone"],
+  "families": ["energy", "logf", "band", "peak_energy", "peak_logf", "peak_logwidth", "ct", "nto"],
+  "tuning_seed": 2737188456,
+  "final_seeds": [2737188456, 1409281222, 2696188251, 3663425383, 451851728],
+  "settings": [
+    {"name": "original_fixed", "max_depth": 6, "learning_rate": 0.05, "n_estimators": 300, "subsample": 0.8, "colsample_bytree": 0.8, "early_stopping_rounds": null},
+    {"name": "depth6_es", "max_depth": 6, "learning_rate": 0.05, "n_estimators": 1500, "subsample": 0.8, "colsample_bytree": 0.8, "early_stopping_rounds": 50},
+    {"name": "depth8_es", "max_depth": 8, "learning_rate": 0.05, "n_estimators": 1500, "subsample": 0.8, "colsample_bytree": 0.4, "early_stopping_rounds": 50},
+    {"name": "depth10_es", "max_depth": 10, "learning_rate": 0.03, "n_estimators": 1500, "subsample": 0.8, "colsample_bytree": 0.6, "early_stopping_rounds": 50}
+  ],
+  "selection": "Within each feature tier, solvent mode and target family, select setting by pooled valid-label validation MAE for continuous outputs and macro-F1 for CT / mean regional F1 for bands. Each finite eligible molecule/environment/output label has equal weight; for complete state energies this equals the joint molecule-averaged MAE. CT F1 pools both environments; band F1 is averaged equally over the three regions. Ties at 1e-6 favor fewer fitted trees, then shallower depth. No test-based selection.",
+  "early_stopping": "Validation MAE for each regression output; log loss for classifiers. Threshold remains 0.5, no test threshold optimization.",
+  "missing_inputs": "XGBoost native missing-value handling; no fitted imputation from validation/test",
+  "missing_targets": "Exclude only from the corresponding output's fit and metrics; never impute labels",
+  "class_weighting": "None in initial controls; all four CT classes retained, training class priors recorded",
+  "postprocessing": "log1p(f) and log1p(w) predictions clipped below at zero; NTO fractions clipped to [0,1]; energies are not reordered or clipped. Record unclipped extrema and count corrections.",
+  "sharing": "One regressor per state/output with a binary solvent flag in shared_flag mode; paired environments stay in the same molecular partition. Not a jointly optimized multitask model.",
+  "execution": "Initial fixed-setting runs first; early-stopping search requires audited initial outputs and source hashes. Final five-seed fits follow frozen validation selection."
+}

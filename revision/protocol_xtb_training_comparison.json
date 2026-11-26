@@ -1,0 +1,29 @@
+{
+  "status": "frozen_before_common_target_paired_analysis",
+  "created_utc": "2026-10-14T12:58:39Z",
+  "scope": "Descriptive comparison of existing original and retrained five-member PaiNN validation predictions; no new inference, fitting or selection",
+  "test_inference_authorized": false,
+  "held_domain_inference_authorized": false,
+  "states": 30,
+  "solvents": ["gasphase", "acetone"],
+  "parent_protocol_sha256": "f6469707474328ed0613f2b74b29d85c187f29c03289feed89e04bb96c71a744",
+  "input_sha256": {
+    "revision/results/model_baseline_comparison_validation/manifest.json": "4641305af2e0d317ff5c609fe315dc414f19fbe4220fda0bf98649c0b47e2cdd",
+    "revision/results/model_baseline_comparison_validation/native_audit.json": "8e6374a13f4f665785e5e00ac0a61c9fad79f1111d5355e96e5318284390a4b9",
+    "revision/results/model_baseline_comparison_validation/local_audit.json": "77ab8e5b5811b6f778d9b299f74dfda36f2711881998472582eb65c6508b8d83",
+    "revision/protocol_xtb_ensemble_scratch.json": "6c94a01f9b473d8ad3d17cecfb48f02a2ea6b597c147f3de95fc78ca40038d49",
+    "revision/protocol_xtb_ensemble_fine_tune.json": "c51b1a980bf8c814ee01cf6a0e00335a6b7cece47b0d115314d8c57d15db4ad9",
+    "revision/results/xtb_ensemble_scratch_pinned_local_audit.json": "759f86406e342692c86b16a8d21200ccfae1e4aa912cf83a59d58d9eb2716c2e",
+    "revision/results/xtb_ensemble_scratch_native_audit.json": "0b053b051abedb0753bd84e11b1fd76ba322b4501dcfb74e3cbfd849720c568a",
+    "revision/results/xtb_ensemble_fine_tune_pinned_local_audit.json": "fdcb026cd40f40c7e8d760ce7d9d872c71a384d581d8fd0ff0babd4e2428be54",
+    "revision/results/xtb_ensemble_fine_tune_native_audit.json": "3a079299961eabf3f9569bf9103b7d4fbdaa4fa6428ae52df71d286ab97284ad"
+  },
+  "conditions": ["original_dft", "original_xtb", "xtb_scratch", "xtb_fine_tune"],
+  "contrasts": [["original_xtb", "original_dft"], ["xtb_scratch", "original_xtb"], ["xtb_fine_tune", "original_xtb"], ["xtb_scratch", "original_dft"], ["xtb_fine_tune", "original_dft"], ["xtb_fine_tune", "xtb_scratch"]],
+  "precision_and_metrics": "Use the parent canonical float64 development targets, masks, float64 five-member averaging, and expm1(mean logf). All30 energies, logf and rawf in both environments, all regional continuous properties, CT/band classifications and both visible NTO fractions receive pooled/per-output metrics and counts. Recompute original conditions identically and compare with their audited parent results. Small roundoff changes versus prior stored-float32-target retraining reports are not model changes.",
+  "spectra": "Unchanged parent all30-state 256-point0.5--8eV sigma0.20eV evaluation, learned intensities and three training-only/oracle controls; no normalization, new fitting, or favorable state selection.",
+  "paired_measures": "First-minus-second changes in absolute error for mean30 energy, every energy state, mean30 logf/rawf, each regional energy/logf/logwidth output, each NTO fraction and molecule-mean available NTO fraction; conditional4-class and predicted-visible-gated5-class CT misclassification, each band misclassification, and learned-f cosine/IAE. Positive errors mean worse; positive cosine means better. NTO molecule-mean weights molecules equally even when label counts differ; every output also reported separately. Masks must agree exactly between conditions. Undefined entries stay missing, never zero.",
+  "bootstrap": {"seed": 20261013, "resamples": 2000, "interval": "percentile95%; resample eligible original identity groups separately for each distinct label mask, retain their molecules together and calculate molecule-weighted mean differences. Fewer than2 eligible identity groups: undefined interval. Same deterministic draws across measures with the same mask. Conditional on fixed ensembles; not training-seed uncertainty and not multiplicity-adjusted."},
+  "seeds": "Retain all five prescribed members. Record each member's per-state energy MAE and mean30/S1 in both solvents, selected epochs and incremental training epoch-seconds. Do not interpret five seed results as independent molecular observations. Fine-tuning additionally requires original DFT pretraining; incremental times alone are not end-to-end costs.",
+  "limitations": "The aggregate validation point estimates were already examined before this analysis. This is a frozen descriptive paired analysis, not a prospectively unseen confirmatory test or significance-based model selection. Same validation set was used for checkpoint choice/calibration. Labels remain original DFT-geometry TD-DFT values, not new TD-DFT at xTB geometries. Geometry generation and original pretraining costs remain separate. CT/NTO only label the most intense qualifying visible transition, not all30 states. No new test or held-domain inference authorized."
+}

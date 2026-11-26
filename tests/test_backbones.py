@@ -55,3 +55,17 @@ def test_both_backbones_shapes():
         assert h.shape == (z.numel(), 16)
 
 
+def test_mace_invariant_backbone_is_rotation_invariant():
+    """Regression guard for the MACE read-out invariance fix: the corrected
+    backbone (l=0 channels only) must be rotation-invariant, unlike the original
+    wrapper that leaked l=1 vector features. Skips where mace-torch is absent."""
+    mace = pytest.importorskip("mace")  # noqa: F841
+    from tmqmg_es.models.backbone import MACEInvBackbone
+
+    bb = MACEInvBackbone(hidden=32, n_interactions=2, cutoff=5.0).eval()
+    z, pos = _random_mol()
+    R = _rotation()
+    with torch.no_grad():
+        h1 = bb(z, pos, _radius_graph(pos))
+        h2 = bb(z, pos @ R.T, _radius_graph(pos @ R.T))
+    assert torch.allclose(h1, h2, atol=1e-4)

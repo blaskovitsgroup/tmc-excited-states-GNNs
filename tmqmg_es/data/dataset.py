@@ -6,7 +6,7 @@ backbone runs once and the decoder is conditioned on the solvent token at
 read-out (workflow sections 5, 8, 10).
 
 Radius-graph edges are precomputed here (pure torch, no torch_cluster) so the
-same code runs on Mac MPS and cluster CUDA.
+same code runs on Mac MPS and Vulcan CUDA.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from .geometry import parse_xyz, radius_graph, symbol_to_z
 
 
 _CT_INDEX = {c: i for i, c in enumerate(C.CT_CLASSES)}
-PREPROCESSING_VERSION = "tmqmg-preprocess-2-undirected-graphs"
+PREPROCESSING_VERSION = "tmqmg-v2-preprocess-2-undirected-graphs"
 CACHE_SCHEMA_VERSION = 3
 
 

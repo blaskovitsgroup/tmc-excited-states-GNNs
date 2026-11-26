@@ -1,0 +1,19 @@
+{
+  "study": "revision_r1_geometry",
+  "date": "2026-10-13",
+  "scope": "training_and_validation_only_until_separate_test_authorization",
+  "model": "painn_3d",
+  "rationale": "The originally selected XYZ deployment model; the independently audited geometry comparisons show higher validation energy errors with xTB inputs. This study changes geometry/initialization only, not the multitask loss.",
+  "conditions": ["scratch", "fine_tune"],
+  "seeds": [2737188456, 1409281222, 2696188251, 3663425383, 451851728],
+  "data": "Original 59417 training and 7431 validation complexes, all 30 states, both environments, all original target heads and masks. Replace DFT input coordinates with matched GFN2-xTB coordinates; retain the same DFT-geometry TD-DFT targets.",
+  "xyz_matching_sha256": "92977533cea0a536fd5f687a7752280abf7c56df27354c8ad08bf8be4979c77b",
+  "scratch": "New random parameters using the original seed; original learning rate 0.0002",
+  "fine_tune": "Initialize the complete multitask model from the original same-seed PaiNN checkpoint; all parameters trainable; new optimizer/scheduler with fixed learning rate 0.00002. No original optimizer state is restored.",
+  "budget": {"epochs": 300, "patience": 40, "scheduler_patience": 10, "warmup_epochs": 5, "min_delta": 0.0001, "batch_size": 256, "weight_decay": 0.00001, "gradient_clip": 5.0},
+  "checkpoint_selection": "Lowest joint validation energy MAE with original min_delta and early stopping; final selected output must be finite and in (0,15] eV. No choice using test outputs, and no changes to f-loss weight or other task weights in this geometry experiment.",
+  "initialization_leakage_control": "Original fine-tuning checkpoint was fit only to the SAME training IDs, selected using the same validation IDs. This is an in-domain geometry comparison, not an OOD split or a fresh confirmatory experiment.",
+  "cache": "Separate revision cache whose fingerprint includes the xTB matching/coordinate hashes. Build once before concurrent training; verify every development XYZ checksum before cache preparation and each job.",
+  "failure_policy": "Preserve logs and failures; no seed replacement. Technical retries only with identical scientific inputs and documented causes.",
+  "reporting": "Report scratch and fine-tuned results separately; account for original DFT pretraining cost for fine-tuning. Evaluate all heads even though checkpoint selection remains energy-based. Original benchmark files remain unchanged."
+}

@@ -1,0 +1,27 @@
+{
+  "status": "frozen_before_diagnostic_calculation",
+  "created_utc": "2026-10-14T11:51:00Z",
+  "scope": "Descriptive energy-uncertainty diagnostics of the four audited original-coordinate-model validation conditions; no new inference or calibration fitting",
+  "test_inference_authorized": false,
+  "held_domain_inference_authorized": false,
+  "parent_protocol_sha256": "f6469707474328ed0613f2b74b29d85c187f29c03289feed89e04bb96c71a744",
+  "input_sha256": {
+    "revision/results/model_baseline_comparison_validation/manifest.json": "4641305af2e0d317ff5c609fe315dc414f19fbe4220fda0bf98649c0b47e2cdd",
+    "revision/results/model_baseline_comparison_validation/native_audit.json": "8e6374a13f4f665785e5e00ac0a61c9fad79f1111d5355e96e5318284390a4b9",
+    "revision/results/model_baseline_comparison_validation/local_audit.json": "77ab8e5b5811b6f778d9b299f74dfda36f2711881998472582eb65c6508b8d83"
+  },
+  "states": 30,
+  "solvents": ["gasphase", "acetone"],
+  "reference": "Canonical float64 original development targets and original validation IDs from the parent protocol. Check all saved heads/masks as before; this diagnostic concerns energy uncertainty only.",
+  "ensemble": "All five original fixed seeds, unchanged membership and checkpoints. Float64 arithmetic mean and population variance ddof=0 at each molecule/environment/state. No new uncertainty calibration or variance floors in interval calculation.",
+  "calibration": "Use the existing original per-model validation_calibration.epistemic_variance_scale from the frozen original ensemble manifest. Apply that same scalar to DFT and xTB inputs, without re-estimating it on either. The scalar was estimated on DFT validation data, so DFT validation coverage is in-sample, not independent calibration evidence. It multiplies variance, not standard deviation.",
+  "intervals": "Raw sigma=sqrt(population variance); scaled sigma=sqrt(original_scale*population variance). Report empirical coverage of mean +/- sigma and mean +/-1.96sigma, mean95% full interval width3.92sigma, zero-variance counts, pooled and separately for each of S1--S30 in both solvents. These Gaussian-style intervals do not guarantee nominal coverage.",
+  "ranking": "For each solvent and each state, Spearman rank correlation between raw ensemble standard deviation and absolute prediction error across molecules. Also report pooled correlation, explicitly subject to between-state mixing. Molecule-level analyses use arithmetic mean of the30 state standard deviations versus arithmetic mean of30 absolute errors; S1 uses its own standard deviation/error. No p-values or causal claim.",
+  "retention_fractions": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0],
+  "retention": "For molecule-mean and S1 metrics separately, retain ceil(fraction*N) lowest-uncertainty molecules, break exact uncertainty ties by ascending CSD ID, and report mean absolute error plus mean raw/scaled uncertainty. Random-retention expected MAE is the whole validation mean, not a fitted baseline. Also report error-sorted oracle retention as an explicitly nondeployable lower bound for that retained count. Retention is only descriptive error triage, not photophysical candidate discovery or a calibrated abstention recommendation.",
+  "deciles": "Ten rank bins from numpy.array_split of ascending uncertainty order, identical ID tie rule; report counts, uncertainty and error means. Boundaries depend only on predictions, never errors. Preserve sparse/empty groups in synthetic tests.",
+  "high_error_threshold_eV": 0.2,
+  "inspection_fraction": 0.2,
+  "error_triage": "Inspect ceil(0.2*N) highest-uncertainty molecules, breaking exact ties by ascending CSD ID. Define high error as strictly greater than0.20eV, separately for molecule-mean30-state MAE and S1 absolute error. Report total and captured high errors, recall, precision, prevalence and precision/prevalence enrichment; undefined denominators remain undefined. Fixed illustrative thresholds, never optimized on these data, not an operational recommendation.",
+  "limits": "Only original validation, with historically examined data and models. Not unseen test/OOD performance. Positive global scaling leaves ranking unchanged. xTB inputs still target DFT-geometry TD-DFT energies. Do not infer oscillator-strength, CT or NTO uncertainty calibration from energy intervals; no parameter or model changes follow from these diagnostics. Later model families require their own bound input registry."
+}

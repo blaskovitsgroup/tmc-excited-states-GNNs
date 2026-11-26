@@ -1,14 +1,11 @@
-.DS_Store
+.venv/
 __pycache__/
 *.py[cod]
-.venv/
 .pytest_cache/
 .ruff_cache/
 *.egg-info/
-outputs/
-source_inputs/
-reproduction/
-release-assets/
-manuscript/
-*.log
+.DS_Store
+build/
+dist/
 
+!revision/build/

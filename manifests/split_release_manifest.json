@@ -2,7 +2,7 @@
   "schema_version": 1,
   "created_utc": "2026-07-24T18:56:40Z",
   "generation_commit": "0bf486adbbdd671310b3cfcdeec503fbb7db8018",
-  "generation_tag": "implementation-local-20260724",
+  "generation_tag": "v2-implementation-local-20260724",
   "algorithm": "StratifiedGroupKFold",
   "seed": 20260724,
   "rerolls": 0,
@@ -19,7 +19,7 @@
     "identity_groups.csv": "cc7bbba81893260560879a7e6df8dfc8f4dc3082d71939c6c7d6bac9ce099c14",
     "split_audit.json": "175bbc78742b74a54d987b727349bc4f7855e382d0d500105f2d96871a4f6bc9",
     "split_distribution_audit.json": "7b11196ef470fc052841f64ecbf15056ab982e8c76a7fb6875f2163350588472",
-    "data_fingerprint.json": "5abc58d68e784a577374aca019527a87ae85e568e02e18a21a4296559765dd90"
+    "data_fingerprint.json": "7855590e999b7c1d40fd0e35279beaeaf3d3ff1cab44c5e4ad6e03a41575c9eb"
   },
   "structural_audit": {
     "all_checks_passed": true,

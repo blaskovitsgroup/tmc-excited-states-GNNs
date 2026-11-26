@@ -1,4 +1,4 @@
-"""Structural and covariate-balance audit for a frozen split."""
+"""Structural and covariate-balance audit for a frozen revised split."""
 
 from __future__ import annotations
 

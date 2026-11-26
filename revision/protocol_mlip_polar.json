@@ -1,0 +1,108 @@
+{
+  "study": "referee1_comment1b_mlip_polar_relaxed_geometry",
+  "date": "2026-10-23",
+  "status": "frozen_before_any_production_mlip_relaxation",
+  "scope": "validation_only; no test prediction and no test target is read by this protocol",
+  "test_inference_authorized": false,
+  "excited_state_targets_read": false,
+  "prediction_errors_used_for_selection": false,
+  "motivation": "Referee 1 comment 1(b) names UMA or MACE-POLAR as a general machine-learned interatomic potential. MACE-POLAR-1 (released 2026-02-23) is the newest MACE foundation family, trained on OMol25 at wB97M-V with explicit long-range electrostatics and learned charge and spin densities. UMA remains unused because its checkpoints are gated behind a licence acceptance on an external account, an author decision.",
+  "model_selection": {
+    "selected": "MACE-POLAR-1-L (large, 18 Angstrom receptive field)",
+    "calculator": "mace_polar",
+    "selected_asset": "revision/data/mlip_models/MACE-POLAR-1-L.model",
+    "selected_asset_sha256": "9f65f8dc6ddaff1d631e299cb531376a7da5e68d1bef04f34a2d5073d5ef114b",
+    "selected_asset_bytes": 129808715,
+    "source_release": "https://github.com/ACEsuit/mace-foundations/releases/tag/mace_polar_1",
+    "release_asset_bytes_match": true,
+    "training_data": "OMol25, 100 million structures at wB97M-V",
+    "element_coverage_measured": 83,
+    "charge_and_spin": "Per structure through atoms.info['charge'], atoms.info['spin'] (multiplicity, verified empirically) and atoms.info['external_field'] = [0,0,0]",
+    "license": "Academic Software License (ASL); academic use only",
+    "variant_rule": "The largest released variant was taken; the small and medium variants were not evaluated and no variant was chosen on prediction error.",
+    "rejected_uma": "UMA checkpoints (facebook/UMA) are gated behind acceptance of the FAIR Chemistry License on a Hugging Face account. No access token exists on the cluster and accepting third-party licence terms is an author decision, not an automated one. UMA was therefore not used.",
+    "preprint": "arXiv:2602.19411",
+    "selection_rule": "Chosen before any production relaxation as the reviewer-named model; not chosen using any prediction error."
+  },
+  "input_geometry": "Unrelaxed CSD-export coordinates already frozen for the CSD condition in revision/data/csd_geometries/xyz, with supplied hydrogens. Identical starting structures as the UFF comparison, so UFF and MLIP relax the same inputs.",
+  "formal_charge": "Inherited tmQMg formal charge, as used for the CSD and UFF conditions. Not inferred from the structure.",
+  "spin_multiplicity": 1,
+  "spin_justification": "The tmQMg/tmQMg* source pool is restricted to closed-shell complexes with an even electron count, and the surrogate targets are closed-shell singlet vertical excitations. Multiplicity one is therefore the dataset definition, not a per-complex assumption introduced here.",
+  "method": "ASE LBFGS relaxation of all atomic positions with the MACE-POLAR-1-L calculator in float64, pbc False, zero external field. No constraints, no symmetry, no atom-type or charge overrides.",
+  "dtype": "float64",
+  "force_convergence_eV_per_angstrom": 0.05,
+  "max_steps": 300,
+  "cohorts": {
+    "paired_856": "The frozen 856 UFF-eligible validation IDs in revision/protocol_uff_eligibility.json. Gives a five-way paired comparison of DFT, xTB, CSD, UFF and MLIP inputs on identical molecules.",
+    "extended_csd_eligible": "All CSD-eligible validation IDs with status 'extracted'. The MLIP needs no force-field parameters, so this cohort is not restricted by UFF typing and tests a broader chemical space. Reported separately and never pooled with the 856-case table."
+  },
+  "acceptance": "Accepted when the optimizer reports convergence within max_steps, coordinates/energy/forces are finite, elemental composition and atom ordering are unchanged, and no interatomic distance is below 0.35 Angstrom. The 0.35 Angstrom criterion is the same one already used for CSD extraction and UFF eligibility.",
+  "failure_policy": "Preserve every non-converged, failed and clashing case with its reason and its final coordinates where finite. No complex is replaced, repaired, or removed because a downstream prediction is unfavourable.",
+  "inference_gate": "A separate independent coordinate audit and an all-geometry partition-overlap check must pass, and eligibility must be frozen, before any surrogate inference uses these coordinates.",
+  "inference_environment": "Surrogate inference uses the unchanged frozen study environment and the original five fixed-seed checkpoints. The MLIP relaxation runs in /home/ismael/mlip_polar_env so that neither the frozen inference runtime nor the MACE-OMOL-0 environment is modified.",
+  "targets": "Unchanged original DFT-geometry TD-DFT labels. This measures recovery of those targets from MLIP-relaxed inputs; it is not a TD-DFT calculation at the MLIP geometry.",
+  "calibration": "Use the original DFT-validation variance scale unchanged; do not recalibrate per geometry condition.",
+  "timing": "Record per-complex relaxation wall time and step count. These exclude CSD extraction, model loading and surrogate inference, and are not an end-to-end screening cost comparison against DFT optimisation followed by TD-DFT. Smoke relaxations on one L40S took 4-18 s per complex, two to three times the MACE-OMOL-0 cost, consistent with the 18 Angstrom receptive field and long-range features.",
+  "claims": "A converged MLIP relaxation is not evidence of correct transition-metal coordination geometry or of accurate excited-state properties. Results describe this checkpoint and this relaxation procedure on this cohort, not machine-learned potentials in general. Agreement or disagreement with the MACE-OMOL-0 run is reported, never used to select.",
+  "batch_size": 128,
+  "supersedes": "The MACE-OMOL-0 protocol in revision/protocol_mlip.json recorded MACE-POLAR-1-L as not instantiable. That record was wrong: the first attempt used the PyPI mace-torch 0.3.16 release with the wrong dependency URL. The documented route (mace main branch plus graph_longrange from WillBaldwin0/graph_electrostatics at v0.4.4) works. MACE-POLAR-1 is the model the reviewer named and becomes the primary MLIP condition; the completed MACE-OMOL-0 run is retained unchanged as a second potential.",
+  "environment": {
+    "path": "/home/ismael/mlip_polar_env",
+    "mace_torch": "git+https://github.com/ACEsuit/mace.git@7913afb6fa729878d20886b84a2079523727d958 (main branch HEAD on 2026-10-23; the PyPI 0.3.16 release is incompatible with graph_longrange 0.4.4 at PolarMACE.precompute_geometry)",
+    "graph_longrange": "git+https://github.com/WillBaldwin0/graph_electrostatics.git@6a86de5e3ed35fd86a55fc046aa085fe48a72764 (tag v0.4.4)",
+    "torch": "2.14.1+computecanada",
+    "ase": "3.29.0+computecanada",
+    "e3nn": "0.4.4+computecanada",
+    "separation": "Distinct from both /home/ismael/mlip_relax_env (MACE-OMOL-0 run, untouched) and the frozen study runtime used for inference."
+  },
+  "external_field_V_per_angstrom": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "geometry_tag": "MACE_POLAR_1_L_from_CSD",
+  "condition_name": "mlip_polar_from_csd",
+  "spin_verification_receipt": {
+    "path": "revision/results/mlip_polar_smoke_20261023.json",
+    "oh_radical_spin2_minus_spin1_eV": -2.0423609929898703,
+    "conclusion": "atoms.info['spin'] is the multiplicity 2S+1; closed-shell singlets take spin 1",
+    "gpu_smoke_job": "1909427",
+    "smoke_relaxations": [
+      {
+        "id": "ABAVAA",
+        "n_atoms": 54,
+        "steps": 30,
+        "converged": true,
+        "seconds": 6.143470295704901
+      },
+      {
+        "id": "CIXGUN",
+        "n_atoms": 48,
+        "steps": 27,
+        "converged": true,
+        "seconds": 4.368835024535656
+      },
+      {
+        "id": "IMIQEA",
+        "n_atoms": 40,
+        "steps": 52,
+        "converged": true,
+        "seconds": 7.5953736659139395
+      },
+      {
+        "id": "RUQNEW",
+        "n_atoms": 82,
+        "steps": 70,
+        "converged": true,
+        "seconds": 17.606537356041372
+      },
+      {
+        "id": "ZONVOQ",
+        "n_atoms": 78,
+        "steps": 22,
+        "converged": true,
+        "seconds": 5.1479616984725
+      }
+    ]
+  }
+}

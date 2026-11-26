@@ -1,0 +1,204 @@
+{
+  "status": "frozen_training_only_baseline_constants",
+  "created_utc": "2026-10-19T17:17:20.272564+00:00",
+  "parent_evaluation_protocol_sha256": "dedf2afdcaf38b76444fb0ae970de2740cd20e4329118682513c1c32e1795193",
+  "test_eligibility_sha256": "0d9953572b7735a7df4cbedb10581b2e2b5d145e86f99cc624985688ce3965f4",
+  "studies": {
+    "metal_Fe": {
+      "kind": "new_inner_train_only",
+      "train_n": 56454,
+      "inner_ids_sha256": {
+        "train": "50050dd8d18f8b37dbd5d752b5d3c010ba4899c75cac7232bb4824d8e90def61",
+        "val": "a6e8912480599845a70df004571ca98e014ce966dd1cb08cc59debdc0945f08f"
+      },
+      "fitted_constants": "revision/results/generalization_baseline_constants/metal_Fe/fitted_constants.json",
+      "fitted_constants_sha256": "d868f5afb56e2fcb329a4c90eed118b8951d0595444d97bd4878dd2f597bcbac",
+      "native_audit": "revision/results/generalization_baseline_constants/metal_Fe/native_audit.json",
+      "local_audit": "revision/results/generalization_baseline_constants/metal_Fe/local_audit.json"
+    },
+    "metal_Ru": {
+      "kind": "new_inner_train_only",
+      "train_n": 54320,
+      "inner_ids_sha256": {
+        "train": "187ec7cf355d5dc112d5a222bd5b9b750f04b174f3fb455970967284ce646d1f",
+        "val": "91fb51622e6538a6ec726f4b529083df764b080545f0f1687d2bd56301c75021"
+      },
+      "fitted_constants": "revision/results/generalization_baseline_constants/metal_Ru/fitted_constants.json",
+      "fitted_constants_sha256": "3142fe6f789576c4dc59d1ac19e76c9f4b417d3f1e6a13f3f9e4403ac6c4e1de",
+      "native_audit": "revision/results/generalization_baseline_constants/metal_Ru/native_audit.json",
+      "local_audit": "revision/results/generalization_baseline_constants/metal_Ru/local_audit.json"
+    },
+    "metal_Ir": {
+      "kind": "new_inner_train_only",
+      "train_n": 56450,
+      "inner_ids_sha256": {
+        "train": "7098b55ac6f9aad5fb9d92d817a58f44e1a642ef298aff2fb5e9919828171278",
+        "val": "d18a0ed26a5a68a7d7448785b444a6be481871ac3e593fbb841bf41acae96cb8"
+      },
+      "fitted_constants": "revision/results/generalization_baseline_constants/metal_Ir/fitted_constants.json",
+      "fitted_constants_sha256": "d074fd300e85e4749834dbc221c4486f12cb18a7b8dd22a548ab9ce1afa9779f",
+      "native_audit": "revision/results/generalization_baseline_constants/metal_Ir/native_audit.json",
+      "local_audit": "revision/results/generalization_baseline_constants/metal_Ir/local_audit.json"
+    },
+    "charge_-1": {
+      "kind": "new_inner_train_only",
+      "train_n": 58053,
+      "inner_ids_sha256": {
+        "train": "110839ed4097377608607d0daa178ea80f9be00231b78618482ccc287ef4eb3a",
+        "val": "5aef62de9a760fa146890df30591f289a4561b2398d8659526e7b1a551ae603d"
+      },
+      "fitted_constants": "revision/results/generalization_baseline_constants/charge_-1/fitted_constants.json",
+      "fitted_constants_sha256": "0158f25140e74031280d462664620aea7561cc4a6ff0e207b69a3332b177832c",
+      "native_audit": "revision/results/generalization_baseline_constants/charge_-1/native_audit.json",
+      "local_audit": "revision/results/generalization_baseline_constants/charge_-1/local_audit.json"
+    },
+    "charge_+1": {
+      "kind": "new_inner_train_only",
+      "train_n": 50603,
+      "inner_ids_sha256": {
+        "train": "2da46e1a08390556c3342e8c323f187dfc5dddcd0eb82304ec73e2e1c491ba9e",
+        "val": "f34730ebc1e64ff4e4b866d47e0018813ae3c907d0c387dafc9261d39a9ddf8b"
+      },
+      "fitted_constants": "revision/results/generalization_baseline_constants/charge_+1/fitted_constants.json",
+      "fitted_constants_sha256": "e61b806af489456cc9250ae1a5d2083957dbfe0c0b3762ff9557f1f519961d86",
+      "native_audit": "revision/results/generalization_baseline_constants/charge_+1/native_audit.json",
+      "local_audit": "revision/results/generalization_baseline_constants/charge_+1/local_audit.json"
+    },
+    "size_above_72_atoms": {
+      "kind": "new_inner_train_only",
+      "train_n": 48172,
+      "inner_ids_sha256": {
+        "train": "19374390ace1a25da8ae38e41dcdbd95b46db39493f973a8eb574ec66adbcfbd",
+        "val": "8ea679262edd2a91773a01caac818a0c48746dbabf838c89174faa814c31af15"
+      },
+      "fitted_constants": "revision/results/generalization_baseline_constants/size_above_72_atoms/fitted_constants.json",
+      "fitted_constants_sha256": "be2896cde02854f147741e8eb9c970224fc9cedc827fb39a084cb90b67c20922",
+      "native_audit": "revision/results/generalization_baseline_constants/size_above_72_atoms/native_audit.json",
+      "local_audit": "revision/results/generalization_baseline_constants/size_above_72_atoms/local_audit.json"
+    },
+    "triphenylphosphine": {
+      "kind": "new_inner_train_only",
+      "train_n": 55309,
+      "inner_ids_sha256": {
+        "train": "f211aa0bb23944ad8fcbdb111582042878889007a10d6bef197f6d1051286c14",
+        "val": "1d873171eac695c1b8c0a043c42fd2e4d07142ad301a6e269754778415a54ed8"
+      },
+      "fitted_constants": "revision/results/generalization_baseline_constants/triphenylphosphine/fitted_constants.json",
+      "fitted_constants_sha256": "57f610af754abfd40ec3685dd643df939d6b2d075040b0fcaaf28f1841762b15",
+      "native_audit": "revision/results/generalization_baseline_constants/triphenylphosphine/native_audit.json",
+      "local_audit": "revision/results/generalization_baseline_constants/triphenylphosphine/local_audit.json"
+    },
+    "2_2_bipyridine": {
+      "kind": "new_inner_train_only",
+      "train_n": 57386,
+      "inner_ids_sha256": {
+        "train": "e387b632860bdff6b8bd923841af7ca77933f7896b9984c4b8708aa4f953ea6e",
+        "val": "55d94940741b3be9365e2eb774dba182dc938edb092f091d64fbd843df61d2c0"
+      },
+      "fitted_constants": "revision/results/generalization_baseline_constants/2_2_bipyridine/fitted_constants.json",
+      "fitted_constants_sha256": "5e63bd3d9c47ffb2b7848db5b0178d34087a4baf3a02ee1b89e6cc37a179e18d",
+      "native_audit": "revision/results/generalization_baseline_constants/2_2_bipyridine/native_audit.json",
+      "local_audit": "revision/results/generalization_baseline_constants/2_2_bipyridine/local_audit.json"
+    },
+    "learning_0.01": {
+      "kind": "new_inner_train_only",
+      "train_n": 784,
+      "inner_ids_sha256": {
+        "train": "aa3470f3db5ed1830ac6eb9123efd0a0b6d9df5858ae00040d25ffe1af06b580",
+        "val": "6fd698b248046ab37cad698cded0dd701cd474d6347230401498db59547f744f"
+      },
+      "fitted_constants": "revision/results/generalization_baseline_constants/learning_0.01/fitted_constants.json",
+      "fitted_constants_sha256": "c85c0f1c0b1dd353fcfd80cb772943ffdf4946e6947f92bb2ef1a8e57fce9a8a",
+      "native_audit": "revision/results/generalization_baseline_constants/learning_0.01/native_audit.json",
+      "local_audit": "revision/results/generalization_baseline_constants/learning_0.01/local_audit.json"
+    },
+    "learning_0.1": {
+      "kind": "new_inner_train_only",
+      "train_n": 6058,
+      "inner_ids_sha256": {
+        "train": "75ae0ce2129046763112040737e2d6d4569424078244f7a57c2323df8f31f3a9",
+        "val": "6fd698b248046ab37cad698cded0dd701cd474d6347230401498db59547f744f"
+      },
+      "fitted_constants": "revision/results/generalization_baseline_constants/learning_0.1/fitted_constants.json",
+      "fitted_constants_sha256": "dbc72e351f44f652b7044270632cfb63c0517acc400d254b55844aea8eb1b98c",
+      "native_audit": "revision/results/generalization_baseline_constants/learning_0.1/native_audit.json",
+      "local_audit": "revision/results/generalization_baseline_constants/learning_0.1/local_audit.json"
+    },
+    "learning_0.5": {
+      "kind": "new_inner_train_only",
+      "train_n": 29785,
+      "inner_ids_sha256": {
+        "train": "514e0e976c968d0e90c0aa2deb19b156f6a655147def0da491b535170272bd49",
+        "val": "6fd698b248046ab37cad698cded0dd701cd474d6347230401498db59547f744f"
+      },
+      "fitted_constants": "revision/results/generalization_baseline_constants/learning_0.5/fitted_constants.json",
+      "fitted_constants_sha256": "13f799ac4f23f3200e181bf93f777f1a409d4574996e06e5cc7781b7dbf50a84",
+      "native_audit": "revision/results/generalization_baseline_constants/learning_0.5/native_audit.json",
+      "local_audit": "revision/results/generalization_baseline_constants/learning_0.5/local_audit.json"
+    },
+    "learning_1.0": {
+      "kind": "reused_original_full_data",
+      "train_n": 59417,
+      "inner_ids_sha256": {
+        "train": "166686fc7bb33985bd7c7d62a186d1b8b2d3a9401be9df7b022d07aa2d2a1d12",
+        "val": "6fd698b248046ab37cad698cded0dd701cd474d6347230401498db59547f744f"
+      },
+      "fitted_constants": "revision/results/trivial_baselines_validation/fitted_constants.json",
+      "fitted_constants_sha256": "9893a3748895788a4f891bc5c0938ddbcd210fc1257f607255f6636c64cdb347",
+      "native_audit": "revision/results/trivial_baselines_validation/native_audit.json",
+      "local_audit": "revision/results/trivial_baselines_validation/local_audit.json"
+    }
+  },
+  "verified_files_sha256": {
+    "revision/results/generalization_baseline_constants/metal_Fe/fitted_constants.json": "d868f5afb56e2fcb329a4c90eed118b8951d0595444d97bd4878dd2f597bcbac",
+    "revision/results/generalization_baseline_constants/metal_Fe/native_audit.json": "59b6d23ee93a3616771ee6b898b0d41863abf56852165c4859b83f687cad2311",
+    "revision/results/generalization_baseline_constants/metal_Fe/local_audit.json": "ba0ac442057e98aa3ea9dd0776305525074f28940ac7bdc697e73cd2884d328f",
+    "revision/results/generalization_baseline_constants/metal_Ru/fitted_constants.json": "3142fe6f789576c4dc59d1ac19e76c9f4b417d3f1e6a13f3f9e4403ac6c4e1de",
+    "revision/results/generalization_baseline_constants/metal_Ru/native_audit.json": "ba895cea38696dcae4f25a3c56e0a6f1a7710299821f9b6426c2cd40899f7b09",
+    "revision/results/generalization_baseline_constants/metal_Ru/local_audit.json": "365a6646870099088ae7f38f85a27b76101835558ed279c7097835ddc413984e",
+    "revision/results/generalization_baseline_constants/metal_Ir/fitted_constants.json": "d074fd300e85e4749834dbc221c4486f12cb18a7b8dd22a548ab9ce1afa9779f",
+    "revision/results/generalization_baseline_constants/metal_Ir/native_audit.json": "311af2fc70bc3d43b6c070663be433239006b6e8de33e318d22db510628641ee",
+    "revision/results/generalization_baseline_constants/metal_Ir/local_audit.json": "24764091edcd26cb21ad1bb5b4898cbbd212794e3363cf7a74d3668adad2be94",
+    "revision/results/generalization_baseline_constants/charge_-1/fitted_constants.json": "0158f25140e74031280d462664620aea7561cc4a6ff0e207b69a3332b177832c",
+    "revision/results/generalization_baseline_constants/charge_-1/native_audit.json": "73c9c9b902603ef406232945a92173e27f18801cbf0e5be3b5170f18177e3429",
+    "revision/results/generalization_baseline_constants/charge_-1/local_audit.json": "49093ebea46479adb52b18b266dc126b172be1b0342f72c99fce1acc2e5888b8",
+    "revision/results/generalization_baseline_constants/charge_+1/fitted_constants.json": "e61b806af489456cc9250ae1a5d2083957dbfe0c0b3762ff9557f1f519961d86",
+    "revision/results/generalization_baseline_constants/charge_+1/native_audit.json": "0d06b39315b3a9308b878498172339b0bea75f643372213f973dcf81c9bfb333",
+    "revision/results/generalization_baseline_constants/charge_+1/local_audit.json": "7ff4fa64b2164f1a4684384811d92836c9da9862dcea19da37153afb4a552ca6",
+    "revision/results/generalization_baseline_constants/size_above_72_atoms/fitted_constants.json": "be2896cde02854f147741e8eb9c970224fc9cedc827fb39a084cb90b67c20922",
+    "revision/results/generalization_baseline_constants/size_above_72_atoms/native_audit.json": "c2d86f33191c03f5107f740e2973e449821e42119ad65dddf7e3ec76fa8ce6a2",
+    "revision/results/generalization_baseline_constants/size_above_72_atoms/local_audit.json": "61ba0ca032e938d228498521cfdb3a0a55eb5ea21abc186a253671c15b678166",
+    "revision/results/generalization_baseline_constants/triphenylphosphine/fitted_constants.json": "57f610af754abfd40ec3685dd643df939d6b2d075040b0fcaaf28f1841762b15",
+    "revision/results/generalization_baseline_constants/triphenylphosphine/native_audit.json": "866879474316327bf4f9bc8c5a03c87f8514e8587952ac8926fd445486296a93",
+    "revision/results/generalization_baseline_constants/triphenylphosphine/local_audit.json": "8af6f8bbc65e0d4ccf4ee7cfaf9e30c1599b10361de1dea281d0f1a4c97627a4",
+    "revision/results/generalization_baseline_constants/2_2_bipyridine/fitted_constants.json": "5e63bd3d9c47ffb2b7848db5b0178d34087a4baf3a02ee1b89e6cc37a179e18d",
+    "revision/results/generalization_baseline_constants/2_2_bipyridine/native_audit.json": "5f4b82f148955a739f47a1b421365f55353f2d2b244c6bb9cdcdd5b53e156f5b",
+    "revision/results/generalization_baseline_constants/2_2_bipyridine/local_audit.json": "b3f15e231eb5651af435870b60d6fff7d3caae99b67245bdbb16a6127e22737f",
+    "revision/results/generalization_baseline_constants/learning_0.01/fitted_constants.json": "c85c0f1c0b1dd353fcfd80cb772943ffdf4946e6947f92bb2ef1a8e57fce9a8a",
+    "revision/results/generalization_baseline_constants/learning_0.01/native_audit.json": "853fa0a60599274460dc24d1d8000e6de7142ee23b9d0597f3b9d2ed2e0812de",
+    "revision/results/generalization_baseline_constants/learning_0.01/local_audit.json": "11f9586b60c66725bff9bb0b9a0fbcb980539d56be148973285157e4229d26f7",
+    "revision/results/generalization_baseline_constants/learning_0.1/fitted_constants.json": "dbc72e351f44f652b7044270632cfb63c0517acc400d254b55844aea8eb1b98c",
+    "revision/results/generalization_baseline_constants/learning_0.1/native_audit.json": "050104f9a2ca756dcb5c68528855f8563b8771f30d2737a62ec747f3e8b7e2b6",
+    "revision/results/generalization_baseline_constants/learning_0.1/local_audit.json": "853b6434621de1b7550bbed0e4d07bcfa94a533fbd45659b9279dfdaf3456f68",
+    "revision/results/generalization_baseline_constants/learning_0.5/fitted_constants.json": "13f799ac4f23f3200e181bf93f777f1a409d4574996e06e5cc7781b7dbf50a84",
+    "revision/results/generalization_baseline_constants/learning_0.5/native_audit.json": "52c440873d58e0cccb55a5a5ba32c554a0c6a029913831cf21a50b63d86daea1",
+    "revision/results/generalization_baseline_constants/learning_0.5/local_audit.json": "9ab992f66b68c5303273304fb69adca9e735baeea7de5aa659761764a8229693",
+    "revision/results/model_baseline_comparison_validation/manifest.json": "4641305af2e0d317ff5c609fe315dc414f19fbe4220fda0bf98649c0b47e2cdd",
+    "revision/protocol_model_baseline_comparison.json": "f6469707474328ed0613f2b74b29d85c187f29c03289feed89e04bb96c71a744",
+    "revision/results/trivial_baselines_validation/manifest.json": "bab665d163afea10a413bcb890fd90073c229db427a26c43c50c468c078d6eb7",
+    "revision/results/trivial_baselines_validation/fitted_constants.json": "9893a3748895788a4f891bc5c0938ddbcd210fc1257f607255f6636c64cdb347",
+    "revision/results/trivial_baselines_validation/metrics.json": "d5decda32ddfda89b7d01a10dcf41edd6d0ee68231677e27a28280bae18ec41d",
+    "revision/results/trivial_baselines_validation/per_complex_spectrum_scores.npz": "b43844d1fa94a851230488068c3808c32f92ac18a205918eed1d306ae233e269",
+    "revision/results/trivial_baselines_validation/native_audit.json": "49319f65fe198999d276f794b98aad972b7b95ebf568d0b5c59fb2e8dad0ae77",
+    "revision/results/trivial_baselines_validation/local_audit.json": "a984cc832d98bfbe8bb7bfc251d9c9fd6e3c519d0f8008f6e0ba6e57eaf3b855",
+    "revision/results/generalization_full_baseline_reuse.json": "8ec592a5ec887c78cb05c03e9740642be56f2d0ce15d589d199dae0300dd59db"
+  },
+  "native_job": "1846223",
+  "new_studies_audited": 11,
+  "full_data_constants_reused_without_refitting": true,
+  "test_inference_authorized": false,
+  "held_domain_inference_authorized": false,
+  "outer_targets_read": false,
+  "execution_readiness": false,
+  "limits": "Fitted from each study inner train only; frozen without new outer inference. This registry does not authorize testing and does not establish final evaluation readiness."
+}

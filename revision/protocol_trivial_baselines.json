@@ -1,0 +1,35 @@
+{
+  "status": "frozen_before_baseline_calculation",
+  "created_utc": "2026-10-14T10:18:00Z",
+  "scope": "Training-only fitted constants evaluated on original validation only",
+  "test_inference_authorized": false,
+  "held_domain_inference_authorized": false,
+  "states": 30,
+  "solvents": ["gasphase", "acetone"],
+  "families": ["energy", "logf", "band", "peak_energy", "peak_logf", "peak_logwidth", "ct", "nto"],
+  "counts": {"train": 59417, "val": 7431},
+  "ids_sha256": {"train": "166686fc7bb33985bd7c7d62a186d1b8b2d3a9401be9df7b022d07aa2d2a1d12", "val": "6fd698b248046ab37cad698cded0dd701cd474d6347230401498db59547f744f"},
+  "input_sha256": {
+    "outputs/phase1/development_cleaned.parquet": "afce9d3cb538594c7e2f37d0c7a80ae085512f37cc5a71ae1493da4ef9dc1700",
+    "outputs/phase1/splits/development.json": "29de20a0b1325915920d7cff88f8005fd581dc9bc16d580665456de9370cb4ef",
+    "outputs/phase1/data_fingerprint.json": "7855590e999b7c1d40fd0e35279beaeaf3d3ff1cab44c5e4ad6e03a41575c9eb",
+    "revision/protocol_test_eligibility.json": "0d9953572b7735a7df4cbedb10581b2e2b5d145e86f99cc624985688ce3965f4"
+  },
+  "regression": "One masked training mean per environment and output, independently for energy, logf, regional energy/logf/logwidth and occupied/virtual NTO fractions. Also a statewise training mean of raw f reconstructed by float64 expm1 of the stored logf labels. Report MAE/RMSE/R2 per state and pooled; training means are not necessarily MAE-optimal constants. Missing training support remains unavailable, never zero. No validation fitting.",
+  "classification": "Report training and validation priors separately. Predict the training-majority class with fixed-label-order tie breaking: ddT, LLCT, MLCT, LMCT. Conditional CT requires its original label mask. For the five-class end-to-end task, no qualifying visible band is a fifth class; visible molecules without a CT annotation are excluded and counted. Report both the five-class training-majority predictor and separate training-majority visible-band plus conditional-CT predictors. Regional band baselines include training-majority and always-present controls; report confusion, positive F1, precision, recall and specificity, including undefined denominators.",
+  "spectrum": {
+    "states": 30,
+    "grid_eV": [0.5, 8.0],
+    "grid_points": 256,
+    "sigma_eV": 0.2,
+    "gaussian": "sum_i f_i exp(-(E-E_i)^2/(2 sigma^2)), same unnormalized Gaussians as original evaluation",
+    "uniform_f": "One positive scalar per environment, equal to the training-set mean raw f over all training molecules and all30 states. Use this same amplitude for every transition; never scale to validation reference intensity.",
+    "controls": ["exact_TDDFT_energies_uniform_training_f_oracle", "single_training_average_spectrum"],
+    "average": "Arithmetic mean of all broadened training spectra on the fixed grid, not a broadened spectrum of the mean energies and intensities; no per-spectrum normalization before averaging.",
+    "metrics": "Per-complex cosine dot(P,T)/(norm(P)norm(T)+1e-12) and normalized IAE sum(abs(P-T))/(sum(T)+1e-12), then equal-weight molecule averages. Uniform energy-grid integration factors cancel in IAE. Report zero/numerically negligible reference spectra and keep original epsilon convention. All30 states used, including lines with tails outside the finite grid.",
+    "limits": "Oracle uses each evaluated molecule's TD-DFT energies, so is not a deployable predictor. It isolates oscillator-strength information at exact positions. IAE depends on the predeclared amplitude convention; cosine is insensitive to positive overall scaling apart from the numerical epsilon. Predicted-energy/uniform-f controls will reuse this same training amplitude, grid and width when model comparisons are assembled; no baseline selection."
+  },
+  "solvent_shift": "Acetone minus gas-phase energy at each state index, S1-S30. Compare zero shift and paired training-mean shift. Labels are energy-ranked states, not verified matching electronic characters across solvents.",
+  "precision": "Use canonical float64 development labels. Reconstruct raw f with float64 expm1, not a float32 SIMD transform. Cross-runtime metrics must match1e-12 absolute/relative; report, investigate and preserve any failed checks.",
+  "reporting": "Validation-only context for R1.6/R1.7, not replacement test results. Keep all controls, failures and unfavorable findings. No hyperparameter, threshold, membership or intensity-scale tuning from validation results. Separate saved evaluation authorization remains mandatory for any test or held-domain evaluation."
+}

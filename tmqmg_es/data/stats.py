@@ -1,4 +1,4 @@
-"""Generate a beginner-accessible dataset report."""
+"""Generate a beginner-accessible revised dataset report."""
 
 from __future__ import annotations
 

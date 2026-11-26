@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "created_utc": "2026-07-24T18:08:15.745047+00:00",
-  "packaged_source_root": "source_inputs",
+  "source_root_at_freeze": "/Users/ismael/Downloads/ML_TMC_ES",
   "host": "Ismaels-MacBook-Pro.local",
   "hash_algorithm": "SHA-256",
   "directory_aggregate_definition": "SHA256 over sorted lines of relative_path NUL bytes NUL file_sha256 newline",
@@ -17,6 +17,7 @@
       "sha256": "3920c1c8f4ec81bc8e44b8d0256a7da1e36c8805c3c0adfd47e50c46e633f473"
     },
     {
+      "path": "ML_pretrained_weights/mace_mp0_medium_fp32.model",
       "bytes": 44436447,
       "sha256": "854718eec598c3608e58a5fe552b472f332d9bcc0c1b8edca267e2760907c26b"
     },

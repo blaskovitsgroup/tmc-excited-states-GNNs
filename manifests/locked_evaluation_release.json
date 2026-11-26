@@ -1,28 +1,28 @@
 {
   "schema_version": 2,
-  "status": "current_release",
+  "status": "current_v2_release",
   "created_utc": "2026-08-03T01:28:01.332967+00:00",
   "n_test_molecules": 7425,
   "provenance": {
-    "ensemble_manifest_sha256": "a78c136fc21a52a7fa3879b6b388c7d88c6679cb78de06bcf6ff2e0b07bdaf25",
-    "release_authorization_sha256": "fe2235abd2f43689f8d9054ba523dc113caf3698c85804bcd1e70d0596fb281e",
-    "original_unlock_record_sha256": "2c2d5439baf991cdb38199193f204a2a1fce8e4b5bf42b34867d32d9d932de35"
+    "ensemble_manifest_sha256": "409d5c34eedcd928bfe2ca099886719eaf7817b95d45b2e85cc648e05e1370cb",
+    "release_authorization_sha256": "d55fa877663d4c1fd660aeb912f22e0605a93b9731c5ebde91a9b2e76baa7c52",
+    "original_unlock_record_sha256": "095bcdce52353723e6e9bcd721981c7e88cfcff1c5999e531f35e44835c548a2"
   },
   "result_artifact_sha256": {
-    "locked_evaluation_ledger.json": "24d2172d71919c8488f54d53568cf2c89586390a37321342e7fe252fa1a0b334",
-    "locked_test_results.json": "51af57c887424b89133154183780a1639b5e0586465fab465c1f42d9e84b11fc",
+    "locked_evaluation_ledger.json": "fa4388bf0bdb0fe71757920f89fe61d466f3603249493c59b7b984e530ee9b36",
+    "locked_test_results.json": "39c7d1ac9da35c5f47429af9bee5cad351433b2afe221b44358dc870309ed6d2",
     "locked_test_per_molecule_errors.csv": "3428ee74c76a766d30da0f08fd0955ab46ea48c8ce5929b2737714faf28b2014"
   },
   "models": {
     "schnet_3d": {
-      "reporting_status": "original_confirmatory",
+      "reporting_status": "original_v2_confirmatory",
       "n_valid_fixed_seeds": 5,
       "primary_joint_molecule_mae_eV": 0.13237032904589652,
       "gasphase_mae_eV": 0.13563849165497135,
       "acetone_mae_eV": 0.12910216643682165
     },
     "painn_3d": {
-      "reporting_status": "original_confirmatory",
+      "reporting_status": "original_v2_confirmatory",
       "n_valid_fixed_seeds": 5,
       "primary_joint_molecule_mae_eV": 0.126725296362022,
       "gasphase_mae_eV": 0.12980012360118187,
@@ -43,7 +43,7 @@
       "acetone_mae_eV": 0.12662340232440586
     },
     "graph_dnatq": {
-      "reporting_status": "original_confirmatory",
+      "reporting_status": "original_v2_confirmatory",
       "n_valid_fixed_seeds": 5,
       "primary_joint_molecule_mae_eV": 0.13924515063226992,
       "gasphase_mae_eV": 0.14181895002578912,
@@ -64,14 +64,28 @@
       "acetone_mae_eV": 0.1200678845102973
     },
     "painn_dnatq_fusion": {
-      "reporting_status": "original_confirmatory",
+      "reporting_status": "original_v2_confirmatory",
       "n_valid_fixed_seeds": 5,
       "primary_joint_molecule_mae_eV": 0.12317449929658845,
       "gasphase_mae_eV": 0.12532394435744226,
       "acetone_mae_eV": 0.12102505423573466
     },
+    "mace_mp_exact_random": {
+      "reporting_status": "original_v2_confirmatory",
+      "n_valid_fixed_seeds": 5,
+      "primary_joint_molecule_mae_eV": 0.14017342587881518,
+      "gasphase_mae_eV": 0.14414949936745008,
+      "acetone_mae_eV": 0.13619735239018027
+    },
+    "mace_mp_exact_pretrained": {
+      "reporting_status": "original_v2_descriptive_only",
+      "n_valid_fixed_seeds": 3,
+      "primary_joint_molecule_mae_eV": 0.13226876770039367,
+      "gasphase_mae_eV": 0.13590401100824712,
+      "acetone_mae_eV": 0.1286335243925402
+    },
     "xgboost_descriptors": {
-      "reporting_status": "original_confirmatory",
+      "reporting_status": "original_v2_confirmatory",
       "n_valid_fixed_seeds": 5,
       "primary_joint_molecule_mae_eV": 0.344757339624318,
       "gasphase_mae_eV": 0.337286946721283,
@@ -95,6 +109,19 @@
       "multiplicity_p_value": 9.99950002499875e-05,
       "holm_adjusted_p": 0.0002999850007499625,
       "decision": "practical_tie"
+    },
+    {
+      "model_A": "mace_mp_exact_pretrained",
+      "model_B": "mace_mp_exact_random",
+      "status": "not_tested",
+      "reason": "fewer_than_four_valid_fixed_seeds",
+      "ineligible_models": [
+        "mace_mp_exact_pretrained"
+      ],
+      "paired_bootstrap_p_raw": null,
+      "multiplicity_p_value": 1.0,
+      "holm_adjusted_p": 1.0,
+      "decision": "not_tested_ineligible_ensemble"
     },
     {
       "mean_A_minus_B_eV": -0.22158284032772954,
@@ -121,11 +148,11 @@
     "preregistered_family_size": 3,
     "ineligible_comparison_multiplicity_p_value": 1.0
   },
-  "source_audit": {
-    "description": "Historical audit of the research release before packaging. Current package checks are documented in publication/VALIDATION.md.",
+  "audit": {
     "status": "passed",
     "checks_passed": 556,
     "checks_failed": 0,
+    "command": ".venv/bin/python scripts/audit_locked_release.py",
     "scope": [
       "canonical artifact hashes",
       "post-confirmatory rerun provenance",

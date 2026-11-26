@@ -12,6 +12,8 @@ import torch.nn as nn
 from torch_geometric.utils import softmax
 
 from .backbone import (
+    MACEExactPretrainedBackbone,
+    MACEExactRandomBackbone,
     PaiNNBackbone,
     SchNetBackbone,
 )
@@ -21,6 +23,8 @@ from .natqg_encoder import NatQGEncoder
 BACKBONES = {
     "schnet": SchNetBackbone,
     "painn": PaiNNBackbone,
+    "mace_mp_exact_random": MACEExactRandomBackbone,
+    "mace_mp_exact_pretrained": MACEExactPretrainedBackbone,
 }
 
 
@@ -94,8 +98,11 @@ class TMCExcitonNet(nn.Module):
             self.readout = None
             cin = self.natqg.out_dim + hidden + 1  # graph + solvent + charge
         else:
+            backbone_kwargs = {}
+            if backbone.startswith("mace_mp_exact_"):
+                backbone_kwargs["initialization_seed"] = backbone_initialization_seed
             self.backbone = BACKBONES[backbone](
-                hidden, n_interactions, n_rbf, cutoff
+                hidden, n_interactions, n_rbf, cutoff, **backbone_kwargs
             )
             self.readout = MetalAttentionReadout(hidden)
             cin = self.readout.out_dim + hidden + 1  # + solvent + charge
@@ -122,7 +129,9 @@ class TMCExcitonNet(nn.Module):
         return self.cond(torch.cat([g, s, charge[:, None]], dim=-1))
 
     def embed(self, batch) -> torch.Tensor:
-        """Return the molecular embedding before solvent conditioning."""
+        """Solvent-independent per-molecule graph embedding g (before solvent/state
+        conditioning). Used as a fixed molecular fingerprint for downstream tasks
+        such as Bayesian-optimization active learning."""
         n_graphs = batch.ptr.numel() - 1
         if self.regime == "G":  # graph-only: NBO/2D graph alone
             return self.natqg(

@@ -1,0 +1,1404 @@
+{
+  "status": "frozen_validation_only_topology_ensemble",
+  "condition": "nbo_connectivity_matched_subset_mean",
+  "fixed_seeds": [
+    2737188456,
+    1409281222,
+    2696188251,
+    3663425383,
+    451851728
+  ],
+  "members": [
+    {
+      "seed": 2737188456,
+      "index": 5,
+      "selected_epoch": 273,
+      "prediction_sha256": "e79dce08b9eb7b3ea4b2daa494bc58a6b190d6a8e36d6fae991e36a0bd675397",
+      "artifact_sha256": {
+        "report.json": "cbf3e2d535020e992bc8d19ed164823ff19f1620c2b24708a732905348a0f015",
+        "run_manifest.json": "19f24ec35056d9292e52b8c77031ac8e7f29cfd53cb17578a8884bbc55b28470",
+        "topology_initialization.json": "c58c233812aa175da26defc1c117bd45bb4df8b2ddf347a0024e85bc593bb8cf",
+        "best.pt": "633cfcc37c029004203c11a5230e4493376e842c5fcf02b8ee45eb6755fcb2be",
+        "last.pt": "16406f6a09d17d41839c0ebd25e2ee3e1cb72a059456538562e9163e8b4f8e22",
+        "validation_energy_predictions.npz": "3271c5a02fb54149a79b301dad56d74c1eb9aedc685042c3aa96af0759a88247"
+      }
+    },
+    {
+      "seed": 1409281222,
+      "index": 6,
+      "selected_epoch": 205,
+      "prediction_sha256": "f68a946762bf7dfe5726059a9bd31209d160e0d11eef952aee532947d046d4e4",
+      "artifact_sha256": {
+        "report.json": "cc9f05e8682b4a50e8b5947a9cb29a01cfe0dc525acc0ab276c9be9b7cb13c81",
+        "run_manifest.json": "6b2a6e74cfaaa2e482e3aa8bebae795036292f7240232bfd56acfc376d7e0ca1",
+        "topology_initialization.json": "b6fe60ae7ed668e2b6cbbc998a3b54df24a35e3d1f94e5fda66e8082347dea8d",
+        "best.pt": "479adb29d40f70f270ba4055ef1c5a776fd211c9c537179b2c7b47da056178c3",
+        "last.pt": "20b5efe07dc373ee9df46ed5175acf0b7f8f673b5c2da08c028a5b5d11406d05",
+        "validation_energy_predictions.npz": "912616687ac5986b765ed8067b63380690f080f301b3d6a9f245c825c659cbf9"
+      }
+    },
+    {
+      "seed": 2696188251,
+      "index": 7,
+      "selected_epoch": 260,
+      "prediction_sha256": "65083358b1087ee96c444686cb9d24513de63dd994afcadc07a91e636371c16a",
+      "artifact_sha256": {
+        "report.json": "c554a956e3485b1ab3dc040b4dc3ffbbbf611bb29030100ae31b87d225f73ad4",
+        "run_manifest.json": "38e8afe72a62e6cace2662191c490abb9a3a454538f0057c406225defeeedcc2",
+        "topology_initialization.json": "d1d630e1aaa8cf67b6a77b6b909e9694bdfd797c15eb418bf018e100445ef826",
+        "best.pt": "a560329699a9dc3e7c1e4f0134240f3f9ed5e87dd7ac24b50ac5d2316b01aea8",
+        "last.pt": "5d48d3a130ec0d4ca052bc6890bda24351df5622cd20a56e704f5ec8e49e4f6d",
+        "validation_energy_predictions.npz": "64a8d1eaacd32eb5ac9652ed72bbe1897e7834be23c7af7196c552774b352d9c"
+      }
+    },
+    {
+      "seed": 3663425383,
+      "index": 8,
+      "selected_epoch": 211,
+      "prediction_sha256": "71e88f254bf885db1a8b3a5eb11624527d657ed584d987056ae0e8bf07499012",
+      "artifact_sha256": {
+        "report.json": "358a7522961d948d91fbc77c1d3b36956d1a7b39f748f3ce4eca8866dd5086c1",
+        "run_manifest.json": "e0e552bef422e974495bb8e332591fc9444004bf21ec9f35b1480ffff870350b",
+        "topology_initialization.json": "1b5f48afd3aa32eed9a35d270271667108f59fb89c8d0cd37a73013b1303df9a",
+        "best.pt": "8f5477846c6fdaf0976993c02969757cdfa88ce898db8dcad276b88961d61787",
+        "last.pt": "c282b2aa282af0a82a0172db50758786b466e4ed2340f521ed9737445e94a788",
+        "validation_energy_predictions.npz": "58cf2e2e5abb9d22a33e001607f72179e76ae69fff04ed69d40cb25e207f64cc"
+      }
+    },
+    {
+      "seed": 451851728,
+      "index": 9,
+      "selected_epoch": 201,
+      "prediction_sha256": "b2298f0187d209c5fc91d7d9438838f0dd9aeee2bf2384397c14608ca85d8973",
+      "artifact_sha256": {
+        "report.json": "f997e5e4e2a075b86539e3714ea75ffc5c2d3af7d22cbceb99ebd18154f2abe9",
+        "run_manifest.json": "ba15f521800f297b02a716cabdd94cac507e4351c0105dae6f674e2db127a712",
+        "topology_initialization.json": "1e1f4348113c46ae437de3ba99de9d2e234595733f8212e9000210d8306a0445",
+        "best.pt": "43d1ea977c8dda13c256630f381cb63d66f75c30500cf20d5e3279c03f746a84",
+        "last.pt": "973e227c99f4a0f61c7871e3f7324018c719ce32b7c9f81abe70c4fcd5b66d27",
+        "validation_energy_predictions.npz": "8f1f8c5ada5a87654079b68619977aa34ba56ef9b6f35ba534893d20f8612f7f"
+      }
+    }
+  ],
+  "validation_molecules": 7125,
+  "training_molecules": 56953,
+  "ids_sha256": {
+    "train": "7d460d72eabe9265580504855d0adaf937be0e306cbd31c8087a09f4ee17f9aa",
+    "val": "52d50788abeaefc5d6785caf6a5dc0c949ba63781b663bc7753652d8e5f7cd44"
+  },
+  "family_metrics": {
+    "energy": {
+      "training_valid_labels_by_solvent_output": [
+        [
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953
+        ],
+        [
+          56952,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953
+        ]
+      ],
+      "valid_labels_by_solvent_output": [
+        [
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125
+        ],
+        [
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125
+        ]
+      ],
+      "unsupported_solvent_outputs": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "scored_labels_by_solvent_output": [
+        [
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125
+        ],
+        [
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125
+        ]
+      ],
+      "scored_labels": 427500,
+      "score": 0.14846126850544372,
+      "per_output_metric": [
+        0.2396100317572493,
+        0.20391563707814395,
+        0.18458991134313066,
+        0.18118367885041375,
+        0.18072541616961443,
+        0.1754793519031894,
+        0.17000752184851942,
+        0.16456575250074162,
+        0.1568301429548724,
+        0.15115932671753746,
+        0.148863372617519,
+        0.14435274236280515,
+        0.1415234798465894,
+        0.1381235704791578,
+        0.13672783972178304,
+        0.1350868167376839,
+        0.13402354475539072,
+        0.13182959078273981,
+        0.1305835049558261,
+        0.12979975932594479,
+        0.12899221665161115,
+        0.12899117423506065,
+        0.12821632192159843,
+        0.12741968733408718,
+        0.12722904999218593,
+        0.1267393789593897,
+        0.126304709705624,
+        0.12695695069476762,
+        0.1265696393613346,
+        0.12743793359880046
+      ],
+      "metric": "pooled_valid_label_mae",
+      "score_by_solvent": {
+        "gasphase": {
+          "score": 0.15365500121602077,
+          "per_output_metric": [
+            0.24080669710858352,
+            0.2068750004742384,
+            0.18743554175856977,
+            0.18526641546820616,
+            0.18422855464412036,
+            0.17843959962348335,
+            0.17361382774430684,
+            0.16851588146183127,
+            0.16129158159645957,
+            0.15727860628610507,
+            0.15535109676323886,
+            0.1505589020807668,
+            0.1481357257511324,
+            0.14544225132979607,
+            0.1426760797455699,
+            0.14094976054877825,
+            0.13961583518703835,
+            0.13748428832608445,
+            0.13614526040071231,
+            0.13591144920726758,
+            0.13496237519961013,
+            0.1349821452590387,
+            0.13367139077333953,
+            0.13314163398122542,
+            0.132737897935052,
+            0.13208342313336602,
+            0.13209744318580408,
+            0.13324687848385133,
+            0.13297697509891254,
+            0.13372751792413304
+          ],
+          "scored_labels": 213750
+        },
+        "acetone": {
+          "score": 0.14326753579486673,
+          "per_output_metric": [
+            0.23841336640591507,
+            0.20095627368204946,
+            0.18174428092769154,
+            0.17710094223262132,
+            0.17722227769510848,
+            0.17251910418289546,
+            0.16640121595273205,
+            0.160615623539652,
+            0.15236870431328517,
+            0.14504004714896984,
+            0.14237564847179912,
+            0.1381465826448435,
+            0.13491123394204638,
+            0.13080488962851955,
+            0.13077959969799624,
+            0.12922387292658957,
+            0.12843125432374308,
+            0.12617489323939515,
+            0.12502174951093992,
+            0.12368806944462203,
+            0.12302205810361215,
+            0.12300020321108253,
+            0.12276125306985727,
+            0.12169774068694897,
+            0.12172020204931987,
+            0.12139533478541335,
+            0.1205119762254439,
+            0.12066702290568389,
+            0.12016230362375667,
+            0.12114834927346789
+          ],
+          "scored_labels": 213750
+        }
+      },
+      "max_valid_target_roundoff": 4.7654823021048287e-07
+    },
+    "logf": {
+      "training_valid_labels_by_solvent_output": [
+        [
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953
+        ],
+        [
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953,
+          56953
+        ]
+      ],
+      "valid_labels_by_solvent_output": [
+        [
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125
+        ],
+        [
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125
+        ]
+      ],
+      "unsupported_solvent_outputs": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      ],
+      "scored_labels_by_solvent_output": [
+        [
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125
+        ],
+        [
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125,
+          7125
+        ]
+      ],
+      "scored_labels": 427500,
+      "score": 0.044309409086317975,
+      "per_output_metric": [
+        0.03129738269303031,
+        0.03007043433557881,
+        0.03521925977321634,
+        0.03388118744693588,
+        0.046448672927495965,
+        0.041708174418605776,
+        0.043905948801367216,
+        0.04262266927942237,
+        0.0441272647897182,
+        0.043294388592671616,
+        0.045101297906879945,
+        0.0427175727936604,
+        0.04418863362937802,
+        0.04472573651917425,
+        0.04514187935240501,
+        0.044403269047480806,
+        0.045232826788408474,
+        0.04259778245524024,
+        0.0466141550316161,
+        0.04683959032232911,
+        0.0525057989852966,
+        0.05346429528094158,
+        0.05235120756770922,
+        0.04671990111717745,
+        0.04404860985935249,
+        0.04275457765240431,
+        0.04394221289156509,
+        0.046309627401636036,
+        0.04507166406726111,
+        0.061976250861580005
+      ],
+      "metric": "pooled_valid_label_mae",
+      "score_by_solvent": {
+        "gasphase": {
+          "score": 0.0370155586345638,
+          "per_output_metric": [
+            0.02566840159678318,
+            0.025192984009541314,
+            0.028791873768030846,
+            0.027666712550548377,
+            0.03856358963205716,
+            0.03394467376396109,
+            0.03567254324903875,
+            0.03479763361034376,
+            0.036057885863297126,
+            0.03621547972226252,
+            0.037510861128376524,
+            0.03436056434838983,
+            0.03655148997867975,
+            0.03810928080708889,
+            0.03856253270840089,
+            0.036967818505136835,
+            0.03679857009159085,
+            0.03493292061138756,
+            0.03918853102607812,
+            0.03950994576040797,
+            0.04521989135007032,
+            0.046020720849052364,
+            0.04509882328359802,
+            0.03860324396875377,
+            0.03735794917189294,
+            0.035428003348204694,
+            0.03614094594713544,
+            0.037823586703175364,
+            0.037324846063746024,
+            0.05638445561988376
+          ],
+          "scored_labels": 213750
+        },
+        "acetone": {
+          "score": 0.05160325953807212,
+          "per_output_metric": [
+            0.03692636378927743,
+            0.03494788466161631,
+            0.041646645778401825,
+            0.04009566234332338,
+            0.05433375622293478,
+            0.049471675073250454,
+            0.05213935435369568,
+            0.05044770494850097,
+            0.05219664371613927,
+            0.05037329746308071,
+            0.052691734685383365,
+            0.05107458123893099,
+            0.05182577728007628,
+            0.05134219223125961,
+            0.05172122599640913,
+            0.05183871958982478,
+            0.05366708348522612,
+            0.05026264429909292,
+            0.05403977903715408,
+            0.05416923488425024,
+            0.05979170662052288,
+            0.06090786971283081,
+            0.05960359185182039,
+            0.054836558265601125,
+            0.05073927054681202,
+            0.05008115195660392,
+            0.05174347983599474,
+            0.054795668100096694,
+            0.052818482070776204,
+            0.06756804610327626
+          ],
+          "scored_labels": 213750
+        }
+      },
+      "max_valid_target_roundoff": 5.9597965007540665e-08
+    },
+    "band": {
+      "training_valid_labels_by_solvent_output": [
+        [
+          56953,
+          56953,
+          56953
+        ],
+        [
+          56953,
+          56953,
+          56953
+        ]
+      ],
+      "valid_labels_by_solvent_output": [
+        [
+          7125,
+          7125,
+          7125
+        ],
+        [
+          7125,
+          7125,
+          7125
+        ]
+      ],
+      "unsupported_solvent_outputs": [
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "scored_labels_by_solvent_output": [
+        [
+          7125,
+          7125,
+          7125
+        ],
+        [
+          7125,
+          7125,
+          7125
+        ]
+      ],
+      "scored_labels": 42750,
+      "score": -0.7488765775310035,
+      "per_output_metric": [
+        0.9997543256238375,
+        0.8410783055198973,
+        0.4057971014492754
+      ],
+      "metric": "negative_mean_regional_f1",
+      "score_by_solvent": {
+        "gasphase": {
+          "score": -0.740227680343366,
+          "per_output_metric": [
+            0.9996489996489997,
+            0.8400816604287172,
+            0.38095238095238093
+          ],
+          "scored_labels": 21375
+        },
+        "acetone": {
+          "score": -0.7562044774344177,
+          "per_output_metric": [
+            0.9998596294216732,
+            0.842087136214913,
+            0.4266666666666667
+          ],
+          "scored_labels": 21375
+        }
+      },
+      "max_valid_target_roundoff": 0.0,
+      "training_class_counts_by_solvent_output": [
+        [
+          [
+            14,
+            56939
+          ],
+          [
+            33141,
+            23812
+          ],
+          [
+            56556,
+            397
+          ]
+        ],
+        [
+          [
+            7,
+            56946
+          ],
+          [
+            33479,
+            23474
+          ],
+          [
+            56556,
+            397
+          ]
+        ]
+      ]
+    },
+    "peak_energy": {
+      "training_valid_labels_by_solvent_output": [
+        [
+          56939,
+          23812,
+          397
+        ],
+        [
+          56946,
+          23474,
+          397
+        ]
+      ],
+      "valid_labels_by_solvent_output": [
+        [
+          7120,
+          2982,
+          41
+        ],
+        [
+          7123,
+          2947,
+          46
+        ]
+      ],
+      "unsupported_solvent_outputs": [
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "scored_labels_by_solvent_output": [
+        [
+          7120,
+          2982,
+          41
+        ],
+        [
+          7123,
+          2947,
+          46
+        ]
+      ],
+      "scored_labels": 20259,
+      "score": 0.3807454476768015,
+      "per_output_metric": [
+        0.44134714069182485,
+        0.23771188247081212,
+        0.207137338404795
+      ],
+      "metric": "pooled_valid_label_mae",
+      "score_by_solvent": {
+        "gasphase": {
+          "score": 0.37911564153214133,
+          "per_output_metric": [
+            0.4361991727034453,
+            0.2452982345425711,
+            0.1988416342934681
+          ],
+          "scored_labels": 10143
+        },
+        "acetone": {
+          "score": 0.3823796038378621,
+          "per_output_metric": [
+            0.4464929405061253,
+            0.2300354312058019,
+            0.21453133554749942
+          ],
+          "scored_labels": 10116
+        }
+      },
+      "max_valid_target_roundoff": 4.7512285128448184e-07
+    },
+    "peak_logf": {
+      "training_valid_labels_by_solvent_output": [
+        [
+          56939,
+          23812,
+          397
+        ],
+        [
+          56946,
+          23474,
+          397
+        ]
+      ],
+      "valid_labels_by_solvent_output": [
+        [
+          7120,
+          2982,
+          41
+        ],
+        [
+          7123,
+          2947,
+          46
+        ]
+      ],
+      "unsupported_solvent_outputs": [
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "scored_labels_by_solvent_output": [
+        [
+          7120,
+          2982,
+          41
+        ],
+        [
+          7123,
+          2947,
+          46
+        ]
+      ],
+      "scored_labels": 20259,
+      "score": 0.0804716805690395,
+      "per_output_metric": [
+        0.09087501045900022,
+        0.055703797694041705,
+        0.0652320247431951
+      ],
+      "metric": "pooled_valid_label_mae",
+      "score_by_solvent": {
+        "gasphase": {
+          "score": 0.07257632474148402,
+          "per_output_metric": [
+            0.08222083633553681,
+            0.0498438171061669,
+            0.05109864715270054
+          ],
+          "scored_labels": 10143
+        },
+        "acetone": {
+          "score": 0.08838810941036959,
+          "per_output_metric": [
+            0.09952553969654891,
+            0.06163337425089364,
+            0.07782916563907069
+          ],
+          "scored_labels": 10116
+        }
+      },
+      "max_valid_target_roundoff": 5.9597965007540665e-08
+    },
+    "peak_logwidth": {
+      "training_valid_labels_by_solvent_output": [
+        [
+          56939,
+          23812,
+          397
+        ],
+        [
+          56946,
+          23474,
+          397
+        ]
+      ],
+      "valid_labels_by_solvent_output": [
+        [
+          7120,
+          2982,
+          41
+        ],
+        [
+          7123,
+          2947,
+          46
+        ]
+      ],
+      "unsupported_solvent_outputs": [
+        [
+          false,
+          false,
+          false
+        ],
+        [
+          false,
+          false,
+          false
+        ]
+      ],
+      "scored_labels_by_solvent_output": [
+        [
+          7120,
+          2982,
+          41
+        ],
+        [
+          7123,
+          2947,
+          46
+        ]
+      ],
+      "scored_labels": 20259,
+      "score": 0.3214489053679319,
+      "per_output_metric": [
+        0.12904089445259925,
+        0.7437846340826457,
+        3.039135846948898
+      ],
+      "metric": "pooled_valid_label_mae",
+      "score_by_solvent": {
+        "gasphase": {
+          "score": 0.31809794991994095,
+          "per_output_metric": [
+            0.1306999414487737,
+            0.7283583900020338,
+            3.022419608210418
+          ],
+          "scored_labels": 10143
+        },
+        "acetone": {
+          "score": 0.32480880464718964,
+          "per_output_metric": [
+            0.12738254619866665,
+            0.7593940877129085,
+            3.054035103215805
+          ],
+          "scored_labels": 10116
+        }
+      },
+      "max_valid_target_roundoff": 5.467539505588093e-07
+    },
+    "ct": {
+      "training_valid_labels_by_solvent_output": [
+        [
+          23812
+        ],
+        [
+          23474
+        ]
+      ],
+      "valid_labels_by_solvent_output": [
+        [
+          2982
+        ],
+        [
+          2947
+        ]
+      ],
+      "unsupported_solvent_outputs": [
+        [
+          false
+        ],
+        [
+          false
+        ]
+      ],
+      "scored_labels_by_solvent_output": [
+        [
+          2982
+        ],
+        [
+          2947
+        ]
+      ],
+      "scored_labels": 5929,
+      "score": -0.772452107367445,
+      "per_output_metric": [
+        0.772452107367445
+      ],
+      "metric": "negative_macro_f1",
+      "score_by_solvent": {
+        "gasphase": {
+          "score": -0.7476652797888319,
+          "per_output_metric": [
+            0.7476652797888319
+          ],
+          "scored_labels": 2982
+        },
+        "acetone": {
+          "score": -0.7850161267050301,
+          "per_output_metric": [
+            0.7850161267050301
+          ],
+          "scored_labels": 2947
+        }
+      },
+      "max_valid_target_roundoff": 0.0,
+      "training_class_counts_by_solvent_output": [
+        [
+          [
+            315,
+            14274,
+            7502,
+            1721
+          ]
+        ],
+        [
+          [
+            569,
+            11996,
+            8906,
+            2003
+          ]
+        ]
+      ]
+    },
+    "nto": {
+      "training_valid_labels_by_solvent_output": [
+        [
+          23812,
+          23812
+        ],
+        [
+          23474,
+          23474
+        ]
+      ],
+      "valid_labels_by_solvent_output": [
+        [
+          2982,
+          2982
+        ],
+        [
+          2947,
+          2947
+        ]
+      ],
+      "unsupported_solvent_outputs": [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          false
+        ]
+      ],
+      "scored_labels_by_solvent_output": [
+        [
+          2982,
+          2982
+        ],
+        [
+          2947,
+          2947
+        ]
+      ],
+      "scored_labels": 11858,
+      "score": 0.07683941214023081,
+      "per_output_metric": [
+        0.09067332036474088,
+        0.06300550391572077
+      ],
+      "metric": "pooled_valid_label_mae",
+      "score_by_solvent": {
+        "gasphase": {
+          "score": 0.07524435473198171,
+          "per_output_metric": [
+            0.08803864248609561,
+            0.06245006697786783
+          ],
+          "scored_labels": 5964
+        },
+        "acetone": {
+          "score": 0.07845341322316222,
+          "per_output_metric": [
+            0.09333928895453397,
+            0.06356753749179049
+          ],
+          "scored_labels": 5894
+        }
+      },
+      "max_valid_target_roundoff": 2.979597479857432e-08
+    }
+  },
+  "energy_uncertainty_calibration": {
+    "epistemic_variance_scale": 14.305167210333973,
+    "member_variance_ddof": 0,
+    "variance_denominator_floor_eV2": 1e-08,
+    "labels": 427500,
+    "n_validation_molecules": 7125,
+    "variance_below_floor_count": 0,
+    "definition": "mean over valid validation labels of squared ensemble-mean residual divided by max(member population variance, 1e-8)",
+    "application": "Multiply ensemble energy variance by this single factor; leave mean predictions and all nonenergy outputs unchanged.",
+    "coverage_limit": "A fitted variance scale does not guarantee nominal coverage, useful error ranking, or transfer to shifted geometries/OOD data."
+  },
+  "independent_variance_scale": 14.305167210333973,
+  "source_manifest_sha256": "06a7e2b5a730e18065e3884cf3c19d9dd9760cea24f24280310ea3ce1024fc05",
+  "script_sha256": "143ba527a4be13f78d09a36363d2ad5deea32f1cdd817c6f14ddecc1b7c1c3de",
+  "verified_files_sha256": {
+    "revision/protocol_cheap_topology_design.json": "3fc06eef6bbaeb6a8cf7977b965a26fa97d1388841bfd7e42d0f6fe312b980ee",
+    "revision/data/cheap_topology_training/preparation.json": "dd6559c001ec40126a958cc32bd3a3a8d723c5bd2a45a49a2875c626d03644df",
+    "revision/data/cheap_topology_training/development.parquet": "94b60a830825fdd32588d4d5f28ab308d98027befe9d249e9bc95b4e1bce9873",
+    "revision/data/cheap_topology_training/split.json": "192e9d291288639a3f47837a918dc04647953e2957b83b9e9c27bda65aef742d",
+    "revision/data/cheap_topology_training/fingerprint.json": "ee9528d1c0412f076d29d4935989c2bdac46767b91ef3053403ccfcd4d269ced",
+    "revision/results/topology_validation_20261021/task_005/audit.json": "dd7286c0c069233288068b339d9783fa9910f71406a1f0e17775233f7444a6e0",
+    "revision/results/topology_validation_20261021/task_005/predictions.npz": "e79dce08b9eb7b3ea4b2daa494bc58a6b190d6a8e36d6fae991e36a0bd675397",
+    "revision/results/topology_validation_20261021/task_005/local_independent_audit.json": "786a93cf101d9f60a8bee3c050e15a16e9bf11ed5897a5c956c9b87b03d8a935",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed2737188456/report.json": "cbf3e2d535020e992bc8d19ed164823ff19f1620c2b24708a732905348a0f015",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed2737188456/run_manifest.json": "19f24ec35056d9292e52b8c77031ac8e7f29cfd53cb17578a8884bbc55b28470",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed2737188456/topology_initialization.json": "c58c233812aa175da26defc1c117bd45bb4df8b2ddf347a0024e85bc593bb8cf",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed2737188456/best.pt": "633cfcc37c029004203c11a5230e4493376e842c5fcf02b8ee45eb6755fcb2be",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed2737188456/last.pt": "16406f6a09d17d41839c0ebd25e2ee3e1cb72a059456538562e9163e8b4f8e22",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed2737188456/validation_energy_predictions.npz": "3271c5a02fb54149a79b301dad56d74c1eb9aedc685042c3aa96af0759a88247",
+    "revision/results/topology_validation_20261021/task_006/audit.json": "6ef8888da0d4dce2a654ab080103604583dcf84558b660e60618ada9a9485dd5",
+    "revision/results/topology_validation_20261021/task_006/predictions.npz": "f68a946762bf7dfe5726059a9bd31209d160e0d11eef952aee532947d046d4e4",
+    "revision/results/topology_validation_20261021/task_006/local_independent_audit.json": "fdc18efb774c1ef81ffb03dfaf5fc0547420209e3fae8ec68a1b68191c5c7dda",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed1409281222/report.json": "cc9f05e8682b4a50e8b5947a9cb29a01cfe0dc525acc0ab276c9be9b7cb13c81",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed1409281222/run_manifest.json": "6b2a6e74cfaaa2e482e3aa8bebae795036292f7240232bfd56acfc376d7e0ca1",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed1409281222/topology_initialization.json": "b6fe60ae7ed668e2b6cbbc998a3b54df24a35e3d1f94e5fda66e8082347dea8d",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed1409281222/best.pt": "479adb29d40f70f270ba4055ef1c5a776fd211c9c537179b2c7b47da056178c3",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed1409281222/last.pt": "20b5efe07dc373ee9df46ed5175acf0b7f8f673b5c2da08c028a5b5d11406d05",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed1409281222/validation_energy_predictions.npz": "912616687ac5986b765ed8067b63380690f080f301b3d6a9f245c825c659cbf9",
+    "revision/results/topology_validation_20261021/task_007/audit.json": "757f567bba80921a867f5e780dadcaca22f2d12e450f5955a7dc139c79baeddb",
+    "revision/results/topology_validation_20261021/task_007/predictions.npz": "65083358b1087ee96c444686cb9d24513de63dd994afcadc07a91e636371c16a",
+    "revision/results/topology_validation_20261021/task_007/local_independent_audit.json": "fd073bb31370160da88c8d56381e875b934866a32af8136d174b5ed275c60d32",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed2696188251/report.json": "c554a956e3485b1ab3dc040b4dc3ffbbbf611bb29030100ae31b87d225f73ad4",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed2696188251/run_manifest.json": "38e8afe72a62e6cace2662191c490abb9a3a454538f0057c406225defeeedcc2",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed2696188251/topology_initialization.json": "d1d630e1aaa8cf67b6a77b6b909e9694bdfd797c15eb418bf018e100445ef826",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed2696188251/best.pt": "a560329699a9dc3e7c1e4f0134240f3f9ed5e87dd7ac24b50ac5d2316b01aea8",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed2696188251/last.pt": "5d48d3a130ec0d4ca052bc6890bda24351df5622cd20a56e704f5ec8e49e4f6d",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed2696188251/validation_energy_predictions.npz": "64a8d1eaacd32eb5ac9652ed72bbe1897e7834be23c7af7196c552774b352d9c",
+    "revision/results/topology_validation_20261021/task_008/audit.json": "999c0dc2367daf723cfe99cf188b9f28685ba8e7b9781f92632064df4f4b15db",
+    "revision/results/topology_validation_20261021/task_008/predictions.npz": "71e88f254bf885db1a8b3a5eb11624527d657ed584d987056ae0e8bf07499012",
+    "revision/results/topology_validation_20261021/task_008/local_independent_audit.json": "5b1704a77261ec917967be6dc6782ff0cbab34299a0fec98124474c65224d190",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed3663425383/report.json": "358a7522961d948d91fbc77c1d3b36956d1a7b39f748f3ce4eca8866dd5086c1",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed3663425383/run_manifest.json": "e0e552bef422e974495bb8e332591fc9444004bf21ec9f35b1480ffff870350b",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed3663425383/topology_initialization.json": "1b5f48afd3aa32eed9a35d270271667108f59fb89c8d0cd37a73013b1303df9a",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed3663425383/best.pt": "8f5477846c6fdaf0976993c02969757cdfa88ce898db8dcad276b88961d61787",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed3663425383/last.pt": "c282b2aa282af0a82a0172db50758786b466e4ed2340f521ed9737445e94a788",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed3663425383/validation_energy_predictions.npz": "58cf2e2e5abb9d22a33e001607f72179e76ae69fff04ed69d40cb25e207f64cc",
+    "revision/results/topology_validation_20261021/task_009/audit.json": "476e2e4482d55da10cd50fa60dc5b7771bdd4528d9f3e8905590a8d4daf35999",
+    "revision/results/topology_validation_20261021/task_009/predictions.npz": "b2298f0187d209c5fc91d7d9438838f0dd9aeee2bf2384397c14608ca85d8973",
+    "revision/results/topology_validation_20261021/task_009/local_independent_audit.json": "e0b4acd82013acacdff0ebd85ace6dd3fc8d77a4a50d3a76148aae82dcf14e57",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed451851728/report.json": "f997e5e4e2a075b86539e3714ea75ffc5c2d3af7d22cbceb99ebd18154f2abe9",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed451851728/run_manifest.json": "ba15f521800f297b02a716cabdd94cac507e4351c0105dae6f674e2db127a712",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed451851728/topology_initialization.json": "1e1f4348113c46ae437de3ba99de9d2e234595733f8212e9000210d8306a0445",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed451851728/best.pt": "43d1ea977c8dda13c256630f381cb63d66f75c30500cf20d5e3279c03f746a84",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed451851728/last.pt": "973e227c99f4a0f61c7871e3f7324018c719ce32b7c9f81abe70c4fcd5b66d27",
+    "revision/results/cheap_topology_training/nbo_connectivity_matched_subset_mean_seed451851728/validation_energy_predictions.npz": "8f1f8c5ada5a87654079b68619977aa34ba56ef9b6f35ba534893d20f8612f7f"
+  },
+  "new_model_inference": false,
+  "test_data_used": false,
+  "outer_inference_authorized": false,
+  "aggregation": "All five fixed seeds, float64 arithmetic prediction/probability means; population variance ddof0. Fixed validation scalar only.",
+  "limits": "Validation used for selection/calibration, not unbiased performance. Geometry-derived SMILES are not DFT-free inputs. Different node/edge semantics make this a bundled representation comparison. Separate outer readiness/authorization required.",
+  "content_sha256": "e59ac5418cdc564d3377572eba9cbc85eba634837116fc8e572c29701342716f"
+}

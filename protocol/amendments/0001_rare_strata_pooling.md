@@ -2,8 +2,8 @@
 
 Date: 2026-07-24
 
-Status when adopted: the train/validation/test split had not been generated,
-no model had been trained, and the locked test set did not exist.
+Status when adopted: the V2 train/validation/test split had not been generated,
+no V2 model had been trained, and the locked test set did not exist.
 
 ## Reason
 
@@ -23,5 +23,5 @@ before the single seeded `StratifiedGroupKFold` call.
 ## Information Used
 
 This amendment was prompted by a generic pre-split test warning. It was made
-without training any model, without generating the split, and without
-observing any test result.
+without training any V2 model, without generating the V2 split, and without
+observing any V2 test result.

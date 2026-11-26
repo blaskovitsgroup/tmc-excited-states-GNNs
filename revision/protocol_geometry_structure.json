@@ -1,0 +1,30 @@
+{
+  "study": "validation_geometry_structure_diagnostics",
+  "scope": "original_validation_coordinates_only",
+  "test_data_used": false,
+  "held_domain_targets_used": false,
+  "excited_state_targets_read": false,
+  "new_model_inference": false,
+  "date": "2026-10-14",
+  "validation_ids_sha256": "6fd698b248046ab37cad698cded0dd701cd474d6347230401498db59547f744f",
+  "evidence_sha256": {
+    "outputs/phase1/splits/development.json": "29de20a0b1325915920d7cff88f8005fd581dc9bc16d580665456de9370cb4ef",
+    "revision/protocol_geometry.json": "6964fc3405c6e9d4736694f82bbe7d8a877332bf9515d03e939e0be7a1941ffb",
+    "revision/data/tmQM_2024/matched_geometries.csv": "92977533cea0a536fd5f687a7752280abf7c56df27354c8ad08bf8be4979c77b",
+    "revision/data/csd_geometries/extraction.csv": "b2a58058f7d6d077c1b88a5424eeffa3ea335eb6b46b83afff34ce3f68b54f5c",
+    "revision/protocol_csd.json": "50d9d95a08ab9f268b016422f212ac7e26ab0d8aee361525edb4def95832a07c",
+    "revision/protocol_uff_eligibility.json": "87ff9aefb359cf395486837d338c6fcccd9da19d855b8c1d7190f31ef82b7c44",
+    "revision/data/uff_optimized_validation/optimization.csv": "5fad04a3710e8594ce8ed6eef7cafb9415473f6335dbe83d764b9ea1fa39a855"
+  },
+  "expected_eligible_counts": {"xtb": 7431, "csd": 6532, "uff": 856},
+  "excluded_uff_diagnostic_id": "RAQNUT",
+  "coordinate_precision": "Use exactly the float32 XYZ reader employed for inference, then compute diagnostics in float64; no relaxation or source-coordinate modification.",
+  "heavy_atom_alignment": "Exclude hydrogen, retain the metal. Element-preserving Hungarian assignment followed by proper-rotation Kabsch fitting; start from distance-environment assignment, equal-element-order assignment when available, and 24 proper octahedral rotations between principal-axis frames. Alternate coordinate assignment and fitting for at most50 iterations per start. Retain the lowest encountered RMSD and its explicit atom map. This is a best-found upper bound, not proof of a global minimum or chemical atom correspondence; reflections are forbidden.",
+  "alignment_iterations": 50,
+  "contact_factors": [1.15, 1.25, 1.35],
+  "contact_rule": "Metal-to-atom distance <= factor*(RDKit covalent radius of metal + radius of atom). Count all nonmetal atoms, including hydrogen, separately by element. These are geometric contact counts, not inferred bonds, ligand counts, hapticity or definitive coordination numbers. Report all three cutoffs; none selected from prediction errors.",
+  "mapping_free_metric": "Sort metal-to-heavy-atom distances separately within each element and compare equal ranks; report RMS and maximum absolute difference. This is a radial distribution comparison, not tracked atom displacement, and can miss angular/isomer changes.",
+  "coverage": "Preserve every original validation ID, existing source absence/ambiguity, and frozen UFF exclusions. RAQNUT is an excluded structural diagnostic only, never reinstated for prediction or included in accepted-cohort summaries. No new exclusions based on displacement.",
+  "summary": "For each source: eligible counts, failure/exclusion reasons, RMSD and radial difference mean/median/90th percentile/max, and count of complexes whose element-resolved contact counts differ at each fixed cutoff. Also report unchanged total count but changed element composition. No performance correlation or error-based threshold fitting in this analysis.",
+  "interpretation": "Geometry comparison to the DFT input only; cannot establish unchanged connectivity, oxidation state, electronic character or excitation energies. Existing CSD export normalization and limited UFF coverage caveats remain. Atom maps and coordinates are not approved for public redistribution."
+}

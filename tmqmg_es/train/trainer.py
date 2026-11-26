@@ -1,4 +1,4 @@
-"""Leakage-resistant training and validation loop.
+"""Leakage-resistant revised training and validation loop.
 
 This module never loads locked-test IDs, builds a test loader, or writes a test
 metric. Final test evaluation is implemented in ``tmqmg_es.train.locked_eval``.
@@ -72,6 +72,16 @@ MODEL_SPECS = {
         "regime": "C",
         "natqg_type": "d-NatQ",
     },
+    "mace_mp_exact_random": {
+        "backbone": "mace_mp_exact_random",
+        "regime": "A",
+        "natqg_type": "d-NatQ",
+    },
+    "mace_mp_exact_pretrained": {
+        "backbone": "mace_mp_exact_pretrained",
+        "regime": "A",
+        "natqg_type": "d-NatQ",
+    },
 }
 POST_CONFIRMATORY_RERUN_MODELS = (
     "graph_baseline",
@@ -87,7 +97,7 @@ class TrainConfig:
     backbone: str = "schnet"
     regime: str = "A"
     natqg_type: str = "d-NatQ"
-    natqg_root: str = "source_inputs/natqg"
+    natqg_root: str = "/scratch/ismael/tmqmg_es_data/natqg"
     natqg_layers: int = 3
     cutoff: float = 5.0
     hidden: int = 192
@@ -126,6 +136,9 @@ class TrainConfig:
     require_valid_checkpoint: bool = False
     subset: int | None = None
     out_dir: str = "outputs/runs/default"
+    initial_checkpoint: str | None = None
+    initial_checkpoint_sha256: str | None = None
+    revision_readout: str | None = None
 
 
 def set_reproducible_seed(seed: int) -> None:
@@ -149,6 +162,17 @@ def pick_device() -> torch.device:
 
 
 def _validate_config(cfg: TrainConfig) -> None:
+    if cfg.revision_readout is not None and (
+        cfg.confirmatory or cfg.study_status not in ("revision_r1_architecture", "revision_r1_generalization")
+        or cfg.revision_readout not in ("mean", "mean_sum", "metal_attention")
+    ):
+        raise ValueError("Alternate readout is restricted to revision architecture controls")
+    if cfg.study_status == "revision_r1_architecture" and cfg.revision_readout is None:
+        raise ValueError("Revision architecture run requires an explicit readout")
+    if bool(cfg.initial_checkpoint) != bool(cfg.initial_checkpoint_sha256):
+        raise ValueError("Initial weights require both a checkpoint and its checksum")
+    if cfg.initial_checkpoint and (cfg.confirmatory or cfg.study_status != "revision_r1_geometry"):
+        raise ValueError("Initial weights are only enabled for the specified revision geometry study")
     if cfg.backbone_lr is not None and cfg.backbone_lr <= 0.0:
         raise ValueError("backbone_lr must be positive when specified")
     if cfg.backbone_frozen_epochs < 0:
@@ -160,16 +184,27 @@ def _validate_config(cfg: TrainConfig) -> None:
     if cfg.study_status not in (
         None,
         "post_confirmatory_rerun",
+        "post_confirmatory_oscillator_followup",
+        "revision_r1_geometry",
+        "revision_r1_architecture",
+        "revision_r1_generalization",
     ):
         raise ValueError(f"unknown study_status: {cfg.study_status}")
+    if cfg.study_status == "revision_r1_geometry" and cfg.confirmatory:
+        raise ValueError("Revision geometry runs are not original confirmatory runs")
     if cfg.confirmatory and cfg.study_status is not None:
         raise ValueError("a post-confirmatory run cannot be confirmatory")
+    if cfg.study_status == "revision_r1_generalization":
+        from revision.generalization_neural import validate_frozen_config
+
+        validate_frozen_config(cfg)
     strict_protocol = (
         cfg.confirmatory
         or cfg.study_status
         in {
             "post_confirmatory_rerun",
-            }
+            "post_confirmatory_oscillator_followup",
+        }
     )
     if strict_protocol and cfg.seed not in FROZEN_SEEDS:
         raise ValueError(
@@ -187,10 +222,55 @@ def _validate_config(cfg: TrainConfig) -> None:
         raise ValueError("checkpoint_energy_fraction must lie in [0, 1]")
     if not strict_protocol:
         return
-    if cfg.checkpoint_selection != "energy_mae":
-        raise ValueError("frozen runs must select checkpoints by energy MAE")
-    if cfg.backbone_lr is not None or cfg.backbone_frozen_epochs or cfg.require_valid_checkpoint:
-        raise ValueError("custom optimization options are not allowed in the frozen protocol")
+    if cfg.study_status == "post_confirmatory_oscillator_followup":
+        expected_weights = {**DEFAULT_WEIGHTS, "f": 1.0}
+        effective_weights = {**DEFAULT_WEIGHTS, **cfg.loss_weights}
+        expected_checkpoint = (
+            "joint_energy_logf",
+            0.15,
+            0.05,
+            0.5,
+        )
+        actual_checkpoint = (
+            cfg.checkpoint_selection,
+            cfg.checkpoint_energy_scale_eV,
+            cfg.checkpoint_logf_scale,
+            cfg.checkpoint_energy_fraction,
+        )
+        if cfg.model_id != "painn_3d":
+            raise ValueError("oscillator follow-up is frozen to PaiNN")
+        if (
+            cfg.backbone_lr is not None
+            or cfg.backbone_frozen_epochs
+            or not cfg.require_valid_checkpoint
+        ):
+            raise ValueError(
+                "oscillator follow-up must use the original PaiNN optimizer "
+                "and validation-range checkpoint eligibility"
+            )
+        if effective_weights != expected_weights:
+            raise ValueError(
+                f"oscillator follow-up loss weights differ from protocol: "
+                f"{effective_weights}"
+            )
+        if actual_checkpoint != expected_checkpoint:
+            raise ValueError(
+                "oscillator follow-up checkpoint rule differs from protocol: "
+                f"{actual_checkpoint}"
+            )
+        if "v2_followup/oscillator_strength_v1" not in cfg.out_dir:
+            raise ValueError("oscillator follow-up output path is not isolated")
+    elif cfg.checkpoint_selection != "energy_mae":
+        raise ValueError("frozen revised runs must select checkpoints by energy MAE")
+    if (
+        cfg.study_status != "post_confirmatory_oscillator_followup"
+        and (
+            cfg.backbone_lr is not None
+            or cfg.backbone_frozen_epochs
+            or cfg.require_valid_checkpoint
+        )
+    ):
+        raise ValueError("follow-up optimization options are not allowed")
     if (
         cfg.study_status == "post_confirmatory_rerun"
         and cfg.model_id not in POST_CONFIRMATORY_RERUN_MODELS
@@ -216,23 +296,35 @@ def _validate_config(cfg: TrainConfig) -> None:
         cfg.warmup_epochs,
     )
     if budget != (300, 40, 10, 1e-4, 5):
-        raise ValueError("training budget differs from the frozen protocol")
+        raise ValueError("training budget differs from the frozen revised protocol")
     if (cfg.lr, cfg.weight_decay) != (2e-4, 1e-5):
-        raise ValueError("optimizer settings differ from the frozen protocol")
+        raise ValueError("optimizer settings differ from the frozen revised protocol")
     if (cfg.grad_clip, cfg.dropout, cfg.natqg_layers) != (5.0, 0.1, 3):
         raise ValueError("architecture/stability settings differ from protocol")
     if not all((cfg.use_ct, cfg.use_nto, cfg.use_peak, cfg.use_band)):
-        raise ValueError("all frozen prediction heads must be enabled")
+        raise ValueError("all frozen revised prediction heads must be enabled")
     effective_weights = {**DEFAULT_WEIGHTS, **cfg.loss_weights}
-    if effective_weights != DEFAULT_WEIGHTS:
+    if (
+        cfg.study_status != "post_confirmatory_oscillator_followup"
+        and effective_weights != DEFAULT_WEIGHTS
+    ):
         raise ValueError(f"loss weights differ from protocol: {effective_weights}")
-    expected = {
-        "cutoff": 5.0,
-        "hidden": 192,
-        "n_interactions": 5,
-        "cond_dim": 256,
-        "batch_size": 256,
-    }
+    if cfg.model_id.startswith("mace_mp_exact"):
+        expected = {
+            "cutoff": 6.0,
+            "hidden": 128,
+            "n_interactions": 2,
+            "cond_dim": 256,
+            "batch_size": 64,
+        }
+    else:
+        expected = {
+            "cutoff": 5.0,
+            "hidden": 192,
+            "n_interactions": 5,
+            "cond_dim": 256,
+            "batch_size": 256,
+        }
     actual = {name: getattr(cfg, name) for name in expected}
     if actual != expected:
         raise ValueError(
@@ -312,6 +404,10 @@ def make_datasets(
 
 
 def build_model(cfg: TrainConfig) -> TMCExcitonNet:
+    if cfg.revision_readout is not None:
+        from revision.readout_models import build_controlled_model
+
+        return build_controlled_model(cfg)
     node_dim, edge_dim = 21, 16
     if cfg.regime in ("C", "G"):
         from ..data.natqg import feature_dims
@@ -336,6 +432,19 @@ def build_model(cfg: TrainConfig) -> TMCExcitonNet:
     )
 
 
+def initialize_revision_weights(model, cfg: TrainConfig) -> None:
+    if cfg.initial_checkpoint is None:
+        return
+    path = Path(cfg.initial_checkpoint)
+    if sha256_file(path) != cfg.initial_checkpoint_sha256:
+        raise RuntimeError("Initial checkpoint checksum mismatch")
+    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
+    for key in ("backbone", "regime", "cutoff", "hidden", "n_interactions", "cond_dim", "seed"):
+        if checkpoint["cfg"][key] != getattr(cfg, key):
+            raise ValueError(f"Fine-tuning initialization differs in {key}")
+    model.load_state_dict(checkpoint["model"], strict=True)
+
+
 def _optimizer_parameter_groups(
     model: TMCExcitonNet,
     cfg: TrainConfig,
@@ -349,11 +458,11 @@ def _optimizer_parameter_groups(
             trainable,
             [],
         )
-    if model.backbone is None:
-        raise ValueError("differential backbone learning rate requires a 3D backbone")
+    if model.backbone is None or not hasattr(model.backbone, "mace"):
+        raise ValueError("differential backbone learning rate requires a MACE backbone")
     backbone_parameters = [
         parameter
-        for parameter in model.backbone.parameters()
+        for parameter in model.backbone.mace.parameters()
         if parameter.requires_grad
     ]
     backbone_ids = {id(parameter) for parameter in backbone_parameters}
@@ -361,7 +470,7 @@ def _optimizer_parameter_groups(
         parameter for parameter in trainable if id(parameter) not in backbone_ids
     ]
     if not backbone_parameters or not task_parameters:
-        raise RuntimeError("could not separate backbone and task parameters")
+        raise RuntimeError("could not separate MACE backbone and task parameters")
     groups = [
         {"params": task_parameters, "lr": cfg.lr, "group_name": "task"},
         {
@@ -556,7 +665,7 @@ def _train(cfg: TrainConfig) -> dict:
     )
     if protocol_controlled and runtime["git_dirty"]:
         raise RuntimeError("protocol-controlled training requires a clean Git worktree")
-    study_status = cfg.study_status or "confirmatory"
+    study_status = cfg.study_status or "v2_confirmatory"
     run_manifest = {
         "status": "running",
         "study_status": study_status,
@@ -594,7 +703,9 @@ def _train(cfg: TrainConfig) -> dict:
     )
     val_loader = DataLoader(datasets["val"], batch_size=cfg.batch_size, **loader_kwargs)
 
-    model = build_model(cfg).to(device)
+    model = build_model(cfg)
+    initialize_revision_weights(model, cfg)
+    model = model.to(device)
     parameter_groups, trainable, backbone_parameters = _optimizer_parameter_groups(
         model, cfg
     )

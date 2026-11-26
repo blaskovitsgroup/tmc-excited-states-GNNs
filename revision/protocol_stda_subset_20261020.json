@@ -1,0 +1,820 @@
+{
+  "status": "frozen_selection_pending_runtime_readiness",
+  "records": [
+    {
+      "id": "NEKWUV",
+      "metal": "Ag",
+      "charge": 1,
+      "n_atoms": 46,
+      "n_electrons": 240,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/NEKWUV.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "CUBKIW",
+      "metal": "Ag",
+      "charge": 1,
+      "n_atoms": 63,
+      "n_electrons": 318,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/CUBKIW.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "MADSUG",
+      "metal": "Au",
+      "charge": 0,
+      "n_atoms": 64,
+      "n_electrons": 348,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/MADSUG.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "CAPWOG",
+      "metal": "Au",
+      "charge": 0,
+      "n_atoms": 80,
+      "n_electrons": 370,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/CAPWOG.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "HIWJIH",
+      "metal": "Cd",
+      "charge": 0,
+      "n_atoms": 83,
+      "n_electrons": 418,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/HIWJIH.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "VORQUQ",
+      "metal": "Cd",
+      "charge": 0,
+      "n_atoms": 69,
+      "n_electrons": 342,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/VORQUQ.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "BEVSEA",
+      "metal": "Co",
+      "charge": 0,
+      "n_atoms": 68,
+      "n_electrons": 326,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/BEVSEA.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "HAXPEE",
+      "metal": "Co",
+      "charge": 1,
+      "n_atoms": 53,
+      "n_electrons": 246,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/HAXPEE.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "YONHAK",
+      "metal": "Cr",
+      "charge": 0,
+      "n_atoms": 58,
+      "n_electrons": 248,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/YONHAK.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "ABISAI",
+      "metal": "Cr",
+      "charge": 0,
+      "n_atoms": 38,
+      "n_electrons": 182,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/ABISAI.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "COXRUE",
+      "metal": "Cu",
+      "charge": 0,
+      "n_atoms": 76,
+      "n_electrons": 362,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/COXRUE.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "TANFIB",
+      "metal": "Cu",
+      "charge": 1,
+      "n_atoms": 67,
+      "n_electrons": 284,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/TANFIB.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "RUFFIJ",
+      "metal": "Fe",
+      "charge": 0,
+      "n_atoms": 48,
+      "n_electrons": 216,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/RUFFIJ.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "QUFPUC",
+      "metal": "Fe",
+      "charge": 0,
+      "n_atoms": 52,
+      "n_electrons": 234,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/QUFPUC.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "YUPVUA",
+      "metal": "Hf",
+      "charge": 0,
+      "n_atoms": 81,
+      "n_electrons": 322,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/YUPVUA.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "FIPHIV",
+      "metal": "Hf",
+      "charge": 0,
+      "n_atoms": 43,
+      "n_electrons": 230,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/FIPHIV.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "VAVQEO",
+      "metal": "Hg",
+      "charge": 0,
+      "n_atoms": 50,
+      "n_electrons": 270,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/VAVQEO.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "LAMLAO",
+      "metal": "Hg",
+      "charge": 0,
+      "n_atoms": 37,
+      "n_electrons": 226,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/LAMLAO.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "CIXSAH",
+      "metal": "Ir",
+      "charge": 1,
+      "n_atoms": 66,
+      "n_electrons": 346,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/CIXSAH.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "DEWMOH",
+      "metal": "Ir",
+      "charge": 0,
+      "n_atoms": 75,
+      "n_electrons": 366,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/DEWMOH.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "PUJCAY",
+      "metal": "La",
+      "charge": 1,
+      "n_atoms": 46,
+      "n_electrons": 242,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/PUJCAY.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "SUSKAU",
+      "metal": "La",
+      "charge": -1,
+      "n_atoms": 67,
+      "n_electrons": 318,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/SUSKAU.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "NAQRAZ",
+      "metal": "Mn",
+      "charge": 0,
+      "n_atoms": 77,
+      "n_electrons": 280,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/NAQRAZ.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "YOJZAY",
+      "metal": "Mn",
+      "charge": 0,
+      "n_atoms": 51,
+      "n_electrons": 240,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/YOJZAY.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "BAJFOJ",
+      "metal": "Mo",
+      "charge": 0,
+      "n_atoms": 81,
+      "n_electrons": 362,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/BAJFOJ.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "SALTMO",
+      "metal": "Mo",
+      "charge": 0,
+      "n_atoms": 40,
+      "n_electrons": 206,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/SALTMO.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "XANFIB",
+      "metal": "Nb",
+      "charge": 0,
+      "n_atoms": 41,
+      "n_electrons": 280,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/XANFIB.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "XARHON",
+      "metal": "Nb",
+      "charge": 0,
+      "n_atoms": 65,
+      "n_electrons": 276,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/XARHON.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "YIJGEE",
+      "metal": "Ni",
+      "charge": 0,
+      "n_atoms": 38,
+      "n_electrons": 248,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/YIJGEE.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "FAHDAU",
+      "metal": "Ni",
+      "charge": 0,
+      "n_atoms": 57,
+      "n_electrons": 254,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/FAHDAU.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "DEXCEP",
+      "metal": "Os",
+      "charge": 0,
+      "n_atoms": 53,
+      "n_electrons": 318,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/DEXCEP.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "DALFIH",
+      "metal": "Os",
+      "charge": 1,
+      "n_atoms": 47,
+      "n_electrons": 322,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/DALFIH.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "QUMMAO",
+      "metal": "Pd",
+      "charge": 0,
+      "n_atoms": 70,
+      "n_electrons": 262,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/QUMMAO.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "FONKOL",
+      "metal": "Pd",
+      "charge": 0,
+      "n_atoms": 62,
+      "n_electrons": 342,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/FONKOL.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "EXIQOR",
+      "metal": "Pt",
+      "charge": 0,
+      "n_atoms": 81,
+      "n_electrons": 360,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/EXIQOR.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "TIRJEM",
+      "metal": "Pt",
+      "charge": 1,
+      "n_atoms": 81,
+      "n_electrons": 424,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/TIRJEM.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "GEPGIT",
+      "metal": "Re",
+      "charge": 0,
+      "n_atoms": 58,
+      "n_electrons": 314,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/GEPGIT.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "QUJRAP",
+      "metal": "Re",
+      "charge": 0,
+      "n_atoms": 46,
+      "n_electrons": 274,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/QUJRAP.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "XAFROL",
+      "metal": "Rh",
+      "charge": 0,
+      "n_atoms": 55,
+      "n_electrons": 242,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/XAFROL.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "FIPBAI",
+      "metal": "Rh",
+      "charge": 0,
+      "n_atoms": 70,
+      "n_electrons": 260,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/FIPBAI.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "QUGNAJ",
+      "metal": "Ru",
+      "charge": 0,
+      "n_atoms": 57,
+      "n_electrons": 254,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/QUGNAJ.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "TUGBEC",
+      "metal": "Ru",
+      "charge": 1,
+      "n_atoms": 61,
+      "n_electrons": 270,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/TUGBEC.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "LOMYUJ",
+      "metal": "Sc",
+      "charge": 0,
+      "n_atoms": 49,
+      "n_electrons": 234,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/LOMYUJ.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "UKOQIV",
+      "metal": "Sc",
+      "charge": 0,
+      "n_atoms": 74,
+      "n_electrons": 274,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/UKOQIV.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "NAFZOJ",
+      "metal": "Ta",
+      "charge": 0,
+      "n_atoms": 71,
+      "n_electrons": 284,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/NAFZOJ.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "JOZJEN",
+      "metal": "Ta",
+      "charge": 0,
+      "n_atoms": 73,
+      "n_electrons": 294,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/JOZJEN.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "KURTEW",
+      "metal": "Tc",
+      "charge": 1,
+      "n_atoms": 64,
+      "n_electrons": 286,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/KURTEW.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "ZUGYEF",
+      "metal": "Tc",
+      "charge": 0,
+      "n_atoms": 47,
+      "n_electrons": 204,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/ZUGYEF.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "ZUNVUZ",
+      "metal": "Ti",
+      "charge": 0,
+      "n_atoms": 48,
+      "n_electrons": 236,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/ZUNVUZ.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "WOTTAD",
+      "metal": "Ti",
+      "charge": 0,
+      "n_atoms": 80,
+      "n_electrons": 288,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/WOTTAD.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "MOSZIG",
+      "metal": "V",
+      "charge": 0,
+      "n_atoms": 44,
+      "n_electrons": 188,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/MOSZIG.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "VOSCAK",
+      "metal": "V",
+      "charge": 0,
+      "n_atoms": 66,
+      "n_electrons": 290,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/VOSCAK.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "DOLZUZ",
+      "metal": "W",
+      "charge": 0,
+      "n_atoms": 48,
+      "n_electrons": 274,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/DOLZUZ.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "JEJGAG",
+      "metal": "W",
+      "charge": 0,
+      "n_atoms": 37,
+      "n_electrons": 230,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/JEJGAG.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "BOLNIC",
+      "metal": "Y",
+      "charge": 0,
+      "n_atoms": 82,
+      "n_electrons": 306,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/BOLNIC.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "KOYDOT",
+      "metal": "Y",
+      "charge": 0,
+      "n_atoms": 80,
+      "n_electrons": 312,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/KOYDOT.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "YOBKOQ",
+      "metal": "Zn",
+      "charge": 0,
+      "n_atoms": 49,
+      "n_electrons": 300,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/YOBKOQ.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "XOKGIQ",
+      "metal": "Zn",
+      "charge": 0,
+      "n_atoms": 45,
+      "n_electrons": 236,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/XOKGIQ.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "NORQAM",
+      "metal": "Zr",
+      "charge": 0,
+      "n_atoms": 47,
+      "n_electrons": 238,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/NORQAM.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    },
+    {
+      "id": "SEYWUQ",
+      "metal": "Zr",
+      "charge": 0,
+      "n_atoms": 75,
+      "n_electrons": 310,
+      "multiplicity": 1,
+      "partition": "val",
+      "xyz": "revision/data/generalization_evaluation_sources/xyz/SEYWUQ.xyz",
+      "preflight_exclusions": [
+        "missing_audited_geometry"
+      ]
+    }
+  ],
+  "selection": "Two per validation metal, ascending SHA256 of r1-stda-v1:<ID>; no target or model-error selection; retain exclusions without replacement.",
+  "scope": "Gas-phase, same DFT geometry, closed-shell singlet, development-only descriptive comparison; not a new confirmatory test.",
+  "max_molecules": 60,
+  "energy_window_eV": 12,
+  "stages": [
+    "xtb4stda",
+    "std2 -xtb -e 12"
+  ],
+  "missing_states": "Report coverage; no padding or forced30-state correspondence when fewer states returned.",
+  "no_ct_nto_equivalence": true,
+  "no_acetone_claim": true,
+  "no_delta_learning": true,
+  "readiness": "Build/handoff output audit; exact charge/spin CLI; parser and completion markers; input/binary hashes; scheduler reconciliation before molecular launch.",
+  "evaluation": "S1 and state-index E/f on available ordered singlets; all30 summary only where available, with denominators. Spectra use unchanged benchmark broadening/regions where comparable. Report method error and runtime separately from geometry generation.",
+  "spin_provenance": [
+    {
+      "file": "PostDoc_papers/tmQMg.pdf",
+      "page": 6,
+      "sha256": "5b84cd0dd58910b804ffeb09f9210ea7092cb0ebebe1ab883138c759f9b05442"
+    },
+    {
+      "file": "PostDoc_papers/tmQMg_STAR.pdf",
+      "page": 4,
+      "sha256": "3b19f41f54bb62e7a8580b6fbe5fb1e7d5daea30051a22d162c0f9201713f566"
+    }
+  ],
+  "input_sha256": {
+    "outputs/phase1/splits/development.json": "29de20a0b1325915920d7cff88f8005fd581dc9bc16d580665456de9370cb4ef",
+    "revision/data/tmQMg_properties_and_targets.csv": "3920c1c8f4ec81bc8e44b8d0256a7da1e36c8805c3c0adfd47e50c46e633f473",
+    "revision/results/stda_parameter_inventory_20261020.json": "8607c422b862ef95f668ae868cf272c2d729c181dd2a4aab9cb6e85c3fad5f9d",
+    "revision/data/generalization_evaluation_sources/task_065_inner.json": "02ddee8f1f6002dc9ae9bc47e940fbfe68865a24eae80d7e778d05a0e8de1f18",
+    "revision/prepare_stda_subset.py": "3237735c76c8c6b33007d0a13388ee6b609e6d22a2ef3935eca4a5d1a83a96ee"
+  },
+  "human_authorization": "OK proceed with the bounded sTDA-xTB comparison and all remaining computations. Keep the automatic follow-up, don't duplicate jobs, preserve failures, and notify me only about meaningful results or problems. Ensure everything is done 100% correctly",
+  "test_or_held_domain_inference": false
+}

@@ -1,315 +1,304 @@
 # Graph Neural Networks for Accelerated Prediction of Excited-State Properties in Transition-Metal Complexes
 
-This repository contains the code, model configurations and example structures
-for predicting excited-state properties of transition-metal complexes. Prediction
-also requires the [trained-model assets](#trained-model-assets). The study compares nine configurations:
-XGBoost; Connectivity Graph, u-NatQ, d-NatQ; SchNet, PaiNN; and PaiNN combined
-with each of the three graph representations.
+**Ismael A. Elayan, J. Diego Castro-Miyashiro and J. Terence Blaskovits**
 
-**PaiNN requires an XYZ geometry and its formal molecular charge.** No precomputed
-graph, NBO calculation, ground-state descriptors, or new TD-DFT calculation is
-required. Predictions are returned for gas phase and acetone using the supplied
-geometry and the five trained PaiNN ensemble members.
+The study compares descriptor-based XGBoost, molecular-graph models, SchNet, PaiNN and graph/coordinate hybrids for predicting the photophysical properties of transition-metal complexes. Performance depends on the features and target. PaiNN provides the prediction interface because it uses atomic coordinates (XYZ file) and formal molecular charge without precomputed descriptors or NBO graphs.
+
+**[Predict from an XYZ structure in your browser →](https://blaskovits-lab.github.io/tmc-excited-state-predictor/)**
+
+In the TMC Excitation Explorer, upload an optimized XYZ structure of a closed-shell, mononuclear complex and enter its formal charge (−1, 0 or +1). Choose the PaiNN ensemble trained on DFT or GFN2-xTB geometries to match how you prepared your structure. The site displays predicted transitions and absorption spectra in gas phase and acetone. Geometry optimization is a separate step.
+
+## Repository structure
+
+```text
+tmc-excited-states-GNNs/
+  tmqmg_es/          Data preparation, neural networks, training and scoring
+  revision/          Revised experiments, scientific protocols and analyses
+  configs/           Model settings
+  protocol/          Benchmark design, amendments and evaluation rules
+  manifests/         Ensemble membership and model asset records
+  predictor_webapp/  Local predictor for DFT and GFN2-xTB geometries
+  tools/             Command-line predictions from XYZ structures
+  manuscript/        Tables and descriptor catalogue supplied with the revision
+  tests/             Tests from the revised research package
+```
+
+Repository: [blaskovitsgroup/tmc-excited-states-GNNs](https://github.com/blaskovitsgroup/tmc-excited-states-GNNs).
+
+## Prediction outputs
+
+Both models return the following for **gas phase and acetone**:
+
+| Output | Scope |
+| --- | --- |
+| Excitation energies, $\Delta E$ | First 30 vertical singlet excitations, in eV; corresponding wavelengths in nm |
+| Oscillator strengths, $f$ | All 30 states |
+| Absorption spectrum | Gaussian broadening of the predicted energies and oscillator strengths |
+| Regional absorption | Band presence, peak position, intensity and broadness in UV, visible and near-IR regions |
+| CT class | ddT, LLCT, MLCT or LMCT for the qualifying visible transition |
+| NTO metal fractions | Occupied and virtual NTOs of the qualifying visible transition |
+| Solvent differences | Derived acetone-minus-gas-phase predictions where applicable |
+| Energy uncertainty | Ensemble disagreement scaled using validation data |
+
+CT and NTO outputs are not assignments for all 30 states. They are flagged
+as inapplicable when a qualifying visible band is not predicted. Accuracy
+varies with the property and input geometry; individual $f$ values need not
+have the same reliability as $\Delta E$.
+
+## Model options
+
+| Selection | Training coordinates | Members |
+| --- | --- | --- |
+| **DFT-trained** (`dft`) | PBE-D3(BJ)/def2-SVP optimized geometries | Five |
+| **GFN2-xTB-trained** (`xtb`) | Matched GFN2-xTB optimized geometries | Five |
+
+The xTB option was trained from scratch on xTB coordinates for the same
+59,417 training complexes; it is not the fine-tuned condition. Both models
+recover the original **DFT-geometry TD-DFT targets**, not xTB excited-state
+labels or TD-DFT recalculated at the alternative geometry. The xTB comparison
+uses 7,431 validation complexes and is not a new independent test.
+
+Choose the model appropriate to your geometry preparation. The DFT-trained
+model was also evaluated with GFN2-xTB and tested MACE-POLAR-1-L-relaxed
+inputs, but changing geometry can change accuracy. Neither model optimizes
+structures. Switching the model in the page leaves the coordinates unchanged.
+An xTB executable and the training dataset are **not** required to predict
+from an already prepared XYZ file.
 
 ## Requirements
 
-- Python 3.11 and the dependencies in `pyproject.toml`.
-- macOS, Linux, or Windows with compatible Python 3.11 dependency wheels.
-  Shell commands below are for macOS/Linux; Windows commands are given separately.
-  Fresh installation and CPU prediction were tested on Apple Silicon macOS.
-  Linux/CUDA and native Windows have not been independently retested for this package.
-- The trained-model assets described below. Git source code alone does not contain weights.
-- A CPU is sufficient for prediction. A compatible NVIDIA GPU or Apple Silicon GPU
-  can also be used. Neural-network retraining is best run on a GPU.
+| Requirement | Details |
+| --- | --- |
+| Python | **3.11**; other versions are not supported by this distribution |
+| Platform | Fresh installation and CPU prediction tested on Apple Silicon macOS; Linux/CUDA, macOS/MPS and Windows are not independently verified here |
+| Hardware | CPU prediction is supported; a GPU is not required |
+| Model assets | All ten checkpoints in `manifests/web_models.json` are required by the browser app |
+| Browser | A current browser; Chrome was used for desktop/mobile checks |
+| Internet | Needed for dependency/asset downloads; the installed predictor has no external model-service dependency |
 
-The recorded cluster training environment used Linux, Python 3.11.5, an NVIDIA
-L40S GPU, PyTorch 2.12.1, and PyTorch Geometric 2.7.0. The PaiNN job requested
-one GPU, eight CPU cores, and 64 GB of host memory; these are training allocations,
-not minimum prediction requirements. Package versions are recorded in
-`requirements-cluster.txt` and `manifests/cluster_environment_freeze.txt`.
-The jobs loaded CUDA 12.6, while the saved PyTorch runtime reports CUDA 13.2;
-these describe the loaded module and compiled PyTorch runtime, respectively.
-Cluster RDKit was 2024.09.6; the supplied fixed split was generated locally
-using RDKit 2024.9.4. Do not regenerate the split with another RDKit version
-and assume it is identical.
+The pinned prediction dependencies are NumPy 2.2.2, pandas 2.2.3,
+PyArrow 19.0.1, SciPy 1.15.1, RDKit 2024.9.4, scikit-learn 1.6.1,
+PyYAML 6.0.3, joblib 1.6.0, PyTorch 2.13.0 and PyTorch Geometric
+2.8.0.post1. `pyproject.toml` defines the dependency groups.
+`distribution/tested_requirements_macos_arm64.txt` records the complete
+tested environment, not a portable CUDA installation recipe.
 
-## Installation
+## Download
 
-All paths are relative to the downloaded package. No author-specific username,
-home directory, cluster account, or installation location is required.
+Clone the manuscript branch to obtain the source code.
 
-Clone the repository and open its directory.
-
-```bash
-git clone https://github.com/blaskovitsgroup/tmc-excited-states-GNNs.git
+```sh
+git clone --branch manuscript-revision https://github.com/blaskovitsgroup/tmc-excited-states-GNNs.git
 cd tmc-excited-states-GNNs
 ```
 
-Install Python 3.11 first if `python3.11 --version` is not available. Then run
-these commands from the folder containing this README:
+Local prediction also requires the checkpoints listed in `manifests/web_models.json` and the associated calibration and reference files from the study bundle. The browser predictor linked above can be used without downloading these files.
 
-```bash
-bash predictor_webapp/setup_painn.sh
-bash predictor_webapp/start_painn.sh --selftest
-bash predictor_webapp/start_painn.sh --device cpu --port 8765
+## Installation
+
+### macOS or Linux
+
+Run from the repository root:
+
+```sh
+python3.11 --version
+python3.11 predictor_webapp/setup_painn.py
+python3.11 predictor_webapp/run_painn.py --selftest
+python3.11 predictor_webapp/run_painn.py --device cpu --port 8765
 ```
 
-All webapp setup and launch scripts are in `predictor_webapp/`. Users already
-inside that directory can run `bash setup_painn.sh` followed by
-`bash start_painn.sh --device cpu --port 8765` without changing directories.
-On Windows, use `py -3.11 setup_painn.py` and `py -3.11 run_painn.py` there.
-Keep the complete package: the app uses the shared model code, trained weights,
-and manifests in the parent folder; it is not a standalone folder to copy alone.
+Setup creates `.venv/`, installs the pinned dependencies and runs
+`pip check`. Run it once; use the final launch command on subsequent visits.
+Environment activation is unnecessary: the launcher selects this package's
+Python environment.
 
-The setup command creates `.venv` in the package root, installs the pinned
-dependencies, and checks their consistency. Installation requires internet
-access and may take several minutes. The launcher always uses this environment;
-there is no need to activate it or to have a command named `python` on your PATH.
-Run setup once, and use `bash predictor_webapp/start_painn.sh` on subsequent visits.
+### Windows PowerShell
 
-**Windows (PowerShell), from the package folder:**
+Install Python 3.11, then run from the repository root:
 
 ```powershell
+py -3.11 --version
 py -3.11 predictor_webapp/setup_painn.py
 py -3.11 predictor_webapp/run_painn.py --selftest
 py -3.11 predictor_webapp/run_painn.py --device cpu --port 8765
 ```
 
-The Python launcher selects `.venv/Scripts/python.exe` on Windows and
-`.venv/bin/python` on macOS/Linux. It can also be used on macOS/Linux with
-`python3 predictor_webapp/run_painn.py`. Windows command-line JSON prediction uses:
+The scripts select `.venv\Scripts\python.exe` on Windows. This launcher
+support has not been independently tested on Windows for this distribution.
+For commands below, replace `.venv/bin/python` with
+`.venv\Scripts\python.exe` on Windows.
 
-```powershell
-.venv\Scripts\python.exe tools\predict_xyz.py examples\KUJMUX.xyz --charge 0 --output predictions\KUJMUX.json
-```
+### Manual installation and extras
 
-For the remaining commands, Windows users replace `.venv/bin/python` with
-`.venv\Scripts\python.exe`.
+The equivalent macOS/Linux installation is:
 
-For manual installation, the equivalent commands are:
-
-```bash
+```sh
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -e '.[painn]'
 .venv/bin/python -m pip check
 ```
 
-Cluster-specific package builds in the environment record should not be copied
-directly into a personal-computer installation. For GPU acceleration, the PyTorch
-build and GPU driver must be compatible. The broader `ml` extra includes
-dependencies for additional archived experiments; it is not needed for PaiNN.
+Install additional tools only when needed:
 
-### Trained-model assets
-
-The checkout includes the model manifest and example structures. Running the
-predictor also requires the five checkpoints; the self-test uses saved reference
-predictions. This README currently has no public download link for those files.
-If you have the study bundle, use the following layout relative to the repository root:
-
-- `manifests/final_ensemble_manifest.json`: ensemble members and checkpoint hashes.
-- `outputs/runs/painn_3d_seed*/best.pt`: the five selected checkpoints.
-- `outputs/locked_predictions/painn_3d.npz`: stored predictions for the self-test
-  and ensemble-disagreement comparison.
-- `examples/ABAJOF.xyz`: the structure used by the self-test.
-
-Retraining and analysis also require the corresponding data and run records from
-the study bundle.
-
-## Use PaiNN
-
-### Local browser interface
-
-From the repository root, start the interface:
-
-```bash
-bash predictor_webapp/start_painn.sh --device cpu --port 8765
-```
-
-Open http://127.0.0.1:8765, supply the XYZ file and formal charge, and view the results. Select gas phase or acetone to inspect the outputs. This starts a local
-application, not a public web service. Some browser plotting libraries require internet access. Stop the application with Ctrl+C in the terminal.
-
-### Command-line prediction
-
-Predict the bundled neutral KUJMUX complex and write the results to JSON:
-
-```bash
-.venv/bin/python tools/predict_xyz.py examples/KUJMUX.xyz --charge 0 --output predictions/KUJMUX.json
-```
-
-For another complex, replace the XYZ path and supply its actual charge:
-
-```bash
-.venv/bin/python tools/predict_xyz.py /path/to/complex.xyz --charge -1 --output predictions/complex.json
-```
-
-Both environments are included in the JSON output. Choose a new output filename
-for each prediction; existing results are not overwritten. Add `--device cuda`
-for an available NVIDIA GPU or `--device mps` for a supported Mac.
-
-### Input and output
-
-Use a standard XYZ file: atom count on the first line, a comment on the second,
-then one element symbol and three Cartesian coordinates in angstroms per atom.
-Supply the formal charge separately: -1, 0, or +1. The model is intended for
-closed-shell, mononuclear transition-metal complexes.
-
-Use a chemically reasonable, relaxed structure, preferably from a quantum-mechanical
-geometry optimization. The application does not optimize the geometry. Valid file
-formatting and charge do not establish that a complex is within the training domain.
-
-For each environment, PaiNN returns the 30 excitation energies and oscillator
-strengths, regional band-presence probabilities and peak properties, visible CT
-probabilities, and occupied/virtual NTO metal fractions. Regional broadness is also
-an auxiliary trained output. The displayed absorption spectrum is derived from
-the predicted energies and oscillator strengths, not a separate prediction head.
-Excitation energies are more reliable than individual oscillator strengths;
-interpret detailed intensities and spectra with the limitations reported in the
-paper. Ensemble disagreement is a diagnostic, not a guarantee of accuracy. Use
-the analysis scripts for the paper's spectral grids and metrics.
-
-### Check the installation
-
-```bash
-bash predictor_webapp/start_painn.sh --selftest
-```
-
-This checks checkpoint hashes and compares the bundled example's PaiNN energies,
-oscillator strengths, and band-presence outputs against the stored predictions.
-With the full study bundle in place, check its contents against
-`publication/BUNDLE_MANIFEST.json`:
-
-```bash
-.venv/bin/python tools/verify_bundle.py
-```
-
-## Retraining and evaluation
-
-Analyze the supplied results without retraining:
-
-```bash
-.venv/bin/python tools/check_energy_results.py
-```
-
-Inspect and then run the saved PaiNN training configuration:
-
-```bash
-.venv/bin/python tools/retrain.py painn_3d --seed 2737188456 --dry-run
-.venv/bin/python tools/retrain.py painn_3d --seed 2737188456
-```
-
-New runs are written under `reproduction/`, leaving the supplied results unchanged.
-Training uses the processed data and fixed partitions in `outputs/phase1/`,
-and XYZ structures in `source_inputs/tmQMg-main/data/xyz/`. The 74,273 complexes
-are divided into 59,417 training, 7,431 validation, and 7,425 test complexes.
-Keep the supplied identity-grouped partitions for benchmark reproduction.
-SMILES canonicalization does not independently validate transition-metal bonding.
-Retraining on different hardware or software need not give identical results.
-
-The five seeds are `2737188456`, `1409281222`, `2696188251`, `3663425383`, and
-`451851728`. Repeat the training command with each seed to train an ensemble.
-The wrapper reads the saved run configuration and changes paths and execution
-bookkeeping only. It refuses to overwrite a reproduction run.
-
-| Configuration | Training model ID |
-| --- | --- |
-| XGBoost | `xgboost_descriptors` |
-| Connectivity Graph | `graph_baseline` |
-| u-NatQ | `graph_unatq` |
-| d-NatQ | `graph_dnatq` |
-| SchNet | `schnet_3d` |
-| PaiNN | `painn_3d` |
-| PaiNN+Connectivity | `painn_baseline_fusion` |
-| PaiNN+u-NatQ | `painn_unatq_fusion` |
-| PaiNN+d-NatQ | `painn_dnatq_fusion` |
-
-PaiNN and SchNet do not need the precomputed graph archives. For attributed-graph
-or hybrid training, inspect and extract the archives in `source_inputs/natqg/`
-into `baseline_graphs/`, `u-NatQ_graphs/`, and `d-NatQ_graphs/` there. Check archive
-paths with `unzip -l` before extraction; allow tens of GB of additional disk space.
-XGBoost requires the nine ground-state descriptors, not XYZ coordinates alone.
-
-Use validation-only checkpoint selection and ensemble calibration for new runs;
-the implementations are in `tmqmg_es/train/ensemble_manifest.py` and the selected
-output audits. Do not reuse the original unlock records to describe a newly
-trained ensemble as a new confirmatory experiment. Original cluster scripts under
-`scripts/cluster/` use the submission directory or `TMQMG_REPO_ROOT` and the
-environment interpreter or `TMQMG_PYTHON`. Load your cluster's required modules
-before submission and supply its account/partition options. No cluster account
-is needed to run the trained PaiNN model.
-
-From the package root on a configured SLURM cluster, submit all five PaiNN seeds:
-
-```bash
-sbatch scripts/cluster/train.sbatch painn_3d
-```
-
-The resource requests are examples based on the recorded training allocation;
-adapt the GPU request, memory, time limit, and scheduler options to your site.
-
-For tests and figure generation, install the development dependencies:
-
-```bash
+```sh
 .venv/bin/python -m pip install -e '.[painn,dev]'
-.venv/bin/python -m pytest -q
-.venv/bin/python scripts/build_figures_publication.py
-.venv/bin/python scripts/build_nto_figures_publication.py
-.venv/bin/python scripts/build_photophysical_tables_publication.py
+.venv/bin/python -m pip install -e '.[descriptors]'
+.venv/bin/python -m pip install -e '.[geometry]'
 ```
 
-These figure and table commands use the stored predictions, not newly trained
-models. Figures go to `manuscript/figures_publication_acetone/`, and generated
-tables to `manuscript/overleaf_publication_acetone/generated_tables/`. Final
-manuscript layout edits are separate from numerical analysis. The package
-contains only the nine model configurations listed above.
+`dev` adds implementation-test and plotting tools; `descriptors` adds
+XGBoost; `geometry` adds Gemmi and ASE for structure processing. These do not
+install an xTB executable, MACE potential or licensed data. The broader
+scientific workflows require their protocol-defined inputs and environments;
+they are not necessary for running either PaiNN predictor.
+
+## Browser interface
+
+The browser page needs a running local prediction server. This is the
+Python application that loads the trained PaiNN models and handles prediction
+requests; opening the browser address alone does not start it. No separate
+server software or activation command is required.
+
+After completing [Installation](#installation), run the following command
+from the repository root to start the server:
+
+**macOS/Linux:**
+
+```sh
+python3.11 predictor_webapp/run_painn.py --device cpu --port 8765
+```
+
+**Windows PowerShell:**
+
+```powershell
+py -3.11 predictor_webapp/run_painn.py --device cpu --port 8765
+```
+
+The command first loads both five-member ensembles. Wait for the **ready**
+message containing `http://127.0.0.1:8765`, then open that address if the
+browser has not opened automatically. Leave the command running while using
+the page; no further server command is needed for each prediction.
+
+To stop the server, press **Ctrl+C** in the terminal where it is running.
+Closing the browser tab does not stop the server. To use the application
+again after stopping it, rerun the same launch command; installation does
+not need to be repeated.
+
+1. Select **DFT-trained** or **GFN2-xTB-trained**.
+2. Upload a prepared XYZ file with coordinates in angstroms.
+3. Check the formal molecular charge.
+4. Inspect the two environments and any validity/domain warnings.
+5. Download complete results as JSON or state predictions as CSV.
+
+Use standard XYZ format: atom count, a comment line, then one element symbol
+and three Cartesian coordinates per atom. The comment may contain
+`charge=0`, `charge=-1` or `charge=1`. Otherwise, the page initially uses zero;
+this is a default, **not charge inference**. Supply the actual formal charge.
+The evaluated charge domain is -1, 0 and +1, and the models are intended for
+closed-shell, mononuclear transition-metal complexes. Correct file format
+alone does not establish that a complex is within the evaluated domain.
+
+**Try an example** uses synthetic Ni(CO)4 coordinates to check installation
+and display. This is not an optimized benchmark structure and must not be
+used to judge accuracy.
+
+The server is local, not a public prediction service. If the port is occupied,
+choose another port:
+
+```sh
+python3.11 predictor_webapp/run_painn.py --device cpu --port 8766 --no-browser
+```
+
+Open `http://127.0.0.1:8766` manually. Use the served address, not
+`index.html` opened directly as a file.
+
+## Command-line prediction
+
+The same models can be used without starting a server:
+
+```sh
+.venv/bin/python tools/predict_xyz.py predictor_webapp/example.xyz --charge 0 --model dft --output predictions/example_dft.json
+.venv/bin/python tools/predict_xyz.py predictor_webapp/example.xyz --charge 0 --model xtb --output predictions/example_xtb.json
+```
+
+For your complex, replace the example path with the prepared XYZ and supply
+its charge. `--model dft` selects the DFT-trained ensemble and `--model xtb`
+selects the xTB-trained ensemble. JSON includes both environments, all trained
+output heads, model identity and warnings. Existing outputs are not
+overwritten: use a new filename for each structure/model combination.
+The synthetic example commands are installation checks, not accuracy tests.
+
+CPU is the tested default. With compatible hardware and PyTorch, use
+`--device mps` or `--device cuda` in either the launcher or command-line
+predictor. An unavailable device raises an error rather than silently
+changing device. Those GPU configurations have not been retested here.
+
+## Working with results
+
+Retain the prepared XYZ, formal charge and model choice with each result.
+Browser JSON includes the selected model; CSV rows and download filenames
+also identify it. Keep the server running when reviewing several molecules
+to avoid reloading the ensembles for each input. For a single prediction,
+the command-line tool loads only the selected ensemble.
+
+Each model uses its own validation-fitted energy-variance scale. Only the
+DFT-trained model has the supplied historical test-disagreement reference;
+the xTB option does not reuse its percentile. Ensemble disagreement is not
+a validated out-of-domain classification or a guarantee of accuracy.
+Predicted energies outside $0 < \Delta E \leq 15$ eV are flagged as invalid,
+without clipping values or replacing ensemble members. Do not interpret
+those outputs as accepted valid-performance estimates.
+
+## Installation checks
+
+With the local prediction assets installed, run `python3.11 predictor_webapp/run_painn.py --selftest`. To check the target and configuration code, run `.venv/bin/python -m pytest tests/test_targets.py tests/test_config.py`.
 
 ## Troubleshooting
 
-| Problem | What to do |
+| Problem | Action |
 | --- | --- |
-| `python: command not found` or missing `torch`/other modules | Run `bash predictor_webapp/setup_painn.sh`, then use `bash predictor_webapp/start_painn.sh`. Do not use an unrelated system or conda Python. |
-| Script or file not found | The commands above start from the package root. Setup and launch scripts are inside `predictor_webapp/`; when already inside that folder, omit the `predictor_webapp/` prefix. |
-| Python 3.11 not found | Install Python 3.11. A custom executable can be selected with `PYTHON=/path/to/python3.11 bash predictor_webapp/setup_painn.sh`. |
-| Missing checkpoint, manifest, or prediction archive | Restore the model assets listed above. A Git source-code download without those assets is insufficient. |
-| Checkpoint hash mismatch | Restore that checkpoint from the trusted distribution; do not bypass the integrity check. |
-| Port 8765 already in use | Stop the previous application or run `bash predictor_webapp/start_painn.sh --port 8766`, then open http://127.0.0.1:8766. |
-| Browser did not open automatically | Keep the terminal running and open the printed local URL manually. |
-| GPU unavailable | Use `--device cpu`. GPU support depends on hardware, drivers, and the PyTorch build. |
-| Browser charts or structure viewer missing | Check internet access for the browser's external libraries. Command-line JSON prediction does not use those libraries. |
-| Output file already exists | Choose a new `--output` filename. Existing results are deliberately protected. |
+| Python version rejected | Use Python 3.11 explicitly. |
+| Missing environment/import | Run setup from the complete repository and check its output and `pip check`. |
+| Missing checkpoint or hash mismatch | Restore the matching trained model files; after a Git download, run `git lfs pull`. Do not edit expected hashes or replace members. |
+| No compatible dependency wheel | Check Python and platform compatibility; the macOS environment is not a verified CUDA environment. |
+| Port occupied | Use another `--port` and open its address. |
+| CUDA/MPS unavailable | Use CPU or configure a compatible PyTorch/device installation separately. |
+| Invalid XYZ | Match atom count to atom lines and use finite coordinates in angstroms. |
+| Unexpected charge | Enter the actual formal charge; it is not calculated from XYZ. |
+| Invalid-energy/domain warning | Check geometry, charge and applicability rather than suppressing the warning. |
+| Output exists | Choose a new output filename. |
+| Full-study test needs missing inputs | Consult the asset inventory/protocol; do not weaken guards or submit jobs blindly. |
 
-The original direct command is also valid when the correct interpreter is used:
+## Data and reproduction
 
-```bash
-.venv/bin/python predictor_webapp/app.py --device cpu --port 8765
-```
+Prediction needs the implementation, frozen protocol and ten checkpoints in
+`manifests/web_models.json`, not the training dataset. The DFT disagreement
+diagnostic additionally uses `outputs/locked_predictions/painn_3d.npz` when
+present. Without it, prediction still works but no percentile is reported.
 
-## Contents
+The study bundle inventory in `distribution/study_asset_availability.json` records which files the authors supplied for review. Training coordinates, graph caches, model checkpoints and saved prediction arrays are separate assets for the source release.
 
-- `tmqmg_es/`: preprocessing, graphs, models, training, and evaluation.
-- `configs/`: model and training configurations.
-- `protocol/`, `manifests/`: study settings, ensemble membership, and audit records.
-- `outputs/runs/`: checkpoints, validation outputs, and run reports.
-- `outputs/locked_predictions/`, `outputs/results/`: predictions and metrics.
-- `outputs/phase1/`: processed data and fixed training/validation/test partitions.
-- `source_inputs/`: source tables, XYZ files, and compressed graph archives.
-- `predictor_webapp/`: local PaiNN browser interface.
-- `tools/`, `examples/`: prediction, reproduction, verification, and example structures.
-- `scripts/`: analysis and cluster job scripts.
-- `publication/`: validation records and file-integrity manifests.
-- `predictor_webapp/setup_painn.sh`, `predictor_webapp/start_painn.sh`: environment setup and reliable application launch.
+Licensed CSD files and extracted CSD coordinates are excluded. Obtain
+external data under its original terms. Retain the supplied split and
+eligibility records: training has 59,417 complexes, validation 7,431 and
+generalization test comparisons use 7,424 eligible identities,
+excluding KADCOI. The historical test is not a fresh holdout. The
+7,136-complex topology intersection is a separate comparison. See
+[REPRODUCIBILITY.md](REPRODUCIBILITY.md) for target definitions, feature
+groups, geometry cohorts, failure records and full-study requirements.
 
-## Citation
+## License and citation
 
-If you use this code or the associated data in your work, please cite the following:
+The author's original source uses the [MIT License](LICENSE), which does
+not relicense upstream datasets, dependencies or third-party weights.
+Data-derived weights and arrays require source-specific redistribution
+review before public deposition; see [RIGHTS.md](RIGHTS.md) and
+`third_party_notices/`.
 
-```bibtex
-@article{elayan2026graph,
-  title={Graph Neural Networks for Accelerated Prediction of Excited-State Properties in Transition-Metal Complexes},
-  author={Elayan, Ismael A. and Castro-Miyashiro, J. Diego and Blaskovits, J. Terence},
-  journal={ChemRxiv},
-  year={2026}
-}
-```
-
-## Contact
-For questions, reports, and suggestions, please contact Ismael Elayan at elayan[at]ualberta[dot]ca
+When using this work, cite the manuscript **Graph Neural Networks for
+Accelerated Prediction of Excited-State Properties in Transition-Metal
+Complexes**, by Ismael A. Elayan, J. Diego Castro-Miyashiro and J. Terence
+Blaskovits, together with the original data/software sources used in your
+analysis. No publication DOI or archived-release identifier is assigned
+here. Contact the maintainers through the project repository for questions
+about source access or model assets.

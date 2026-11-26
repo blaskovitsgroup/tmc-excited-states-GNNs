@@ -1,0 +1,76 @@
+{
+  "dft": {
+    "name": "PaiNN - DFT-trained",
+    "geometry": "DFT-optimized",
+    "n_seeds": 5,
+    "variance_scale": 8.59202766418457,
+    "members": [
+      {
+        "seed": 2737188456,
+        "artifact": "outputs/runs/painn_3d_seed2737188456/best.pt",
+        "sha256": "b975225798e422a28ea97a02212663357f4c72332ff625b0d695ceccc1bd9e5f"
+      },
+      {
+        "seed": 1409281222,
+        "artifact": "outputs/runs/painn_3d_seed1409281222/best.pt",
+        "sha256": "3486a7852a239a62fef364479c6875a5f4e3902ec6b1c9bdba04bf4f469ae2bf"
+      },
+      {
+        "seed": 2696188251,
+        "artifact": "outputs/runs/painn_3d_seed2696188251/best.pt",
+        "sha256": "d40cb65b7e23ead0b297b34d24bccd6649508f6235cdbd7a5e17fb27d651dbad"
+      },
+      {
+        "seed": 3663425383,
+        "artifact": "outputs/runs/painn_3d_seed3663425383/best.pt",
+        "sha256": "9bd41c7a93ddaee88ab0487636f2a475bffcda6333aaf8dcc31856e01823b538"
+      },
+      {
+        "seed": 451851728,
+        "artifact": "outputs/runs/painn_3d_seed451851728/best.pt",
+        "sha256": "75f4fb55a4e10be85abc2d428fb11db0c34609d4a47475c2fdb4c622a363e85c"
+      }
+    ],
+    "note": "Trained on DFT-optimized coordinates. Accuracy depends on input geometry and predicted property.",
+    "inputs": "XYZ coordinates and formal molecular charge",
+    "reference": "Original DFT-geometry TD-DFT targets",
+    "calibration": "Energy variance scale fitted on validation data; coverage is not guaranteed for new molecules or geometries."
+  },
+  "xtb": {
+    "name": "PaiNN - GFN2-xTB-trained",
+    "geometry": "GFN2-xTB-optimized",
+    "n_seeds": 5,
+    "variance_scale": 9.658903176372398,
+    "members": [
+      {
+        "seed": 2737188456,
+        "artifact": "revision/results/xtb_training/scratch_seed2737188456/best.pt",
+        "sha256": "9bfa60c5384b420419b9ec9265d767564e08b5b111f9b30577daf5be8f286f79"
+      },
+      {
+        "seed": 1409281222,
+        "artifact": "revision/results/xtb_training/scratch_seed1409281222/best.pt",
+        "sha256": "e6bea049048b18d079ca7e494f03ea0f71a719d956214171f68e4f79539fb05d"
+      },
+      {
+        "seed": 2696188251,
+        "artifact": "revision/results/xtb_training/scratch_seed2696188251/best.pt",
+        "sha256": "a3b990b8b02f072056920f79a7492dc9f7e29ee80fd62e1c1e30fc91c630f6d9"
+      },
+      {
+        "seed": 3663425383,
+        "artifact": "revision/results/xtb_training/scratch_seed3663425383/best.pt",
+        "sha256": "ebdbd73d46bf256ce479fe537301208bb91e55da1d0ad8408e0754c7b8907b7e"
+      },
+      {
+        "seed": 451851728,
+        "artifact": "revision/results/xtb_training/scratch_seed451851728/best.pt",
+        "sha256": "d0cab3dd35d4d68bb40d0f46454ed438a47a4b7d50032c0f89c0ae35a91810d4"
+      }
+    ],
+    "note": "Trained from scratch on GFN2-xTB coordinates with the original DFT-geometry TD-DFT targets. Evaluated on validation molecules, not a new independent test set.",
+    "inputs": "XYZ coordinates and formal molecular charge",
+    "reference": "Original DFT-geometry TD-DFT targets",
+    "calibration": "Energy variance scale fitted on validation data; coverage is not guaranteed for new molecules or geometries."
+  }
+}

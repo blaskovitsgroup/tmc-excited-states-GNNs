@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-07-27T20:43:30.854952+00:00",
+  "status": "verified",
+  "model_id": "mace_mp0_stable_finetune",
+  "checks": {
+    "manifest_hash": true,
+    "authorization_hash": true,
+    "prediction_hash": true,
+    "prediction_metadata_hash": true,
+    "results_hash": true,
+    "per_molecule_hash": true,
+    "exact_fixed_seeds": true,
+    "original_v2_unchanged": true,
+    "prediction_shape": true,
+    "finite_predictions": true,
+    "direct_primary_mae": true
+  },
+  "checks_passed": 11,
+  "direct_primary_joint_molecule_mae_eV": 0.1359764614599003,
+  "manifest_content_sha256": "9a2563fd5146563c9a7521266d291e990d043581678876b2e11dae560f360bf9",
+  "release_artifact_sha256": {
+    "ensemble_manifest": "f6f1a74fec3221a9e7449215181fc3e70397a8168d55668c81dfc3b3dcc1fb08",
+    "authorization_record": "977dc3ff608288652e700ed4a1602df5e1c76c9398aee185046823304cb95551",
+    "prediction": "d4ba927fa637e015df201d7e5f6bd5f1ec494e2855295f3036ac50a2acde0e6c",
+    "prediction_metadata": "70a264602c5fffed7d7686346ec41bcc5e8f1f705891dd32216b1b1844341aa8",
+    "test_results": "71c6e71d74ba889664c873b26bd6ba0a872f8ccf83510634ac788dbad6e9fdb2",
+    "test_per_molecule_errors": "09665fe0fb88eab056bc242431193c54ab7cccd854e5be52a9ee7f8e6434aa17",
+    "evaluation_ledger": "e5bc03f1a0267ca84c68ae8f8d891dfdaba65b542c2408a552b7df75b2b8641f"
+  }
+}

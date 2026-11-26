@@ -153,11 +153,10 @@
   <header>
     <div class="hgrow">
       <h1>TMC Excited-State Predictor</h1>
-      <p>Drop the <b>.xyz</b> of a transition-metal complex &rarr; TD-DFT-level excited states,
-         spectra and solvatochromism with calibrated uncertainty.</p>
+      <p>Photophysical predictions for transition-metal complexes</p>
       <div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap">
         <span class="chip">PaiNN &times;5 ensemble</span>
-        <span class="chip">joint test MAE 0.127 eV</span>
+        <span class="chip">DFT or GFN2-xTB training geometries</span>
         <span class="chip">runs locally</span>
       </div>
     </div>
@@ -166,11 +165,16 @@
 
   <div id="drop">
     <div class="big">Drop your .xyz file here</div>
-    <div class="sub">or click to choose a file &middot; predictions run in &lt;1 s, nothing leaves your machine</div>
+    <div class="sub">or click to choose a file &middot; local predictions</div>
     <input type="file" id="file" accept=".xyz,text/plain" style="display:none">
   </div>
 
   <div id="controls">
+    <label for="model">PaiNN model</label>
+    <select id="model" aria-label="PaiNN training geometries">
+      <option value="dft">DFT-trained</option>
+      <option value="xtb">GFN2-xTB-trained</option>
+    </select>
     <label for="charge">Net charge</label>
     <input type="number" id="charge" step="1" value="0">
     <span id="chargebadge" class="badge hidden">auto-detected</span>
@@ -339,6 +343,7 @@ $('#charge').addEventListener('input', () => {
   clearTimeout(deb); deb = setTimeout(predict, 500);
 });
 $('#rerun').addEventListener('click', predict);
+$('#model').addEventListener('change', predict);
 function setStatus(t){ $('#status').textContent = t; }
 
 /* ---------- predict ---------- */
@@ -346,17 +351,16 @@ async function predict(){
   if (!XYZ) return;
   setStatus('predicting…'); $('#banners').innerHTML = '';
   $('#rerun').disabled = true;
+  $('#model').disabled = true;
   try{
-    const body = { xyz: XYZ, filename: FNAME,
+    const body = { xyz: XYZ, filename: FNAME, model: $('#model').value,
                    charge: chargeTouched ? $('#charge').value : null };
     let r;
     try{
       r = await fetch(API + '/api/predict', {method:'POST',
           headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
     }catch(_){
-      throw new Error('Cannot reach the prediction server. Start it first: ' +
-        'open Terminal, run  bash ~/Downloads/ML_TMC_ES/predictor_webapp/run.sh  ' +
-        'and use the page it opens at http://127.0.0.1:8765');
+      throw new Error('Cannot reach the local prediction server.');
     }
     const d = await r.json();
     if (!d.ok) throw new Error(d.error || 'prediction failed');
@@ -371,6 +375,7 @@ async function predict(){
     setStatus('');
   }
   $('#rerun').disabled = !XYZ;
+  $('#model').disabled = false;
 }
 
 function banner(level, text){
@@ -398,10 +403,8 @@ function render(d){
   renderStates(d);
   $('#modelcard').innerHTML =
     `<b>Model:</b> ${esc(d.model.name)} &middot; ${esc(d.model.inputs)} &middot; ` +
-    `joint test MAE ${fmt(d.model.joint_test_mae_eV,3)} eV; ` +
-    `gas ${fmt(d.model.gasphase_test_mae_eV,3)} eV; acetone ${fmt(d.model.acetone_test_mae_eV,3)} eV &middot; ` +
     `reference: ${esc(d.model.reference)}.<br>${esc(d.model.note)} ` +
-    `Energy error bars use the validation-calibrated ensemble variance (locked-test 95% coverage = 0.951).`;
+    `${esc(d.model.calibration)}`;
 }
 
 const fmt = (x, n=2) => (x==null || !isFinite(x)) ? '—' : Number(x).toFixed(n);
@@ -468,7 +471,7 @@ function renderTiles(d){
     pct>=90 ? ['elevated uncertainty','var(--warning)'] : ['in-domain range','var(--good)'];
   const t4 = `<div class="tv">&plusmn;${fmt(meanStd,3)} <small>eV</small></div>
     <div><span class="statuschip"><i style="background:${lvl[1]}"></i>${lvl[0]}</span></div>
-    <div class="ts">${pct==null?'—':fmt(pct,0)}th percentile of test-set ensemble disagreement</div>`;
+    <div class="ts">${pct==null ? 'No matched disagreement reference' : `Percentile ${fmt(pct,0)} of historical DFT-model disagreement`}</div>`;
 
   $('#tiles').innerHTML =
     `<div class="tile"><div class="tl">Visible &lambda;<sub>max</sub> — Gas-Phase</div>${t1}</div>` +
@@ -818,9 +821,7 @@ function renderConf(d){
   $('#conf').innerHTML =
     `<div class="kpi">&plusmn;${fmt(meanStd,3)} eV <small>mean state uncertainty (recalibrated)</small></div>
      <div style="margin-top:8px"><b>${level || '—'}</b></div>
-     <div class="muted" style="margin-top:6px">Ensemble disagreement at the ${pct==null?'—':fmt(pct,0)}th percentile
-     of the 7,425-molecule test reference. This percentile measures disagreement among the
-     five models; it is not a validated out-of-domain classifier and cannot establish reliability by itself.</div>`;
+     <div class="muted" style="margin-top:6px">${pct == null ? 'No matched disagreement reference is supplied for this model.' : `Ensemble disagreement is at percentile ${fmt(pct,0)} of the historical DFT-model test reference, not a validated out-of-domain classification.`}</div>`;
 }
 
 function renderStates(d){
@@ -1201,17 +1202,17 @@ function dl(name, text, type){
 $('#dl-json').addEventListener('click', () => {
   if (!LAST) return;
   const {_samples, ...clean} = LAST;
-  dl((LAST.molecule.filename||'prediction').replace(/\.xyz$/,'') + '_prediction.json',
+  dl((LAST.molecule.filename||'prediction').replace(/\.xyz$/,'') + '_' + LAST.model.key + '_prediction.json',
      JSON.stringify(clean, null, 2), 'application/json');
 });
 $('#dl-csv').addEventListener('click', () => {
   if (!LAST) return;
   const g=LAST.gasphase, a=LAST.acetone;
-  let csv = 'state,E_gasphase_eV,E_gasphase_std_eV,lambda_gasphase_nm,f_gasphase,E_acetone_eV,E_acetone_std_eV,lambda_acetone_nm,f_acetone\n';
+  let csv = 'model,state,E_gasphase_eV,E_gasphase_std_eV,lambda_gasphase_nm,f_gasphase,E_acetone_eV,E_acetone_std_eV,lambda_acetone_nm,f_acetone\n';
   for (let i=0;i<NST;i++)
-    csv += [i+1,g.E_eV[i],g.E_std_eV[i],g.lambda_nm[i],g.f[i],a.E_eV[i],a.E_std_eV[i],a.lambda_nm[i],a.f[i]]
+    csv += LAST.model.key + ',' + [i+1,g.E_eV[i],g.E_std_eV[i],g.lambda_nm[i],g.f[i],a.E_eV[i],a.E_std_eV[i],a.lambda_nm[i],a.f[i]]
            .map(v=>Number(v).toPrecision(6)).join(',')+'\n';
-  dl((LAST.molecule.filename||'prediction').replace(/\.xyz$/,'') + '_states.csv', csv, 'text/csv');
+  dl((LAST.molecule.filename||'prediction').replace(/\.xyz$/,'') + '_' + LAST.model.key + '_states.csv', csv, 'text/csv');
 });
 </script>
 </body>

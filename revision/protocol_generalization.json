@@ -1,0 +1,417 @@
+{
+  "status": "frozen_before_generalization_training",
+  "created_utc": "2026-10-14T05:48:47.161720+00:00",
+  "scope": "Inner training/validation only until separate saved evaluation authorization",
+  "test_inference_authorized": false,
+  "held_domain_inference_authorized": false,
+  "states": 30,
+  "solvents": [
+    "gasphase",
+    "acetone"
+  ],
+  "families": [
+    "energy",
+    "logf",
+    "band",
+    "peak_energy",
+    "peak_logf",
+    "peak_logwidth",
+    "ct",
+    "nto"
+  ],
+  "seeds": [
+    2737188456,
+    1409281222,
+    2696188251,
+    3663425383,
+    451851728
+  ],
+  "studies": {
+    "metal_Fe": {
+      "kind": "held_domain",
+      "design": "covariate",
+      "design_key": "metal_Fe",
+      "counts": {
+        "train": 56454,
+        "val": 7060,
+        "held_out_domain": 3334,
+        "group_companions_excluded": 0
+      },
+      "ids_sha256": {
+        "train": "50050dd8d18f8b37dbd5d752b5d3c010ba4899c75cac7232bb4824d8e90def61",
+        "val": "a6e8912480599845a70df004571ca98e014ce966dd1cb08cc59debdc0945f08f",
+        "held_out_domain": "c6f28bbd06c9684bb38b3ca63e4cca6bca239225ebce2813cdd5e9fc9b721429",
+        "group_companions_excluded": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "new_training_required": true
+    },
+    "metal_Ru": {
+      "kind": "held_domain",
+      "design": "covariate",
+      "design_key": "metal_Ru",
+      "counts": {
+        "train": 54320,
+        "val": 6802,
+        "held_out_domain": 5726,
+        "group_companions_excluded": 0
+      },
+      "ids_sha256": {
+        "train": "187ec7cf355d5dc112d5a222bd5b9b750f04b174f3fb455970967284ce646d1f",
+        "val": "91fb51622e6538a6ec726f4b529083df764b080545f0f1687d2bd56301c75021",
+        "held_out_domain": "7b6d828448e2025bd6d41e2b6463b7dfc8ac301e8510decd1f9ff1e04d612198",
+        "group_companions_excluded": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "new_training_required": true
+    },
+    "metal_Ir": {
+      "kind": "held_domain",
+      "design": "covariate",
+      "design_key": "metal_Ir",
+      "counts": {
+        "train": 56450,
+        "val": 7059,
+        "held_out_domain": 3339,
+        "group_companions_excluded": 0
+      },
+      "ids_sha256": {
+        "train": "7098b55ac6f9aad5fb9d92d817a58f44e1a642ef298aff2fb5e9919828171278",
+        "val": "d18a0ed26a5a68a7d7448785b444a6be481871ac3e593fbb841bf41acae96cb8",
+        "held_out_domain": "41b7c83ddb4dfc752c009280c0c7665ad9e5bb8fd51372794cf3b948a403a42d",
+        "group_companions_excluded": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "new_training_required": true
+    },
+    "charge_-1": {
+      "kind": "held_domain",
+      "design": "covariate",
+      "design_key": "charge_-1",
+      "counts": {
+        "train": 58053,
+        "val": 7261,
+        "held_out_domain": 1534,
+        "group_companions_excluded": 0
+      },
+      "ids_sha256": {
+        "train": "110839ed4097377608607d0daa178ea80f9be00231b78618482ccc287ef4eb3a",
+        "val": "5aef62de9a760fa146890df30591f289a4561b2398d8659526e7b1a551ae603d",
+        "held_out_domain": "b16357d4817b1aca0b6a8db26a07b83691904d6c64510552d2b3136f4f60658f",
+        "group_companions_excluded": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "new_training_required": true
+    },
+    "charge_+1": {
+      "kind": "held_domain",
+      "design": "covariate",
+      "design_key": "charge_+1",
+      "counts": {
+        "train": 50603,
+        "val": 6298,
+        "held_out_domain": 9947,
+        "group_companions_excluded": 0
+      },
+      "ids_sha256": {
+        "train": "2da46e1a08390556c3342e8c323f187dfc5dddcd0eb82304ec73e2e1c491ba9e",
+        "val": "f34730ebc1e64ff4e4b866d47e0018813ae3c907d0c387dafc9261d39a9ddf8b",
+        "held_out_domain": "a5d4610526ae8a7547903019c2cf4b6e888d6a684c5a08bdded5ad3de7bdba22",
+        "group_companions_excluded": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "new_training_required": true
+    },
+    "size_above_72_atoms": {
+      "kind": "held_domain",
+      "design": "covariate",
+      "design_key": "size_above_72_atoms",
+      "counts": {
+        "train": 48172,
+        "val": 6013,
+        "held_out_domain": 12663,
+        "group_companions_excluded": 0
+      },
+      "ids_sha256": {
+        "train": "19374390ace1a25da8ae38e41dcdbd95b46db39493f973a8eb574ec66adbcfbd",
+        "val": "8ea679262edd2a91773a01caac818a0c48746dbabf838c89174faa814c31af15",
+        "held_out_domain": "25856598f3d9925f0726a3df59bb0a0f37dff9bb7ecf4358b179ec095970be5a",
+        "group_companions_excluded": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "new_training_required": true
+    },
+    "triphenylphosphine": {
+      "kind": "held_domain",
+      "design": "ligand",
+      "design_key": "triphenylphosphine",
+      "counts": {
+        "train": 55309,
+        "val": 6913,
+        "held_out_domain": 3480,
+        "group_companions_excluded": 0
+      },
+      "ids_sha256": {
+        "train": "f211aa0bb23944ad8fcbdb111582042878889007a10d6bef197f6d1051286c14",
+        "val": "1d873171eac695c1b8c0a043c42fd2e4d07142ad301a6e269754778415a54ed8",
+        "held_out_domain": "23473988171a0bb799014b87c58a04a96aa2a2260a291a615452e751cc485fce",
+        "group_companions_excluded": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "new_training_required": true
+    },
+    "2_2_bipyridine": {
+      "kind": "held_domain",
+      "design": "ligand",
+      "design_key": "2_2_bipyridine",
+      "counts": {
+        "train": 57386,
+        "val": 7152,
+        "held_out_domain": 1164,
+        "group_companions_excluded": 0
+      },
+      "ids_sha256": {
+        "train": "e387b632860bdff6b8bd923841af7ca77933f7896b9984c4b8708aa4f953ea6e",
+        "val": "55d94940741b3be9365e2eb774dba182dc938edb092f091d64fbd843df61d2c0",
+        "held_out_domain": "0e2a1e406d21d25e59c41c35483123cf6352254d4020db5cdde4ba8288ae47c9",
+        "group_companions_excluded": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "new_training_required": true
+    },
+    "learning_0.01": {
+      "kind": "learning_curve",
+      "design": "covariate",
+      "design_key": "0.01",
+      "counts": {
+        "train": 784,
+        "val": 7431
+      },
+      "ids_sha256": {
+        "train": "aa3470f3db5ed1830ac6eb9123efd0a0b6d9df5858ae00040d25ffe1af06b580",
+        "val": "6fd698b248046ab37cad698cded0dd701cd474d6347230401498db59547f744f"
+      },
+      "actual_molecule_fraction": 0.013194876887086187,
+      "new_training_required": true
+    },
+    "learning_0.1": {
+      "kind": "learning_curve",
+      "design": "covariate",
+      "design_key": "0.1",
+      "counts": {
+        "train": 6058,
+        "val": 7431
+      },
+      "ids_sha256": {
+        "train": "75ae0ce2129046763112040737e2d6d4569424078244f7a57c2323df8f31f3a9",
+        "val": "6fd698b248046ab37cad698cded0dd701cd474d6347230401498db59547f744f"
+      },
+      "actual_molecule_fraction": 0.10195735227291852,
+      "new_training_required": true
+    },
+    "learning_0.5": {
+      "kind": "learning_curve",
+      "design": "covariate",
+      "design_key": "0.5",
+      "counts": {
+        "train": 29785,
+        "val": 7431
+      },
+      "ids_sha256": {
+        "train": "514e0e976c968d0e90c0aa2deb19b156f6a655147def0da491b535170272bd49",
+        "val": "6fd698b248046ab37cad698cded0dd701cd474d6347230401498db59547f744f"
+      },
+      "actual_molecule_fraction": 0.5012875103084976,
+      "new_training_required": true
+    },
+    "learning_1.0": {
+      "kind": "learning_curve",
+      "design": "covariate",
+      "design_key": "1.0",
+      "counts": {
+        "train": 59417,
+        "val": 7431
+      },
+      "ids_sha256": {
+        "train": "166686fc7bb33985bd7c7d62a186d1b8b2d3a9401be9df7b022d07aa2d2a1d12",
+        "val": "6fd698b248046ab37cad698cded0dd701cd474d6347230401498db59547f744f"
+      },
+      "actual_molecule_fraction": 1.0,
+      "new_training_required": false
+    }
+  },
+  "neural_models": {
+    "painn_3d": {
+      "model_id": "painn_3d",
+      "readout": "metal_attention",
+      "hidden": 192,
+      "layers": 5,
+      "parameters": 2922446,
+      "full_data_anchor": "Original five-seed PaiNN ensemble, verified artifact/config hashes; reused only as 100% learning anchor, never as domain initialization."
+    },
+    "graph_baseline_matched_capacity": {
+      "model_id": "graph_baseline",
+      "readout": "metal_attention",
+      "hidden": 308,
+      "layers": 5,
+      "parameters": 2920136,
+      "architecture_condition": "graph_baseline_matched_capacity",
+      "full_data_anchor": "Same named architecture-control condition, all five scheduled fixed seeds; audit/freeze before reuse. No new 100% refit."
+    },
+    "graph_unatq_matched_capacity": {
+      "model_id": "graph_unatq",
+      "readout": "metal_attention",
+      "hidden": 308,
+      "layers": 5,
+      "parameters": 2930056,
+      "architecture_condition": "graph_unatq_matched_capacity",
+      "full_data_anchor": "Same named architecture-control condition, all five scheduled fixed seeds; audit/freeze before reuse. No new 100% refit."
+    },
+    "graph_dnatq_matched_capacity": {
+      "model_id": "graph_dnatq",
+      "readout": "metal_attention",
+      "hidden": 308,
+      "layers": 5,
+      "parameters": 2930056,
+      "architecture_condition": "graph_dnatq_matched_capacity",
+      "full_data_anchor": "Same named architecture-control condition, all five scheduled fixed seeds; audit/freeze before reuse. No new 100% refit."
+    }
+  },
+  "model_selection_rationale": "Fix PaiNN and all three attributed-graph controls with five layers, common mean+metal+attention readout and approximately 2.92 million parameters. Compare geometry-only and fully enriched descriptor tiers. These choices follow input information and matched capacity, not partial architecture, richer-search or held-domain results. No model family is dropped for poor transfer.",
+  "neural_training": {
+    "maximum_epochs": 300,
+    "early_stopping_patience": 40,
+    "min_delta": 0.0001,
+    "scheduler_patience": 10,
+    "warmup_epochs": 5,
+    "batch_size": 256,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0002,
+    "weight_decay": 1e-05,
+    "gradient_clip": 5.0,
+    "dropout": 0.1,
+    "conditioning_dimension": 256,
+    "coordinate_cutoff_A": 5.0,
+    "radial_basis_functions": 50,
+    "checkpoint_selection": "joint_molecule_energy_MAE_inner_validation_only",
+    "loss_weights": {
+      "E": 1.0,
+      "f": 0.2,
+      "spectrum": 0.2,
+      "band": 0.2,
+      "peak": 0.2,
+      "ct": 0.1,
+      "nto": 0.1,
+      "consistency": 0.05
+    },
+    "initialization": "scratch_only_every_new_study_and_seed"
+  },
+  "descriptor_training": {
+    "tiers": [
+      {
+        "name": "geometry",
+        "blocks": [
+          "geometry"
+        ],
+        "add_ground_scalars": false,
+        "n_molecular_features": 295
+      },
+      {
+        "name": "structure_nbo_gs",
+        "blocks": [
+          "geometry",
+          "smiles_morgan",
+          "ligand_morgan",
+          "rac",
+          "metal_nbo"
+        ],
+        "add_ground_scalars": true,
+        "n_molecular_features": 2487
+      }
+    ],
+    "solvent_mode": "shared_flag",
+    "tuning_seed": 2737188456,
+    "candidate_settings": [
+      {
+        "name": "original_fixed",
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "n_estimators": 300,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "early_stopping_rounds": null
+      },
+      {
+        "name": "depth6_es",
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "n_estimators": 1500,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "early_stopping_rounds": 50
+      },
+      {
+        "name": "depth8_es",
+        "max_depth": 8,
+        "learning_rate": 0.05,
+        "n_estimators": 1500,
+        "subsample": 0.8,
+        "colsample_bytree": 0.4,
+        "early_stopping_rounds": 50
+      },
+      {
+        "name": "depth10_es",
+        "max_depth": 10,
+        "learning_rate": 0.03,
+        "n_estimators": 1500,
+        "subsample": 0.8,
+        "colsample_bytree": 0.6,
+        "early_stopping_rounds": 50
+      }
+    ],
+    "class_weighting": "none",
+    "selection": "Within each feature tier, solvent mode and target family, select setting by pooled valid-label validation MAE for continuous outputs and macro-F1 for CT / mean regional F1 for bands. Each finite eligible molecule/environment/output label has equal weight; for complete state energies this equals the joint molecule-averaged MAE. CT F1 pools both environments; band F1 is averaged equally over the three regions. Ties at 1e-6 favor fewer fitted trees, then shallower depth. No test-based selection.",
+    "tie_break": "within 1e-6: fewer fitted trees, shallower depth, then protocol candidate order",
+    "postprocessing": "log1p(f) and log1p(w) predictions clipped below at zero; NTO fractions clipped to [0,1]; energies are not reordered or clipped. Record unclipped extrema and count corrections.",
+    "selection_scope": "Select independently within each study/tier/family on its inner validation only. No full-data-selected setting reused for a reduced or held-domain study.",
+    "full_data_anchor": "Reuse geometry and structure_nbo_gs shared_flag ensembles from the frozen richer-descriptor study after its independent audit/selection/final fits; no 100% refit."
+  },
+  "rare_label_policy": "Never import held-domain labels, resample outer molecules, replace seeds or expand a subset to obtain a class. Record inner training/validation valid-label and class counts for every output. Trees: a single observed training class gives a constant probability-one predictor for that class; two/three observed CT classes are mapped to contiguous fit indices and probabilities returned to the fixed four-class order with zero for unobserved classes. A regression output with no training label remains unavailable, not zero; report coverage. If an output has training labels but no validation labels, use that candidate's full fixed round budget without early stopping and omit that undefined output score from family selection. If an entire family has no validation labels, use original_fixed without selection and label it untuned. Neural outputs receiving no training labels remain computed but must be marked unsupported, not presented as learned target performance.",
+  "input_isolation": "Create per-study inner-only tables, train/val split files and fingerprints. Original test and held-domain rows never enter trainer input tables, caches, class weights, BatchNorm updates, fitted preprocessing or checkpoint/setting/calibration selection. Reuse only raw audited graph/descriptor features, with parent and per-study hashes and explicit selected-ID/label/mask checks; subset graph caches physically contain inner IDs only. Do not relabel full caches or warm-start from a model exposed to held IDs. Do not change original partitions or identity/geometry closures.",
+  "label_scope": "S1-S30 energies and f in both environments, all available regional/band/visible-CT/NTO outputs with original masks. CT and NTO remain labels for the most intense qualifying visible transition, not all 30 states.",
+  "input_cost_and_identity_limits": "Original DFT geometries are used. Connectivity still uses DFT Wiberg edges; NatQ features and enriched descriptors require their ground-state sources. Only the geometry descriptor tier/PaiNN use XYZ and charge alone. Exact-ligand holdouts are not scaffold/family-disjoint; source SMILES may remain chemically imperfect. Unknown ligand identities are excluded only from the two ligand studies, as already audited.",
+  "metal_transfer_limit": "Entirely withheld element embedding rows receive no data-gradient updates; weight decay may still act on them. An absent metal one-hot column yields no learned tree split. Report these limitations rather than claiming trained cross-element embeddings.",
+  "freeze_before_evaluation": "All fixed seeds must terminate and all selected inner-validation outputs must audit. Preserve failed seeds and require at least four technically valid neural members without replacement. Tree energy outliers remain unclipped; no error-based member exclusion. Freeze membership and energy variance calibration per study on inner validation only. Population member variance ddof=0, scale=mean(squared residual/max(variance,1e-8)). Calibration does not guarantee OOD coverage.",
+  "evaluation_gate": "Separate saved authorization is mandatory for every held-domain inference and for new original-test learning-curve evaluation. The original-test guard remains 7424 IDs, excluding KADCOI, and does not itself authorize evaluation. Preserve original published outputs. Previously examined development/test pools are not fresh confirmatory holdouts. No tuning or model choice from outer results.",
+  "budget": {
+    "new_studies": 11,
+    "neural_conditions": 4,
+    "descriptor_tiers": 2,
+    "neural_optimizer_smokes": 44,
+    "steps_per_neural_smoke": 2,
+    "new_neural_fits": 220,
+    "descriptor_three_round_smokes": 22,
+    "descriptor_search_tasks": 88,
+    "descriptor_remaining_seed_tasks": 88,
+    "families_per_descriptor_task": 8,
+    "task_definition": "A descriptor task fits one estimator per available output for all eight families; it is not a single tree model. The selected tuning-seed fits are reused, never refitted. Full-data learning anchors reuse already scheduled/audited source studies and incur no additional fit here.",
+    "concurrency_limits": {
+      "neural_training": 4,
+      "descriptor_training": 4,
+      "native_validation_audits": 2
+    }
+  },
+  "pretraining_release_gate": "Protocol freeze is not a passed implementation or a submitted job. Audit isolated inputs and all masks, test rare-class handling, run two discarded optimizer steps for all study/neural combinations and three-round all-family descriptor smokes per study/tier in the native runtime, independently audit their receipts, then freeze clean execution snapshots before production submission.",
+  "input_sha256": {
+    "outputs/phase1/data_fingerprint.json": "7855590e999b7c1d40fd0e35279beaeaf3d3ff1cab44c5e4ad6e03a41575c9eb",
+    "outputs/phase1/development_cleaned.parquet": "afce9d3cb538594c7e2f37d0c7a80ae085512f37cc5a71ae1493da4ef9dc1700",
+    "outputs/phase1/splits/development.json": "29de20a0b1325915920d7cff88f8005fd581dc9bc16d580665456de9370cb4ef",
+    "outputs/phase1/splits/identity_groups.csv": "cc7bbba81893260560879a7e6df8dfc8f4dc3082d71939c6c7d6bac9ce099c14",
+    "revision/results/all_geometry_overlap_components.json": "dc354c14beb11c186f649d2ad8f5a03f881d19979f496b644efb7a4ef53346ee",
+    "revision/results/development_domain_split_design.json": "701f73204c584db49425776d0fd159eae6f01ed8dca2ab08533f68860265e495",
+    "revision/results/development_domain_split_audit.json": "d00456b01ad54b325c83b3fc3ed592c81f46f7e2a2d9aec490553d50cf4904b8",
+    "revision/results/development_ligand_inventory.json": "a3005d4bacaefce7a36b06f500b4c70b5266011389db945aa3d085b6bbb6a35b",
+    "revision/results/development_ligand_inventory_native_audit.json": "0df73696d3a7f6829724cb6ef3bc877b08c7d13e1d97330cc3c86b731c70f3de",
+    "revision/results/development_ligand_split_design.json": "2f794b5b10fe13e9470407da6901fc65f246b7f6a4b750e9f9450f33567af1a0",
+    "revision/results/development_ligand_split_audit.json": "5a3cea9873d9ec474151a21bd0f9938b89d742889ae276bb32e68b39cc25975e",
+    "revision/protocol_architecture.json": "89ff0b316d0b5d7ab5d67ae58dfc4d485f8dd8614ab89d9e6cdadad0e7c0de26",
+    "revision/protocol_descriptors.json": "8bd0bdc51958b56d4e539943618e6e0c09f516807be85e965a8029525ec1f707",
+    "revision/protocol_richer_descriptors.json": "427e4d55b0412d8bf865c93b5c74e9057f0147a4ea73af3cdf0904f2ad6986ce",
+    "revision/protocol_structural_features.json": "56dc444968adb641087e6fd31961e7f8ec934eb4c5276c2f5a2ceeb37d99a7e9",
+    "revision/protocol_test_eligibility.json": "0d9953572b7735a7df4cbedb10581b2e2b5d145e86f99cc624985688ce3965f4",
+    "revision/results/original_model_capacity.json": "fcf3b043ebac235cd8ecc7b91c2477c63511d785c3cea9ff68a64265d03d9477"
+  },
+  "script_sha256": "8887b7ba2a613dadbd42803497cde5ac5a796ff865821050aafeb21a2bb433b8"
+}

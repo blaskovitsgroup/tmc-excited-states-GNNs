@@ -1,0 +1,36 @@
+{
+  "study": "referee1_richer_descriptor_baselines",
+  "frozen_before_fitting_utc": "2026-10-14T02:01:03Z",
+  "status": "specified_before_any_richer_descriptor_fit",
+  "scope": "original_training_and_validation_only",
+  "test_inference_authorized": false,
+  "historical_test_exposure": true,
+  "base_protocol": "revision/protocol_descriptors.json",
+  "base_protocol_sha256": "8bd0bdc51958b56d4e539943618e6e0c09f516807be85e965a8029525ec1f707",
+  "inherit": "All eight target families, 30 states, both environments, fixed five seeds, four candidate settings, solvent modes, masks, selection scores, tie rules, early stopping and postprocessing are unchanged from the hashed scalar protocol. This is a new feature study, not a change to scalar execution snapshots.",
+  "input_files": {
+    "revision/protocol_structural_features.json": "56dc444968adb641087e6fd31961e7f8ec934eb4c5276c2f5a2ceeb37d99a7e9",
+    "revision/data/structural_features/features.parquet": "e124365d04b511ae2f448e23ab527b8d3a914247c5c2a70cadf7fdf77a6cef62",
+    "revision/data/structural_features/summary.json": "417e6b9b187cf4da7dd9416fd27699ecdc26d884d42d70fea755e8428c75b998",
+    "revision/data/structural_features/preparation.csv": "4979320481327d8de4fe100697ea2dd8166b0d720a8ab77329b28d4ee31428ad",
+    "revision/results/structural_features_native_audit.json": "ed7b2eb13ebabd619f8ede699d5e35804194d279c494642962767a72c006171c",
+    "revision/results/structural_features_local_audit.json": "0c0402d9f3baef56aa737a3d8916e681ab3063a4f4c06a5cdaa65cf6e78e81eb"
+  },
+  "source_parent_sha256": "3920c1c8f4ec81bc8e44b8d0256a7da1e36c8805c3c0adfd47e50c46e633f473",
+  "tiers": [
+    {"name": "geometry", "blocks": ["geometry"], "add_ground_scalars": false, "n_molecular_features": 295},
+    {"name": "geometry_smiles", "blocks": ["geometry", "smiles_morgan"], "add_ground_scalars": false, "n_molecular_features": 1319},
+    {"name": "structure", "blocks": ["geometry", "smiles_morgan", "ligand_morgan", "rac"], "add_ground_scalars": false, "n_molecular_features": 2447},
+    {"name": "structure_nbo", "blocks": ["geometry", "smiles_morgan", "ligand_morgan", "rac", "metal_nbo"], "add_ground_scalars": false, "n_molecular_features": 2467},
+    {"name": "structure_nbo_gs", "blocks": ["geometry", "smiles_morgan", "ligand_morgan", "rac", "metal_nbo"], "add_ground_scalars": true, "n_molecular_features": 2487}
+  ],
+  "ground_scalar_addition": "Append the 20 explicitly named GROUND_SCALARS other than charge, molecular_mass, n_atoms and n_electrons; the geometry block already contains these four count/mass quantities. No target-driven feature selection or scaling. Molecular mass is the sum of standard atomic weights used by the geometry block; do not silently mix it with the parent mass column.",
+  "comparisons": "Five nested tiers isolate the addition of whole-graph fingerprints, then ligand fingerprints and geometry-general RACs together, then metal NBO attributes, then remaining global ground-state scalars. The ligand and RAC contributions are not separately identifiable in this design. Shared-solvent variants add one binary solvent flag.",
+  "missing_inputs": "Keep all 59417 training and 7431 validation complexes in every tier. Preserve unavailable blocks as NaN and use native XGBoost missing-value handling. Never replace missing fingerprints with zeros, repair supplied SMILES, filter by target/error, or fit an imputer on validation. Undefined geometric angle summaries are native missing values, not a failed molecule.",
+  "coverage_reporting": "Record source-block availability and per-column missingness. In addition to the primary all-ID selection score, report evaluation-only scores/counts on tier-available and tier-unavailable validation molecules and on a fixed common cohort with all source blocks available and all 20 appended scalars finite. These descriptive subsets do not select settings and are never used to discard training rows. Apply each target's original mask within each subset. Report all five tiers on the same common cohort.",
+  "budget": "Exactly five tiers x two solvent modes x four settings at the fixed tuning seed (40 tasks, eight families each). Maximum 1500 rounds and patience 50 for the three early-stopped settings; retain the original 300-round setting. After independent validation audits, freeze one setting per tier/mode/family and train the four remaining fixed seeds. Reuse selected tuning-seed fits as the fifth member, no favorable refits or seed replacements. Do not call this equal to the original GNN tuning budget; report actual fits, runtime and search history.",
+  "smoke": "Before production, run three-round full-development fits for all eight families at the largest tier in both solvent modes, followed by independent native-Booster replay. Smoke outputs are not candidates for selection. The full ID set is needed to retain rare near-IR and CT labels. All five feature assemblies must pass tests first.",
+  "audit": "Each task checks immutable source and input hashes, split IDs and all masks; reloads every UBJ with the native XGBoost version; verifies selected boosting iteration and target counts; reproduces every saved validation prediction by direct Booster.predict; recomputes scores independently. Preserve failures and energy values outside (0,15] as evidence; do not clip, reorder or exclude seeds by their errors.",
+  "input_cost_limit": "Only the geometry tier uses XYZ and charge alone, here from original DFT geometries. Supplied SMILES were derived from DFT geometries and may be chemically imperfect even after composition/charge checks. RACs/ligand fingerprints depend on these graphs, not independent validated ligand identities. NBO and global quantum scalars require their source calculations. This experiment does not establish an end-to-end xTB-only or force-field-only workflow.",
+  "next_gate": "All candidate audits and independent local score/hash verification precede selection and remaining-seed fits. Membership and uncertainty calibration use validation only. A separate explicit saved authorization and the frozen 7424-ID eligibility guard are required before any new test inference."
+}

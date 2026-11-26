@@ -1,0 +1,36 @@
+{
+  "status": "frozen_before_paired_comparison",
+  "created_utc": "2026-10-14T11:23:00Z",
+  "scope": "Existing five-member original PaiNN and SchNet validation predictions on DFT and xTB coordinates; no model inference, refitting, or selection",
+  "test_inference_authorized": false,
+  "held_domain_inference_authorized": false,
+  "seeds": [2737188456, 1409281222, 2696188251, 3663425383, 451851728],
+  "states": 30,
+  "solvents": ["gasphase", "acetone"],
+  "baseline_protocol_sha256": "e1a01456912d889cbffeff7b1f50011146ab0ebec8e3c6cccb6b35f5881cd096",
+  "input_sha256": {
+    "manifests/final_ensemble_manifest.json": "409d5c34eedcd928bfe2ca099886719eaf7817b95d45b2e85cc648e05e1370cb",
+    "outputs/phase1/splits/identity_groups.csv": "cc7bbba81893260560879a7e6df8dfc8f4dc3082d71939c6c7d6bac9ce099c14",
+    "revision/results/geometry_validation_with_csd_audit.json": "ec77fce8416c9aacf64e3761cce3be917c9432d5599dad8ac3b4450ec3692d71",
+    "revision/results/geometry_validation_acceptance.json": "067009afc7c872af4a9d83648b37d3a0ae9bdd15ca7bb3ee40a4a79e6edf15ee",
+    "revision/results/trivial_baselines_validation/manifest.json": "bab665d163afea10a413bcb890fd90073c229db427a26c43c50c468c078d6eb7",
+    "revision/results/trivial_baselines_validation/fitted_constants.json": "9893a3748895788a4f891bc5c0938ddbcd210fc1257f607255f6636c64cdb347",
+    "revision/results/trivial_baselines_validation/metrics.json": "d5decda32ddfda89b7d01a10dcf41edd6d0ee68231677e27a28280bae18ec41d",
+    "revision/results/trivial_baselines_validation/per_complex_spectrum_scores.npz": "b43844d1fa94a851230488068c3808c32f92ac18a205918eed1d306ae233e269",
+    "revision/results/trivial_baselines_validation/native_audit.json": "49319f65fe198999d276f794b98aad972b7b95ebf568d0b5c59fb2e8dad0ae77",
+    "revision/results/trivial_baselines_validation/local_audit.json": "a984cc832d98bfbe8bb7bfc251d9c9fd6e3c519d0f8008f6e0ba6e57eaf3b855"
+  },
+  "runs": {
+    "painn_3d_dft_r0": {"run_sha256": "f8f7591e8521f0aaa83943389d2bfc3df33c6a9bc57625c5a64bc6f4461719c8", "prediction_sha256": "3a2cbdb99d07e1c54ba78ad6882e27ac2463090eab9f090015a10b50c61b25e8"},
+    "painn_3d_xtb_r0": {"run_sha256": "5ae7ea7f21d68c039fc0b61dbbba5c37db3e29d8e58563665e17bd170f6fcf7e", "prediction_sha256": "b4e09bde6455345d8bdb7a5fa8dea8a5446e6152432c614897be16585378b518"},
+    "schnet_3d_dft_r0": {"run_sha256": "5d780ade931c09bdd997bd20ec3f15c140eda516c520957520f354183f776f2a", "prediction_sha256": "9334b5f888d56a20aafcf64e3a1bd98941f3a0a54c99badb2cffc4e96f570694"},
+    "schnet_3d_xtb_r0": {"run_sha256": "0c87edae1fef4cee2b10a1d02550088eaf84130f2d0e3df7921a7ef1f2f5528a", "prediction_sha256": "a30bea39ff2ee7a19cd80b8e905d1de477dab3d2d4e8dda7f99ff56882545fe5"}
+  },
+  "precision": "Canonical float64 development targets and masks for both models and constants. Verify all stored float32 labels against master values, allowing only the documented 8-float32-epsilon regional logwidth cache rounding. Average all five stored member outputs in float64, then expm1 the mean logf to obtain raw f. This preserves the published ensemble convention but not float32 arithmetic; small roundoff differences from prior metrics must be disclosed.",
+  "regression": "For every continuous family report MAE, RMSE, signed error and R2 pooled and for each output. Include all30 state energies/logf/rawf in both environments, all3 regional peak energy/logf/logwidth outputs, and the2 visible-transition NTO fractions. Explicitly surface S1 and visible-peak energy. No reference normalization or fitted correction.",
+  "classification": "Mean member probabilities, fixed >=0.50 band threshold and fixed class-order argmax. Conditional4-class CT uses the original label mask. End-to-end5-class CT uses predicted visible-band presence to select predicted CT or no qualifying visible band; evaluate all reference nonvisible molecules plus labeled visible molecules, count visible molecules missing CT labels. Report both confusion matrices and class priors, all per-class precision/recall/F1, and unweighted macro-F1 including absent classes with F1zero. Band metrics include specificity, keeping undefined denominators undefined.",
+  "spectra": "Use original256-point0.5--8.0eV grid, sigma0.20eV and all30 states. Compare model energies+learned f, same model energies+uniform f using the saved training-only amplitude, exact reference energies+same uniform f (oracle, not deployable), and the saved single training-average spectrum. No rescaling, normalization, state selection or tuning. Per-complex cosine and normalized IAE use the baseline protocol epsilon1e-12. Report means and paired learned-minus-each-control differences.",
+  "bootstrap": {"unit": "original identity group, preserving molecules within each sampled group", "seed": 20261013, "resamples": 2000, "interval": "percentile95%; molecule-weighted mean difference, conditional on these trained ensembles, not resampling training seeds; no multiple-comparison significance claim"},
+  "solvent_shift": "Predict acetone minus gas-phase energy at the same state index and compare with zero shift and paired training-mean shift; all30 states, no electronic-character matching claim.",
+  "limitations": "Validation-only contextual analysis on historically examined models/data, not new confirmatory evidence and not results for the pending retraining, graph-model, descriptor, or held-domain experiments. CT/NTO targets refer only to the qualifying most intense visible transition. Preserve all controls, unfavorable outcomes and audit failures. No test access or publication text changes authorized by this analysis protocol."
+}

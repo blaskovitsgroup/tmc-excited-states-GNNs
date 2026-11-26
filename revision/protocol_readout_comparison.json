@@ -1,0 +1,63 @@
+{
+  "status": "frozen_before_paired_readout_analysis",
+  "created_utc": "2026-10-14T14:28:11.885766+00:00",
+  "scope": "Descriptive saved-validation comparison, completed intensive graph readouts only; no new inference, fitting, calibration or selection. Aggregate results already examined.",
+  "test_inference_authorized": false,
+  "held_domain_inference_authorized": false,
+  "states": 30,
+  "solvents": [
+    "gasphase",
+    "acetone"
+  ],
+  "parent_protocol_sha256": "f6469707474328ed0613f2b74b29d85c187f29c03289feed89e04bb96c71a744",
+  "input_sha256": {
+    "revision/protocol_architecture.json": "89ff0b316d0b5d7ab5d67ae58dfc4d485f8dd8614ab89d9e6cdadad0e7c0de26",
+    "revision/protocol_model_baseline_comparison.json": "f6469707474328ed0613f2b74b29d85c187f29c03289feed89e04bb96c71a744",
+    "revision/protocol_architecture_ensemble_graph_baseline_mean.json": "4f06f499f098004c28524447102d11515d35a38cc3bfcbbedfee69ec19925367",
+    "revision/results/architecture_ensemble_graph_baseline_mean_native_audit.json": "b4e9885e1c6e197b13cf5269bd6d5e37b93c75c0cbd4e4c5dd031b9e8cf3b786",
+    "revision/results/architecture_ensemble_graph_baseline_mean_local_audit.json": "e980007ec5ac8aa6f5fd120bb2b1abdc70e10f71a1dbb8ef59d124f2965a0bc7",
+    "revision/protocol_architecture_ensemble_graph_baseline_metal_attention.json": "0eaa4ae8af9bd2d8902511129d4e73a6ce46c1e910a44572650de477bdfde7f5",
+    "revision/results/architecture_ensemble_graph_baseline_metal_attention_native_audit.json": "26d79b7a05ff64e02458decb75d0bf94abb83958b3feca672cf5a0b756635838",
+    "revision/results/architecture_ensemble_graph_baseline_metal_attention_local_audit.json": "4fd7b1d07aa447f925d51d3794502b9c4e86dc9a75b67f9e66dac48984846999",
+    "revision/protocol_architecture_ensemble_graph_unatq_mean.json": "6cc4dfe81ad0f09f66d7ace3cea52f3198b4280f5a58539a77147b68155d8140",
+    "revision/results/architecture_ensemble_graph_unatq_mean_native_audit.json": "8e897fc12d2d60a1ce4386680e6ace25e0ea159875abbe96313186228e2ecce5",
+    "revision/results/architecture_ensemble_graph_unatq_mean_local_audit.json": "47a926437d5333e9bbaa9d549b2031e3f835741e2d4fb2bb9832815ce976daa0",
+    "revision/protocol_architecture_ensemble_graph_unatq_metal_attention.json": "8cd99c38766d03d6b4f54ba0d5812bb00a8605471f10750bd34c8c1c19fb7294",
+    "revision/results/architecture_ensemble_graph_unatq_metal_attention_native_audit.json": "b4e14311b437cf7b0d347e6f21f67597263a552a9a65a1576d371b3d2d43c0c7",
+    "revision/results/architecture_ensemble_graph_unatq_metal_attention_local_audit.json": "8ed5008140522bf901d269a6fdd979a05e76488d429cd4ed43d1904047658aa5"
+  },
+  "conditions": [
+    "graph_baseline_mean",
+    "graph_baseline_metal_attention",
+    "graph_unatq_mean",
+    "graph_unatq_metal_attention"
+  ],
+  "contrasts": [
+    [
+      "graph_baseline_metal_attention",
+      "graph_baseline_mean"
+    ],
+    [
+      "graph_unatq_metal_attention",
+      "graph_unatq_mean"
+    ],
+    [
+      "graph_unatq_mean",
+      "graph_baseline_mean"
+    ],
+    [
+      "graph_unatq_metal_attention",
+      "graph_baseline_metal_attention"
+    ]
+  ],
+  "bootstrap": {
+    "seed": 20261013,
+    "resamples": 2000,
+    "interval": "percentile95%; resample eligible original identity groups separately for each distinct label mask, retain their molecules together and calculate molecule-weighted mean differences. Fewer than2 eligible identity groups: undefined interval. Same deterministic draws across measures with the same mask. Conditional on fixed ensembles; not training-seed uncertainty and not multiplicity-adjusted."
+  },
+  "precision_and_metrics": "Use the parent canonical float64 development targets, masks, float64 five-member averaging, and expm1(mean logf). All30 energies, logf and rawf in both environments, all regional continuous properties, CT/band classifications and both visible NTO fractions receive pooled/per-output metrics and counts. All four architecture ensembles are recomputed identically against common canonical targets. Small roundoff changes versus prior stored-float32-target retraining reports are not model changes.",
+  "paired_measures": "First-minus-second changes in absolute error for mean30 energy, every energy state, mean30 logf/rawf, each regional energy/logf/logwidth output, each NTO fraction and molecule-mean available NTO fraction; conditional4-class and predicted-visible-gated5-class CT misclassification, each band misclassification, and learned-f cosine/IAE. Positive errors mean worse; positive cosine means better. NTO molecule-mean weights molecules equally even when label counts differ; every output also reported separately. Masks must agree exactly between conditions. Undefined entries stay missing, never zero.",
+  "spectra": "Unchanged parent all30-state 256-point0.5--8eV sigma0.20eV evaluation, learned intensities and three training-only/oracle controls; no normalization, new fitting, or favorable state selection.",
+  "members": "All five prescribed seeds retained, record per-state/solvent member MAEs, selected epoch, epoch-seconds and complete architecture/count metadata. No favorable seed selection.",
+  "limitations": "Same validation molecules selected checkpoints. These are descriptive revision comparisons, not fresh holdout or multiplicity-adjusted significance tests. A changed readout also changes conditioning dimension and parameter count; no attention-only causal attribution. Connectivity versus u-NatQ changes attributes and slightly changes input-encoder parameter count; original bonding graph is QM-derived, not cheap topology. Both use three graph layers/hidden192. Original mean+sum, d-NatQ, coordinate and depth/capacity-matched comparisons remain separate. CT/NTO refer only to the qualifying visible transition, not all30states. Fixed-model molecule bootstrap does not include training uncertainty; CIs crossing zero do not establish equivalence."
+}

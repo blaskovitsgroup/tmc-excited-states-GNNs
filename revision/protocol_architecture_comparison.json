@@ -1,0 +1,299 @@
+{
+  "status": "frozen_before_expanded_paired_architecture_analysis",
+  "created_utc": "2026-10-15T23:27:55.110580+00:00",
+  "scope": "Descriptive saved-validation comparison of all15 completed revision architecture controls; no new inference, fitting, calibration or model selection. Individual aggregate results and the earlier four-condition comparison were already examined.",
+  "test_inference_authorized": false,
+  "held_domain_inference_authorized": false,
+  "states": 30,
+  "solvents": [
+    "gasphase",
+    "acetone"
+  ],
+  "parent_protocol_sha256": "f6469707474328ed0613f2b74b29d85c187f29c03289feed89e04bb96c71a744",
+  "input_sha256": {
+    "revision/protocol_architecture.json": "89ff0b316d0b5d7ab5d67ae58dfc4d485f8dd8614ab89d9e6cdadad0e7c0de26",
+    "revision/protocol_model_baseline_comparison.json": "f6469707474328ed0613f2b74b29d85c187f29c03289feed89e04bb96c71a744",
+    "revision/protocol_architecture_ensemble_graph_baseline_mean.json": "4f06f499f098004c28524447102d11515d35a38cc3bfcbbedfee69ec19925367",
+    "revision/results/architecture_ensemble_graph_baseline_mean_native_audit.json": "b4e9885e1c6e197b13cf5269bd6d5e37b93c75c0cbd4e4c5dd031b9e8cf3b786",
+    "revision/results/architecture_ensemble_graph_baseline_mean_local_audit.json": "e980007ec5ac8aa6f5fd120bb2b1abdc70e10f71a1dbb8ef59d124f2965a0bc7",
+    "revision/protocol_architecture_ensemble_graph_baseline_metal_attention.json": "0eaa4ae8af9bd2d8902511129d4e73a6ce46c1e910a44572650de477bdfde7f5",
+    "revision/results/architecture_ensemble_graph_baseline_metal_attention_native_audit.json": "26d79b7a05ff64e02458decb75d0bf94abb83958b3feca672cf5a0b756635838",
+    "revision/results/architecture_ensemble_graph_baseline_metal_attention_local_audit.json": "4fd7b1d07aa447f925d51d3794502b9c4e86dc9a75b67f9e66dac48984846999",
+    "revision/protocol_architecture_ensemble_graph_unatq_mean.json": "6cc4dfe81ad0f09f66d7ace3cea52f3198b4280f5a58539a77147b68155d8140",
+    "revision/results/architecture_ensemble_graph_unatq_mean_native_audit.json": "8e897fc12d2d60a1ce4386680e6ace25e0ea159875abbe96313186228e2ecce5",
+    "revision/results/architecture_ensemble_graph_unatq_mean_local_audit.json": "47a926437d5333e9bbaa9d549b2031e3f835741e2d4fb2bb9832815ce976daa0",
+    "revision/protocol_architecture_ensemble_graph_unatq_metal_attention.json": "8cd99c38766d03d6b4f54ba0d5812bb00a8605471f10750bd34c8c1c19fb7294",
+    "revision/results/architecture_ensemble_graph_unatq_metal_attention_native_audit.json": "b4e14311b437cf7b0d347e6f21f67597263a552a9a65a1576d371b3d2d43c0c7",
+    "revision/results/architecture_ensemble_graph_unatq_metal_attention_local_audit.json": "8ed5008140522bf901d269a6fdd979a05e76488d429cd4ed43d1904047658aa5",
+    "revision/protocol_architecture_ensemble_graph_dnatq_mean.json": "2736ca78957c0b5f2fb263baa92cdf7acfa5288c6457c33baaa938ca23aaa545",
+    "revision/results/architecture_ensemble_graph_dnatq_mean_native_audit.json": "31b6e974edf17b2a4ce0d96bc9ee8f5529bbf777983ad0ee7b87b1dea03468ff",
+    "revision/results/architecture_ensemble_graph_dnatq_mean_local_audit.json": "d24a096f683e47e9c63b34f9c6e3c8bcf2b33e4ffff43454d38dc9d5b0cc1ff1",
+    "revision/protocol_architecture_ensemble_graph_dnatq_metal_attention.json": "c7e61e011860a5e852c8dd4ca3962fe3dd7aa903a01a04c6af9c863cddbc9e0f",
+    "revision/results/architecture_ensemble_graph_dnatq_metal_attention_native_audit.json": "7017e61c6197abbc16543ad110889a8c0fc18493da25c57b579816219c8186d9",
+    "revision/results/architecture_ensemble_graph_dnatq_metal_attention_local_audit.json": "f9569f2404487a3c2cfb4e9f0b44183f28d4daf82d1d353d0d4915552058d0ff",
+    "revision/protocol_architecture_ensemble_schnet_3d_mean.json": "f58bc3cffc1f896fbea17d101dbe118b2a28a277aba2c5b25c71a32a003c0dd3",
+    "revision/results/architecture_ensemble_schnet_3d_mean_native_audit.json": "382b45798707bc8b02785169c7341d359f47be4acf3ede8814c7f6f2c8e73a72",
+    "revision/results/architecture_ensemble_schnet_3d_mean_local_audit.json": "4879c1c7ed57709be26f976593b8ba63e2f56e42173429824a0b856d265e633b",
+    "revision/protocol_architecture_ensemble_painn_3d_mean.json": "a5a182d1073dff2e949a96d2f4b36c7675b2109dfbec09d3b08d55f63a4a4d1b",
+    "revision/results/architecture_ensemble_painn_3d_mean_native_audit.json": "a2fa425b597d6c42f53485f59d68506e7b101cf91a116051b70b6af0f0836db9",
+    "revision/results/architecture_ensemble_painn_3d_mean_local_audit.json": "8c2224846cc0ffa909bf94fdb0e1668445b9a75ab00ab19636ab1ff353d38ee8",
+    "revision/protocol_architecture_ensemble_graph_baseline_matched_capacity.json": "8239cb59001d1349ec8fcb55e3c3afc6ee27a5d5348f28543df14b496eba0efc",
+    "revision/results/architecture_ensemble_graph_baseline_matched_capacity_native_audit.json": "2e10b8fb14a5ede6ca4cfb295aba20cc07eb5848e266ecd8751233e842314a18",
+    "revision/results/architecture_ensemble_graph_baseline_matched_capacity_local_audit.json": "d27e559b5faa179901bcddfbc930050ce0bff4050f96fac4dfb02d18d8da5f79",
+    "revision/protocol_architecture_ensemble_graph_unatq_matched_capacity.json": "caf425bc102832bda6bd7b2f60f88bab4a836d2d0f44ea40a704acac5ac4c803",
+    "revision/results/architecture_ensemble_graph_unatq_matched_capacity_native_audit.json": "da965d8ec812919078b4ca3dcbf3571998b0f7ce1663f66a90caf81dfd62787f",
+    "revision/results/architecture_ensemble_graph_unatq_matched_capacity_local_audit.json": "6346be7258895614488731196a776c0a43e7fe803de5d120add80164e1a6c485",
+    "revision/protocol_architecture_ensemble_graph_dnatq_matched_capacity.json": "2f73253ef362c8ff2839101ee7818667f5b586d7f818280ddfbef4431a25f2aa",
+    "revision/results/architecture_ensemble_graph_dnatq_matched_capacity_native_audit.json": "048365f72bd2dde898e65945a15d929a135775ad76d23226989abb94cb600d54",
+    "revision/results/architecture_ensemble_graph_dnatq_matched_capacity_local_audit.json": "e59d9776df3c760560ce07d5fb2a5610d1ea8ffa0780d6b6e69db9c69533e2d8",
+    "revision/protocol_architecture_ensemble_schnet_3d_matched_capacity.json": "5b75c42164cd0be78dcb233d875b0f3c56ae2d1f7e5685cec78827a2e137ce67",
+    "revision/results/architecture_ensemble_schnet_3d_matched_capacity_native_audit.json": "3fbddee909fe867ab5cfba76579dc7e59e568277647a1ffcc607716782a5fd88",
+    "revision/results/architecture_ensemble_schnet_3d_matched_capacity_local_audit.json": "1367ff64204d538ce085bece470981455a5b2e80dd8bc9ff558bae193a72879a",
+    "revision/protocol_architecture_ensemble_painn_baseline_fusion_metal_attention.json": "6c1bde7357051a271f56c59942ae9361ed0f2c5e87e93f8eea065f1e26f7a61d",
+    "revision/results/architecture_ensemble_painn_baseline_fusion_metal_attention_native_audit.json": "d40583edf01de7d245a8ffefe087abe69c317dfb2c3f11bc37a034e5a348424e",
+    "revision/results/architecture_ensemble_painn_baseline_fusion_metal_attention_local_audit.json": "ffd7edfab230ec904521a00a8d2cc978de5f44ff21fb3a91a3c84d73165470d7",
+    "revision/protocol_architecture_ensemble_painn_unatq_fusion_metal_attention.json": "5e45d2aef207a69310d1539fd30713b1c373c7782c244e4892f22a9643878153",
+    "revision/results/architecture_ensemble_painn_unatq_fusion_metal_attention_native_audit.json": "267cbe4d05d95e7af03e11699f71f1bb93f21183424b81a4c084fbc131e22ebb",
+    "revision/results/architecture_ensemble_painn_unatq_fusion_metal_attention_local_audit.json": "6dd7d3c28c2145cc39887abec6e56b0fc7d8d57d79d3c2c5a071ed0beaa8def1",
+    "revision/protocol_architecture_ensemble_painn_dnatq_fusion_metal_attention.json": "6f4ea3df4ef4963927985c9ab04ca9e496e8b83ce6762060e4f15ab87bd619ba",
+    "revision/results/architecture_ensemble_painn_dnatq_fusion_metal_attention_native_audit.json": "1d96baea1e588d82a2fa1cb65cf6dc4caf3da1fc16a5e9e36180483f268ac47c",
+    "revision/results/architecture_ensemble_painn_dnatq_fusion_metal_attention_local_audit.json": "ef5842d4bac67004a2cac37bdb630f25661501658bbda6cd8f999970c3796853"
+  },
+  "conditions": [
+    "graph_baseline_mean",
+    "graph_baseline_metal_attention",
+    "graph_unatq_mean",
+    "graph_unatq_metal_attention",
+    "graph_dnatq_mean",
+    "graph_dnatq_metal_attention",
+    "schnet_3d_mean",
+    "painn_3d_mean",
+    "graph_baseline_matched_capacity",
+    "graph_unatq_matched_capacity",
+    "graph_dnatq_matched_capacity",
+    "schnet_3d_matched_capacity",
+    "painn_baseline_fusion_metal_attention",
+    "painn_unatq_fusion_metal_attention",
+    "painn_dnatq_fusion_metal_attention"
+  ],
+  "contrasts": [
+    [
+      "graph_baseline_metal_attention",
+      "graph_baseline_mean"
+    ],
+    [
+      "graph_unatq_metal_attention",
+      "graph_unatq_mean"
+    ],
+    [
+      "graph_dnatq_metal_attention",
+      "graph_dnatq_mean"
+    ],
+    [
+      "graph_baseline_matched_capacity",
+      "graph_baseline_metal_attention"
+    ],
+    [
+      "graph_unatq_matched_capacity",
+      "graph_unatq_metal_attention"
+    ],
+    [
+      "graph_dnatq_matched_capacity",
+      "graph_dnatq_metal_attention"
+    ],
+    [
+      "graph_unatq_mean",
+      "graph_baseline_mean"
+    ],
+    [
+      "graph_dnatq_mean",
+      "graph_baseline_mean"
+    ],
+    [
+      "graph_unatq_metal_attention",
+      "graph_baseline_metal_attention"
+    ],
+    [
+      "graph_dnatq_metal_attention",
+      "graph_baseline_metal_attention"
+    ],
+    [
+      "graph_unatq_matched_capacity",
+      "graph_baseline_matched_capacity"
+    ],
+    [
+      "graph_dnatq_matched_capacity",
+      "graph_baseline_matched_capacity"
+    ],
+    [
+      "schnet_3d_mean",
+      "graph_baseline_mean"
+    ],
+    [
+      "schnet_3d_mean",
+      "graph_unatq_mean"
+    ],
+    [
+      "schnet_3d_mean",
+      "graph_dnatq_mean"
+    ],
+    [
+      "painn_3d_mean",
+      "graph_baseline_mean"
+    ],
+    [
+      "painn_3d_mean",
+      "graph_unatq_mean"
+    ],
+    [
+      "painn_3d_mean",
+      "graph_dnatq_mean"
+    ],
+    [
+      "painn_3d_mean",
+      "schnet_3d_mean"
+    ],
+    [
+      "schnet_3d_matched_capacity",
+      "graph_baseline_matched_capacity"
+    ],
+    [
+      "schnet_3d_matched_capacity",
+      "graph_unatq_matched_capacity"
+    ],
+    [
+      "schnet_3d_matched_capacity",
+      "graph_dnatq_matched_capacity"
+    ],
+    [
+      "painn_unatq_fusion_metal_attention",
+      "painn_baseline_fusion_metal_attention"
+    ],
+    [
+      "painn_dnatq_fusion_metal_attention",
+      "painn_baseline_fusion_metal_attention"
+    ]
+  ],
+  "bootstrap": {
+    "seed": 20261013,
+    "resamples": 2000,
+    "interval": "percentile95%; resample eligible original identity groups separately for each distinct label mask, retain their molecules together and calculate molecule-weighted mean differences. Fewer than2 eligible identity groups: undefined interval. Same deterministic draws across measures with the same mask. Conditional on fixed ensembles; not training-seed uncertainty and not multiplicity-adjusted."
+  },
+  "precision_and_metrics": "Use the parent canonical float64 development targets, masks, float64 five-member averaging, and expm1(mean logf). All30 energies, logf and rawf in both environments, all regional continuous properties, CT/band classifications and both visible NTO fractions receive pooled/per-output metrics and counts. All15 architecture ensembles are recomputed identically against common canonical targets. Small roundoff changes versus prior stored-float32-target retraining reports are not model changes.",
+  "paired_measures": "First-minus-second changes in absolute error for mean30 energy, every energy state, mean30 logf/rawf, each regional energy/logf/logwidth output, each NTO fraction and molecule-mean available NTO fraction; conditional4-class and predicted-visible-gated5-class CT misclassification, each band misclassification, and learned-f cosine/IAE. Positive errors mean worse; positive cosine means better. NTO molecule-mean weights molecules equally even when label counts differ; every output also reported separately. Masks must agree exactly between conditions. Undefined entries stay missing, never zero.",
+  "spectra": "Unchanged parent all30-state 256-point0.5--8eV sigma0.20eV evaluation, learned intensities and three training-only/oracle controls; no normalization, new fitting, or favorable state selection.",
+  "members": "All five prescribed seeds retained, record per-state/solvent member MAEs, selected epoch, epoch-seconds and complete architecture/count metadata. No favorable seed selection.",
+  "limitations": "Validation selected checkpoints and has already been examined. Comparisons are descriptive, not fresh holdout tests; intervals are not multiplicity-adjusted. Readout changes also change conditioning dimensions/parameter counts, so do not isolate attention causally. Graph capacity controls jointly change depth and width; approximate parameter matching does not equalize architectures, inductive biases, optimization or compute. Mean-readout cross-encoder comparisons retain depth/capacity differences. Hybrid contrasts change graph attributes and slightly change input-encoder capacity. Inputs remain DFT-derived and Connectivity remains QM-derived, not cheap topology. Original models with mean+sum or original coordinate metal-attention are outside this15-condition comparison and require separately bound analysis; do not infer their absent contrasts. All five fixed seeds retained. Molecule/identity bootstrap is conditional on fixed ensembles, not training-seed uncertainty. CIs crossing zero do not establish equivalence. CT/NTO refer to the qualifying visible transition, not all30 states.",
+  "contrast_groups": {
+    "readout_with_capacity_change": [
+      [
+        "graph_baseline_metal_attention",
+        "graph_baseline_mean"
+      ],
+      [
+        "graph_unatq_metal_attention",
+        "graph_unatq_mean"
+      ],
+      [
+        "graph_dnatq_metal_attention",
+        "graph_dnatq_mean"
+      ]
+    ],
+    "graph_depth_width_capacity_change": [
+      [
+        "graph_baseline_matched_capacity",
+        "graph_baseline_metal_attention"
+      ],
+      [
+        "graph_unatq_matched_capacity",
+        "graph_unatq_metal_attention"
+      ],
+      [
+        "graph_dnatq_matched_capacity",
+        "graph_dnatq_metal_attention"
+      ]
+    ],
+    "graph_attributes_within_readout": [
+      [
+        "graph_unatq_mean",
+        "graph_baseline_mean"
+      ],
+      [
+        "graph_dnatq_mean",
+        "graph_baseline_mean"
+      ],
+      [
+        "graph_unatq_metal_attention",
+        "graph_baseline_metal_attention"
+      ],
+      [
+        "graph_dnatq_metal_attention",
+        "graph_baseline_metal_attention"
+      ],
+      [
+        "graph_unatq_matched_capacity",
+        "graph_baseline_matched_capacity"
+      ],
+      [
+        "graph_dnatq_matched_capacity",
+        "graph_baseline_matched_capacity"
+      ]
+    ],
+    "mean_readout_cross_encoder": [
+      [
+        "schnet_3d_mean",
+        "graph_baseline_mean"
+      ],
+      [
+        "schnet_3d_mean",
+        "graph_unatq_mean"
+      ],
+      [
+        "schnet_3d_mean",
+        "graph_dnatq_mean"
+      ],
+      [
+        "painn_3d_mean",
+        "graph_baseline_mean"
+      ],
+      [
+        "painn_3d_mean",
+        "graph_unatq_mean"
+      ],
+      [
+        "painn_3d_mean",
+        "graph_dnatq_mean"
+      ]
+    ],
+    "coordinate_mean_readout": [
+      [
+        "painn_3d_mean",
+        "schnet_3d_mean"
+      ]
+    ],
+    "capacity_matched_cross_encoder": [
+      [
+        "schnet_3d_matched_capacity",
+        "graph_baseline_matched_capacity"
+      ],
+      [
+        "schnet_3d_matched_capacity",
+        "graph_unatq_matched_capacity"
+      ],
+      [
+        "schnet_3d_matched_capacity",
+        "graph_dnatq_matched_capacity"
+      ]
+    ],
+    "hybrid_graph_attributes": [
+      [
+        "painn_unatq_fusion_metal_attention",
+        "painn_baseline_fusion_metal_attention"
+      ],
+      [
+        "painn_dnatq_fusion_metal_attention",
+        "painn_baseline_fusion_metal_attention"
+      ]
+    ]
+  }
+}

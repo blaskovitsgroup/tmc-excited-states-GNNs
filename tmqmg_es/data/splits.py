@@ -1,6 +1,6 @@
 """Deterministic, identity-aware train/validation/locked-test split.
 
-groups chemically identical and geometry-duplicate records before one
+revised groups chemically identical and geometry-duplicate records before one
 frozen StratifiedGroupKFold assignment. No split rerolling is supported.
 """
 
@@ -315,7 +315,7 @@ def build_confirmatory_split(
     xyz_dir: Path = C.XYZ_DIR,
     seed: int = SPLIT_SEED,
 ) -> tuple[dict, pd.DataFrame, dict]:
-    """Build the one permitted split; no retry or reroll path exists."""
+    """Build the one permitted revised split; no retry or reroll path exists."""
     if seed != SPLIT_SEED:
         raise ValueError(
             f"confirmatory split seed is frozen at {SPLIT_SEED}, received {seed}"

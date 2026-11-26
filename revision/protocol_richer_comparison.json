@@ -1,0 +1,675 @@
+{
+  "status": "frozen_before_richer_paired_analysis",
+  "created_utc": "2026-10-17T11:34:24.474539+00:00",
+  "scope": "Saved validation only; descriptive previously inspected validation, not fresh confirmatory data. No new fitting, selection, calibration or inference.",
+  "test_inference_authorized": false,
+  "held_domain_inference_authorized": false,
+  "states": 30,
+  "solvents": [
+    "gasphase",
+    "acetone"
+  ],
+  "parent_protocol_sha256": "f6469707474328ed0613f2b74b29d85c187f29c03289feed89e04bb96c71a744",
+  "input_sha256": {
+    "revision/protocol_architecture.json": "89ff0b316d0b5d7ab5d67ae58dfc4d485f8dd8614ab89d9e6cdadad0e7c0de26",
+    "revision/protocol_model_baseline_comparison.json": "f6469707474328ed0613f2b74b29d85c187f29c03289feed89e04bb96c71a744",
+    "revision/protocol_architecture_ensemble_graph_baseline_mean.json": "4f06f499f098004c28524447102d11515d35a38cc3bfcbbedfee69ec19925367",
+    "revision/results/architecture_ensemble_graph_baseline_mean_native_audit.json": "b4e9885e1c6e197b13cf5269bd6d5e37b93c75c0cbd4e4c5dd031b9e8cf3b786",
+    "revision/results/architecture_ensemble_graph_baseline_mean_local_audit.json": "e980007ec5ac8aa6f5fd120bb2b1abdc70e10f71a1dbb8ef59d124f2965a0bc7",
+    "revision/protocol_architecture_ensemble_graph_baseline_metal_attention.json": "0eaa4ae8af9bd2d8902511129d4e73a6ce46c1e910a44572650de477bdfde7f5",
+    "revision/results/architecture_ensemble_graph_baseline_metal_attention_native_audit.json": "26d79b7a05ff64e02458decb75d0bf94abb83958b3feca672cf5a0b756635838",
+    "revision/results/architecture_ensemble_graph_baseline_metal_attention_local_audit.json": "4fd7b1d07aa447f925d51d3794502b9c4e86dc9a75b67f9e66dac48984846999",
+    "revision/protocol_architecture_ensemble_graph_unatq_mean.json": "6cc4dfe81ad0f09f66d7ace3cea52f3198b4280f5a58539a77147b68155d8140",
+    "revision/results/architecture_ensemble_graph_unatq_mean_native_audit.json": "8e897fc12d2d60a1ce4386680e6ace25e0ea159875abbe96313186228e2ecce5",
+    "revision/results/architecture_ensemble_graph_unatq_mean_local_audit.json": "47a926437d5333e9bbaa9d549b2031e3f835741e2d4fb2bb9832815ce976daa0",
+    "revision/protocol_architecture_ensemble_graph_unatq_metal_attention.json": "8cd99c38766d03d6b4f54ba0d5812bb00a8605471f10750bd34c8c1c19fb7294",
+    "revision/results/architecture_ensemble_graph_unatq_metal_attention_native_audit.json": "b4e14311b437cf7b0d347e6f21f67597263a552a9a65a1576d371b3d2d43c0c7",
+    "revision/results/architecture_ensemble_graph_unatq_metal_attention_local_audit.json": "8ed5008140522bf901d269a6fdd979a05e76488d429cd4ed43d1904047658aa5",
+    "revision/protocol_architecture_ensemble_graph_dnatq_mean.json": "2736ca78957c0b5f2fb263baa92cdf7acfa5288c6457c33baaa938ca23aaa545",
+    "revision/results/architecture_ensemble_graph_dnatq_mean_native_audit.json": "31b6e974edf17b2a4ce0d96bc9ee8f5529bbf777983ad0ee7b87b1dea03468ff",
+    "revision/results/architecture_ensemble_graph_dnatq_mean_local_audit.json": "d24a096f683e47e9c63b34f9c6e3c8bcf2b33e4ffff43454d38dc9d5b0cc1ff1",
+    "revision/protocol_architecture_ensemble_graph_dnatq_metal_attention.json": "c7e61e011860a5e852c8dd4ca3962fe3dd7aa903a01a04c6af9c863cddbc9e0f",
+    "revision/results/architecture_ensemble_graph_dnatq_metal_attention_native_audit.json": "7017e61c6197abbc16543ad110889a8c0fc18493da25c57b579816219c8186d9",
+    "revision/results/architecture_ensemble_graph_dnatq_metal_attention_local_audit.json": "f9569f2404487a3c2cfb4e9f0b44183f28d4daf82d1d353d0d4915552058d0ff",
+    "revision/protocol_architecture_ensemble_schnet_3d_mean.json": "f58bc3cffc1f896fbea17d101dbe118b2a28a277aba2c5b25c71a32a003c0dd3",
+    "revision/results/architecture_ensemble_schnet_3d_mean_native_audit.json": "382b45798707bc8b02785169c7341d359f47be4acf3ede8814c7f6f2c8e73a72",
+    "revision/results/architecture_ensemble_schnet_3d_mean_local_audit.json": "4879c1c7ed57709be26f976593b8ba63e2f56e42173429824a0b856d265e633b",
+    "revision/protocol_architecture_ensemble_painn_3d_mean.json": "a5a182d1073dff2e949a96d2f4b36c7675b2109dfbec09d3b08d55f63a4a4d1b",
+    "revision/results/architecture_ensemble_painn_3d_mean_native_audit.json": "a2fa425b597d6c42f53485f59d68506e7b101cf91a116051b70b6af0f0836db9",
+    "revision/results/architecture_ensemble_painn_3d_mean_local_audit.json": "8c2224846cc0ffa909bf94fdb0e1668445b9a75ab00ab19636ab1ff353d38ee8",
+    "revision/protocol_architecture_ensemble_graph_baseline_matched_capacity.json": "8239cb59001d1349ec8fcb55e3c3afc6ee27a5d5348f28543df14b496eba0efc",
+    "revision/results/architecture_ensemble_graph_baseline_matched_capacity_native_audit.json": "2e10b8fb14a5ede6ca4cfb295aba20cc07eb5848e266ecd8751233e842314a18",
+    "revision/results/architecture_ensemble_graph_baseline_matched_capacity_local_audit.json": "d27e559b5faa179901bcddfbc930050ce0bff4050f96fac4dfb02d18d8da5f79",
+    "revision/protocol_architecture_ensemble_graph_unatq_matched_capacity.json": "caf425bc102832bda6bd7b2f60f88bab4a836d2d0f44ea40a704acac5ac4c803",
+    "revision/results/architecture_ensemble_graph_unatq_matched_capacity_native_audit.json": "da965d8ec812919078b4ca3dcbf3571998b0f7ce1663f66a90caf81dfd62787f",
+    "revision/results/architecture_ensemble_graph_unatq_matched_capacity_local_audit.json": "6346be7258895614488731196a776c0a43e7fe803de5d120add80164e1a6c485",
+    "revision/protocol_architecture_ensemble_graph_dnatq_matched_capacity.json": "2f73253ef362c8ff2839101ee7818667f5b586d7f818280ddfbef4431a25f2aa",
+    "revision/results/architecture_ensemble_graph_dnatq_matched_capacity_native_audit.json": "048365f72bd2dde898e65945a15d929a135775ad76d23226989abb94cb600d54",
+    "revision/results/architecture_ensemble_graph_dnatq_matched_capacity_local_audit.json": "e59d9776df3c760560ce07d5fb2a5610d1ea8ffa0780d6b6e69db9c69533e2d8",
+    "revision/protocol_architecture_ensemble_schnet_3d_matched_capacity.json": "5b75c42164cd0be78dcb233d875b0f3c56ae2d1f7e5685cec78827a2e137ce67",
+    "revision/results/architecture_ensemble_schnet_3d_matched_capacity_native_audit.json": "3fbddee909fe867ab5cfba76579dc7e59e568277647a1ffcc607716782a5fd88",
+    "revision/results/architecture_ensemble_schnet_3d_matched_capacity_local_audit.json": "1367ff64204d538ce085bece470981455a5b2e80dd8bc9ff558bae193a72879a",
+    "revision/protocol_architecture_ensemble_painn_baseline_fusion_metal_attention.json": "6c1bde7357051a271f56c59942ae9361ed0f2c5e87e93f8eea065f1e26f7a61d",
+    "revision/results/architecture_ensemble_painn_baseline_fusion_metal_attention_native_audit.json": "d40583edf01de7d245a8ffefe087abe69c317dfb2c3f11bc37a034e5a348424e",
+    "revision/results/architecture_ensemble_painn_baseline_fusion_metal_attention_local_audit.json": "ffd7edfab230ec904521a00a8d2cc978de5f44ff21fb3a91a3c84d73165470d7",
+    "revision/protocol_architecture_ensemble_painn_unatq_fusion_metal_attention.json": "5e45d2aef207a69310d1539fd30713b1c373c7782c244e4892f22a9643878153",
+    "revision/results/architecture_ensemble_painn_unatq_fusion_metal_attention_native_audit.json": "267cbe4d05d95e7af03e11699f71f1bb93f21183424b81a4c084fbc131e22ebb",
+    "revision/results/architecture_ensemble_painn_unatq_fusion_metal_attention_local_audit.json": "6dd7d3c28c2145cc39887abec6e56b0fc7d8d57d79d3c2c5a071ed0beaa8def1",
+    "revision/protocol_architecture_ensemble_painn_dnatq_fusion_metal_attention.json": "6f4ea3df4ef4963927985c9ab04ca9e496e8b83ce6762060e4f15ab87bd619ba",
+    "revision/results/architecture_ensemble_painn_dnatq_fusion_metal_attention_native_audit.json": "1d96baea1e588d82a2fa1cb65cf6dc4caf3da1fc16a5e9e36180483f268ac47c",
+    "revision/results/architecture_ensemble_painn_dnatq_fusion_metal_attention_local_audit.json": "ef5842d4bac67004a2cac37bdb630f25661501658bbda6cd8f999970c3796853",
+    "revision/protocol_original_ensemble_graph_baseline.json": "bdf81c09e2c9622c826f4867dca021e234f5e6409e1c5d1ceb8e7c697413db16",
+    "revision/results/original_selection_reconciled.json": "81cb0afdf08e6e0745caa7e6cfd2755c254884d3aa1e829d31a5ef482af4acbd",
+    "revision/results/original_selection_audit.json": "5c8d92885d505544a611316f0add47fabced1a3f741c46fb9aa523e291dbe83a",
+    "revision/results/original_energy_validation_audit.json": "920f51c0ac15b5fb10f320a7e7ed9dc0588fc9c41122254939ee4eaaa5caea34",
+    "manifests/final_ensemble_manifest.json": "409d5c34eedcd928bfe2ca099886719eaf7817b95d45b2e85cc648e05e1370cb",
+    "revision/reconcile_original_selection.py": "89a6fbaad5f6a110ef5cdfc5dd5af3c79f969e5f2d012b463630581ebb70d8f0",
+    "revision/audit_original_selection.py": "c10f0e7b17642bb6e24805e00dea7910861b1b28fe8bcd0653643741a0c55a32",
+    "revision/audit_model_capacity.py": "5ad0fd69a559d1e3712f3e50e7493f3a96f30908d4d5019ab61660b53f296db1",
+    "outputs/phase1/splits/development.json": "29de20a0b1325915920d7cff88f8005fd581dc9bc16d580665456de9370cb4ef",
+    "outputs/phase1/data_fingerprint.json": "7855590e999b7c1d40fd0e35279beaeaf3d3ff1cab44c5e4ad6e03a41575c9eb",
+    "outputs/phase1/development_cleaned.parquet": "afce9d3cb538594c7e2f37d0c7a80ae085512f37cc5a71ae1493da4ef9dc1700",
+    "revision/results/architecture_cache_audit/baseline.json": "0621d770aeefda91c9241dc129a9acc6a2a099a217d69086f378f1e780f51585",
+    "revision/results/architecture_cache_audit/baseline.sources.json": "af2f049ee46f9db3e240dd6b433ee3f083b870990ab3be6c32984f855d649615",
+    "revision/results/architecture_cache_audit/u-NatQ.json": "c965555c91de94a6a5dca948d69546a7fe1fa6332a68888bf5c9f0f35d90ec98",
+    "revision/results/architecture_cache_audit/u-NatQ.sources.json": "7b74757e739cc19c509f94c472e7cb5cf043b8dfe61836d04ddeb3aba0db503a",
+    "revision/results/architecture_cache_audit/d-NatQ.json": "f68e9060c09316daea26e56a41b4de610f4a598b5b36ec97c988fa0543d3838a",
+    "revision/results/architecture_cache_audit/d-NatQ.sources.json": "4f72e9e2cfbe3d96506126565db6f8bad2f65eaadf7bf5da4dd7715c71de627a",
+    "outputs/runs/graph_baseline_seed2737188456/best.pt": "2021f1e534122042b7bf378c7d03d8b5edd458f5aed7f0f46beecfbdacbb2eda",
+    "outputs/runs/graph_baseline_seed2737188456/validation_energy_predictions.npz": "f910a95d329b56b64123767e245eda692a8e40a9c71616afcf4657a8d20e418c",
+    "outputs/runs/graph_baseline_seed2737188456/report.json": "9740ef5feaa8511db6e4830b55d8584dfed445d96e1a0394bf920d039ce28f2d",
+    "outputs/runs/graph_baseline_seed2737188456/run_manifest.json": "c0a5aa7cd166b620c12515f4a87b461cfbfdca44df171db8648235e8d2a9d7db",
+    "outputs/runs/graph_baseline_seed1409281222/best.pt": "7bd5918b9872856b6a66dc5797d83edf7f9f65d6002423b38d2eb9171b698e1b",
+    "outputs/runs/graph_baseline_seed1409281222/validation_energy_predictions.npz": "ab9faac821e24cddb3674c08c00fed23964a3130a050d1cd29867c81d6495f02",
+    "outputs/runs/graph_baseline_seed1409281222/report.json": "147b2587c970535a9a23fd999965eead550855ad98895741d073da39ac3242d9",
+    "outputs/runs/graph_baseline_seed1409281222/run_manifest.json": "43a17092614e337328cfe7e25e22b41382515a60086439a6a9b2dd0b9dd27d48",
+    "outputs/runs/graph_baseline_seed2696188251/best.pt": "30016c9c6fab68090c75838f06bd12dad29eb4496c18ca20870f8ade2e12a788",
+    "outputs/runs/graph_baseline_seed2696188251/validation_energy_predictions.npz": "7df8ee7d35c2a971b1e106b078bd658601eb7b7f6e5e3ab2db65a1742d3a56f0",
+    "outputs/runs/graph_baseline_seed2696188251/report.json": "89efdd33fbf663b47a439377800bd209b51be36f9a94c479f2fb8c1e9e01bac4",
+    "outputs/runs/graph_baseline_seed2696188251/run_manifest.json": "500a7f5477af0a4b2d762259a40e8ac2f7f5f3ff1f6d6bcea726b967b50e96e7",
+    "outputs/runs/graph_baseline_seed3663425383/best.pt": "129666f210b58143902b56485c21ddd18ccd82b4cdcc5ba01802d4fc11d6e64c",
+    "outputs/runs/graph_baseline_seed3663425383/validation_energy_predictions.npz": "63050ac4166d26dc49c527fb391fdda9afe990ee615aee8bd256da18812d93b8",
+    "outputs/runs/graph_baseline_seed3663425383/report.json": "06f72c908ec0b3d1702367221f9d6ab93cdab814b59fd2c5685b725800d9654b",
+    "outputs/runs/graph_baseline_seed3663425383/run_manifest.json": "55a18a7aad9fb5cc0a4022b0eb031fa9599cb2d7a1100071008f16498413b091",
+    "outputs/runs/graph_baseline_seed451851728/best.pt": "1091d9f822cde4701b8771d87a812674b72820bcac368e0cdf7ee89ded5806c9",
+    "outputs/runs/graph_baseline_seed451851728/validation_energy_predictions.npz": "656a01c86dfd0f8de1bad57038526812e99953b9e456d5c7fc460cad8d73aa21",
+    "outputs/runs/graph_baseline_seed451851728/report.json": "acb203b471441f3623b2e27b333e5c85fad236fb59743c4c90c457b95f8d8705",
+    "outputs/runs/graph_baseline_seed451851728/run_manifest.json": "0c40fb9f525028ad7325c7be64c12043a17188177368fc046a7b254dacaa2cd7",
+    "outputs/runs/graph_unatq_seed2737188456/best.pt": "a5cfeb80917eae285e232df72edb834c585883751ae9c7f086ff895e19141c33",
+    "outputs/runs/graph_unatq_seed2737188456/validation_energy_predictions.npz": "be3ed9e7b39574ada7070b4cb4c6c283a256589cc8c889115e05ef9b1d4e9107",
+    "outputs/runs/graph_unatq_seed2737188456/report.json": "919573e6dee384b8eed693196586559b132376b7fbe92bee7d7a793abf1d50ad",
+    "outputs/runs/graph_unatq_seed2737188456/run_manifest.json": "797d6b55eae74b0b3b36fad86fc86257d86350df22b9241896e207c9513d5157",
+    "outputs/runs/graph_unatq_seed1409281222/best.pt": "b720d89a9f8d94fd478866812f24bc8510218e6b4c44b9e7fd9f6525ae5c1a91",
+    "outputs/runs/graph_unatq_seed1409281222/validation_energy_predictions.npz": "438be171c8ed6c38269b2341bc7912acd17e154cf0b1c7ebd4208d9a44b940d6",
+    "outputs/runs/graph_unatq_seed1409281222/report.json": "b78c41e55dfa88d49ea8f972eb68a09eb3d75739f077ebb15a420049d5f1ee8d",
+    "outputs/runs/graph_unatq_seed1409281222/run_manifest.json": "5f95c56f01d5ab5e8b783de2a71d4774c004a84fb48ba91bcecb49ae8e800ed0",
+    "outputs/runs/graph_unatq_seed2696188251/best.pt": "f845fe34efad8ffa9c4d013ce680636096b20f501c39ab1f0fbb6eb516a640f4",
+    "outputs/runs/graph_unatq_seed2696188251/validation_energy_predictions.npz": "eff1c503d5a341fd4f5ea5f141cbe10a65c3b0e1af4e49169cf7b745bb433462",
+    "outputs/runs/graph_unatq_seed2696188251/report.json": "8c8d626b6bf34c156ad5d01ff503cf0cef2ee90b51046f728107a0f7061c0908",
+    "outputs/runs/graph_unatq_seed2696188251/run_manifest.json": "4bef9b29627ce852f146f2984d9a5b4b2d74bf6a90f1df63786ac97a1d4a4f4a",
+    "outputs/runs/graph_unatq_seed3663425383/best.pt": "6f184eea238c6c1731ffd63fe35478f16d0307da95cf40e90ecf0b1464777c9e",
+    "outputs/runs/graph_unatq_seed3663425383/validation_energy_predictions.npz": "42a0670d76252014eaeb7ecef2aa6affc1a6c62bba82879cdca54ff0de5c0ab8",
+    "outputs/runs/graph_unatq_seed3663425383/report.json": "26cf5ff41317e2e1f2c609ff8dc20800c0ccc5d1f40d250d96cbd1e7cd35fb89",
+    "outputs/runs/graph_unatq_seed3663425383/run_manifest.json": "ae4a5f95bb7e74810d53f74bd9673171e09f04ae0e710b408088eb27af6a893c",
+    "outputs/runs/graph_unatq_seed451851728/best.pt": "a4ce94f73a14ee17847f6bf222e6e12170aad981af0ce9bd107dab548db58692",
+    "outputs/runs/graph_unatq_seed451851728/validation_energy_predictions.npz": "bf2807586b31f5a1b300906b109911f780e0aa4e2490dbfe6770730bdf372567",
+    "outputs/runs/graph_unatq_seed451851728/report.json": "c3907104f7602c24d80eb0ca645a1467696799761a48f935ca42c6b7002d3657",
+    "outputs/runs/graph_unatq_seed451851728/run_manifest.json": "3b39dbc27a2b8e50a7ff2f4946ab413e1235edfac72f30f82b135c0920c606e1",
+    "outputs/runs/graph_dnatq_seed2737188456/best.pt": "a54dfd890b2d9d71eff1fe247a2078a1c12219fb20f6a7d510b812e755387df5",
+    "outputs/runs/graph_dnatq_seed2737188456/validation_energy_predictions.npz": "ccd126380e557a60be6563759c4505e791e57107780cda34cc77159b194ac0f2",
+    "outputs/runs/graph_dnatq_seed2737188456/report.json": "cfd1b5e82f8d745681b4295b340819231cc24161ab722823ab0e015dae7c8da9",
+    "outputs/runs/graph_dnatq_seed2737188456/run_manifest.json": "3ad849496ace896e31b2853156ea6a7be05e668a67c7af094bbeb60f6be441d5",
+    "outputs/runs/graph_dnatq_seed1409281222/best.pt": "c287f73c1298f40c14766a1fdde084702c5114c61732e7b1ff2dc6b787f63040",
+    "outputs/runs/graph_dnatq_seed1409281222/validation_energy_predictions.npz": "79b259fc3b92663e05e3104252df65383527f4d699f59dcb05f1528cda817507",
+    "outputs/runs/graph_dnatq_seed1409281222/report.json": "67806875375978c56e8f3bbdb2c285c7c7f384bf6c92aafdb999ccca596a7e84",
+    "outputs/runs/graph_dnatq_seed1409281222/run_manifest.json": "eced26603128e6dc27b82fd0672f04ec3d993e56e9181d928dd1c457553d6223",
+    "outputs/runs/graph_dnatq_seed2696188251/best.pt": "f4b07a35aa196697508c2c0b228648bc11a1bbbabf7116b32163a8488924081b",
+    "outputs/runs/graph_dnatq_seed2696188251/validation_energy_predictions.npz": "8aa8e9b62784b24772e9c4dd5dd7bf15defde132d73dc88d4e6ef2967510ef7c",
+    "outputs/runs/graph_dnatq_seed2696188251/report.json": "dce29887817528af4331c1a2c4dedfe0e181ef37a2705fee4244c50aab2147a7",
+    "outputs/runs/graph_dnatq_seed2696188251/run_manifest.json": "63e185992f1d4e1b0a9796ff40a13bea99bad341696809a51e3e836dbdcc3d5b",
+    "outputs/runs/graph_dnatq_seed3663425383/best.pt": "da5e99da7d2950ed2e9c5e48bea205360ccffe1e2aa43fe6bc345b5573ea894e",
+    "outputs/runs/graph_dnatq_seed3663425383/validation_energy_predictions.npz": "fc8c2faa93e9db106f4a4957ec378f36a7a55549791ec355c08ff0d5bd8d6b77",
+    "outputs/runs/graph_dnatq_seed3663425383/report.json": "7a41aa8307efb276b11aa17ee8f329cda7e6aa799dc024081c9d63bf1cca971f",
+    "outputs/runs/graph_dnatq_seed3663425383/run_manifest.json": "0864a12e45c997ede168b8d158b32e0e7b9f7c81c9d4ac747de990c87c43b9d2",
+    "outputs/runs/graph_dnatq_seed451851728/best.pt": "4cbc879836df30088ddc15960f61b0753c7e9a5f5b6724fadb156b60747f497c",
+    "outputs/runs/graph_dnatq_seed451851728/validation_energy_predictions.npz": "a53791b0069ab737981bf92c47b3d26037d2a231a9fa498234f20fe5596f0cf7",
+    "outputs/runs/graph_dnatq_seed451851728/report.json": "ded333f1c4c46360313975128e3433cd12663f34d93ae69c71962a8a066b8932",
+    "outputs/runs/graph_dnatq_seed451851728/run_manifest.json": "013c8c17706258f8070ab07fb9266aeb516ad4337742b1c160099920f5022d18",
+    "outputs/runs/painn_baseline_fusion_seed2737188456/best.pt": "b967cbf0d89c1bbae0e18163320d0f55340088e55d8447fc0789de8392e9bf31",
+    "outputs/runs/painn_baseline_fusion_seed2737188456/validation_energy_predictions.npz": "67dcabbaa33688e8552bd8fd6e972368372e536a36be4a17c315f7877f900ef8",
+    "outputs/runs/painn_baseline_fusion_seed2737188456/report.json": "ef4bc033db2ea3543a87e5f56f35a2efde3017cda1dbb07596058e3ce3f7d365",
+    "outputs/runs/painn_baseline_fusion_seed2737188456/run_manifest.json": "b7750e4512e610127313cdaa0834ddb89e6ff005db87de836da71dfa75a42cf1",
+    "outputs/runs/painn_baseline_fusion_seed1409281222/best.pt": "ce427d13fbc19592a0e981a3711ed585a95464e4970753db5c932df2b1d3b2ef",
+    "outputs/runs/painn_baseline_fusion_seed1409281222/validation_energy_predictions.npz": "51cdd574aaecdabb5262c4bbf6af55aa7a0c426f86ff8631b07232332efa44d2",
+    "outputs/runs/painn_baseline_fusion_seed1409281222/report.json": "7485f079bd530aed285319c60abece1990a45e18a40c58da813b1780da75b6d4",
+    "outputs/runs/painn_baseline_fusion_seed1409281222/run_manifest.json": "e8dd4b2a8d396827570a2d3f445b95c93b5135abd99011d5250dd1491dcbdb98",
+    "outputs/runs/painn_baseline_fusion_seed2696188251/best.pt": "adf16fa42d9ad6883b49f75df466e2ccf704648e068f5708bd105942673d814c",
+    "outputs/runs/painn_baseline_fusion_seed2696188251/validation_energy_predictions.npz": "dd8cf36247427ea1a50e35300190c8dfefb9b2508f29558ad44fc291331c2809",
+    "outputs/runs/painn_baseline_fusion_seed2696188251/report.json": "8e94855773a627ed24740dab15f4f77c7737ee2be155d532f9985e8690fe8bc9",
+    "outputs/runs/painn_baseline_fusion_seed2696188251/run_manifest.json": "e90fb1bbb5454cdf8894d18dcffbb7331559c054f49e21ef63aa9ff5b84b1d9c",
+    "outputs/runs/painn_baseline_fusion_seed3663425383/best.pt": "324ad5978b0a219c4fbd020cf0a27a7dfa49667e599c43528e99e1776abc1f95",
+    "outputs/runs/painn_baseline_fusion_seed3663425383/validation_energy_predictions.npz": "9d19a49e12eb2b62dd3b11fcfc477035f6e1c58442cc8027e6040b51db420c42",
+    "outputs/runs/painn_baseline_fusion_seed3663425383/report.json": "ebc73b54a1a5eaf2b1488987ccbaca3ae7e1618bce76f2a280b6eea83ab215b4",
+    "outputs/runs/painn_baseline_fusion_seed3663425383/run_manifest.json": "1961756c128fde40dea2e8382dbaef1aa6ec8749d1aff1fdf05a27c8745ee536",
+    "outputs/runs/painn_baseline_fusion_seed451851728/best.pt": "1452ea134097d6e49af681b1fdf21cb21d53acf26099d7aa6aa9b3a777d9c947",
+    "outputs/runs/painn_baseline_fusion_seed451851728/validation_energy_predictions.npz": "977ff4b7ac090f425dceef28e4b4e4f068115fc211e7445ef0a6fa292959d2ad",
+    "outputs/runs/painn_baseline_fusion_seed451851728/report.json": "dcbea90b5a56b365270a99caad848c0eb0ebf38414dff2bfd2c15afe98c63b27",
+    "outputs/runs/painn_baseline_fusion_seed451851728/run_manifest.json": "c8821dd51fcf2e2e63e34de10b09bfcc2537e751eca82d43e40107cce01b7e71",
+    "outputs/runs/painn_unatq_fusion_seed2737188456/best.pt": "5cbe4e32a043e424784354a2474cf85def3880cd310462b48e027808029437a8",
+    "outputs/runs/painn_unatq_fusion_seed2737188456/validation_energy_predictions.npz": "486043f2d6a8efcd51a345ea9535d53b5ebad338be72711caeb1fe47b85a7790",
+    "outputs/runs/painn_unatq_fusion_seed2737188456/report.json": "a6a2dfe3c76150ab9dcd0e244c694b9d1bf8622a3def62feb0542600e7e94366",
+    "outputs/runs/painn_unatq_fusion_seed2737188456/run_manifest.json": "fd8715f046bd65368ab590210f46733642850565eb6055d80c7a0291ff018392",
+    "outputs/runs/painn_unatq_fusion_seed1409281222/best.pt": "4aa6502aa6f1c72617b679c7ec474eaa4a2c0a354faeff86baf47799a6fdfe11",
+    "outputs/runs/painn_unatq_fusion_seed1409281222/validation_energy_predictions.npz": "091b043728a15549fe13c68972f0d6657a32fcf524ef29db20b112dec8880225",
+    "outputs/runs/painn_unatq_fusion_seed1409281222/report.json": "742a68576e82b70b1569628f992fff5c94599b7ce7a3178db996898673258f10",
+    "outputs/runs/painn_unatq_fusion_seed1409281222/run_manifest.json": "c17967ab6c3d7e2b49bdb434cd90d59854b26a98d2f7222430ebb8a86f621815",
+    "outputs/runs/painn_unatq_fusion_seed2696188251/best.pt": "63cd7fb36fbdd77ffc6fcb166738d92310b7c6d084d95ef4a123e548464d0600",
+    "outputs/runs/painn_unatq_fusion_seed2696188251/validation_energy_predictions.npz": "8e7c793e062385cdc8071e7b3b3004709ae2cebca87e790c02bb7f9541b8922d",
+    "outputs/runs/painn_unatq_fusion_seed2696188251/report.json": "ba1f784aa57ae7974fdf0e2cfbbe62c99656ab675cfb24bbd592176dbcafd33a",
+    "outputs/runs/painn_unatq_fusion_seed2696188251/run_manifest.json": "371ca6dce01dac27666469d2cc101279b9a2bbd2f0248a2719bb9258a7be5a53",
+    "outputs/runs/painn_unatq_fusion_seed3663425383/best.pt": "5d2d547118d8b12d0ea54eaa74f21bff3094d86578e9ae9bb224f7dcf982110d",
+    "outputs/runs/painn_unatq_fusion_seed3663425383/validation_energy_predictions.npz": "da4075b11834f920833154a354a27515fb12b992ece2739ddcaab0ad0ab70870",
+    "outputs/runs/painn_unatq_fusion_seed3663425383/report.json": "5ee26bacfb3ccb9722d6989fc0e0681a4e3aa67038f7ac04a68bcabe7e49b3fc",
+    "outputs/runs/painn_unatq_fusion_seed3663425383/run_manifest.json": "e57c113c52dd9b9339e50665f75b1a7d92d22f15101c4824da511ff48c451783",
+    "outputs/runs/painn_unatq_fusion_seed451851728/best.pt": "9ab1896807738b915e455ec6fecae366c0a836da99a656b4f4b98eaf06ddf15d",
+    "outputs/runs/painn_unatq_fusion_seed451851728/validation_energy_predictions.npz": "f40088c3c198f38475806774fb7fc604f3ea761dd3cab7ef577068cea6e7952e",
+    "outputs/runs/painn_unatq_fusion_seed451851728/report.json": "9626a9ef30da51b8a0c7441d6c24fb09399c67a251c403128a404c90fa7afe9d",
+    "outputs/runs/painn_unatq_fusion_seed451851728/run_manifest.json": "a87dc3a526dbb56b758b508f840f4477c8e09e70f2f9866a9d60d7b3d4950d03",
+    "outputs/runs/painn_dnatq_fusion_seed2737188456/best.pt": "54ff32ccc7a8a2ae849ae9cdad2c58153896e52e5787d638b6fea25d934b8fa1",
+    "outputs/runs/painn_dnatq_fusion_seed2737188456/validation_energy_predictions.npz": "bd685821b4fe1889caecf1b122036526e7ad14e177de76e08de268197adbe554",
+    "outputs/runs/painn_dnatq_fusion_seed2737188456/report.json": "e30019d108767a6b7be576ef10967bbc18ded31798da54924e3bf8f0eb6be9fb",
+    "outputs/runs/painn_dnatq_fusion_seed2737188456/run_manifest.json": "44832548888118ff16c464c8ab20933c334fd3fa3481db9a458c6d3def902ef2",
+    "outputs/runs/painn_dnatq_fusion_seed1409281222/best.pt": "ce192529b6c99ec03e9a48690dcde648631aeae18af4fcc020d0663cdbdb2c38",
+    "outputs/runs/painn_dnatq_fusion_seed1409281222/validation_energy_predictions.npz": "059911844d4d87c10338930c6f13afcc6b67c2ef824bffd6a40298742b1fa958",
+    "outputs/runs/painn_dnatq_fusion_seed1409281222/report.json": "edf77cd44096cca3c6f405d6991d28094bcaab4db9f2cf75e4dec8da1c0e6537",
+    "outputs/runs/painn_dnatq_fusion_seed1409281222/run_manifest.json": "03bf7c7070de69e1014ae07f836524cba4a58f9a039b6436ef96909deffc4511",
+    "outputs/runs/painn_dnatq_fusion_seed2696188251/best.pt": "53db49d762a0a6315c9d6b3bb30bd75b9e55dde44b476304754fef515f92788b",
+    "outputs/runs/painn_dnatq_fusion_seed2696188251/validation_energy_predictions.npz": "b09556dc4e07255f48d97a36191d4a32dd23ef2f99edd2349352a07336fda362",
+    "outputs/runs/painn_dnatq_fusion_seed2696188251/report.json": "0dcaf49bd4b3a6b6b7343d7925491ac941ceb4fe9fe3674d8596a25b05bbb459",
+    "outputs/runs/painn_dnatq_fusion_seed2696188251/run_manifest.json": "c20cd140a0614c16a4dfaab7426a2759e130a2fdf594bd9cf69981361ae2c65f",
+    "outputs/runs/painn_dnatq_fusion_seed3663425383/best.pt": "26cc4716b06d32646c649022ba2ed2bf62c5c488fceac038d43631032634fd2d",
+    "outputs/runs/painn_dnatq_fusion_seed3663425383/validation_energy_predictions.npz": "764ec2990c5f6091ef96f00fcc4372facaec18adc1bdac0eed688d0a8637b622",
+    "outputs/runs/painn_dnatq_fusion_seed3663425383/report.json": "d783e1d0f84dd0a71870241955ee79bdaad21d9d5abd3d2c672206bc8b661d26",
+    "outputs/runs/painn_dnatq_fusion_seed3663425383/run_manifest.json": "0d7aa67b30c737be64cb81c0f801b900c219dc369441440c91dace016af98a42",
+    "outputs/runs/painn_dnatq_fusion_seed451851728/best.pt": "b797b440c6fc2c242e73f4771aafb71de15f447a6bc5be7ed47c56dd8b04043f",
+    "outputs/runs/painn_dnatq_fusion_seed451851728/validation_energy_predictions.npz": "226386fb3445f2695155f6838e9d1d3305bcf9100d191e526f3cc274b830310d",
+    "outputs/runs/painn_dnatq_fusion_seed451851728/report.json": "736f0df7563c70dce1556ee677a104921860db2de18dac7e021f781ac1feb345",
+    "outputs/runs/painn_dnatq_fusion_seed451851728/run_manifest.json": "553cc6ed482bb36496620b7cea8dd81203b410bca403a67e3655bffa42f530d8",
+    "revision/protocol_original_anchor_validation.json": "4fea12e5d34129dd809ee89de2d979d8a541e8fddda4a2ce3987bc89ce843ee5",
+    "revision/results/original_anchor_validation/graph_baseline_seed2737188456/audit.json": "2858769e36ff3f93c4b78b739b0b08b07204a053cdc7d5f138085db6928eff41",
+    "revision/results/original_anchor_validation/graph_baseline_seed2737188456/predictions.npz": "d5c65eb2dae922dc98b3fe0d74d48c5105976dae8f83ca71e2c004ffe4aeb3b5",
+    "revision/results/original_anchor_local_audit/graph_baseline_seed2737188456.json": "8b3972408f7c52a781591e849ff3d5cbdcc9165bbd908e550d97b0db9c2619e4",
+    "revision/results/original_anchor_validation/graph_baseline_seed1409281222/audit.json": "8c57926c8f65cc8a60a31ba9a54c420355bce753d6b24e80275f59123a5edd25",
+    "revision/results/original_anchor_validation/graph_baseline_seed1409281222/predictions.npz": "cdc1bbe0392ff597d8575ff227d45617540bbac5a095f6c496f59d62d5b92d2b",
+    "revision/results/original_anchor_local_audit/graph_baseline_seed1409281222.json": "ad3baf28afdaa829b3c78ff62e85d82ffc3b7df74c4d5a3e576b12c7a2e72379",
+    "revision/results/original_anchor_validation/graph_baseline_seed2696188251/audit.json": "b995f04c2d04d89c7576ba684fe2aaf9e8fb81c72c68a8c1e634cf99429349fe",
+    "revision/results/original_anchor_validation/graph_baseline_seed2696188251/predictions.npz": "8b510ad9ed44ef59b5a41fd9bca15298496a84451679797a17bd062c2f87d089",
+    "revision/results/original_anchor_local_audit/graph_baseline_seed2696188251.json": "3ef8a65cd08ab161a528aa731d14b1364108e73d9fe78f9fb0ab554062d51dd0",
+    "revision/results/original_anchor_validation/graph_baseline_seed3663425383/audit.json": "b422bf67cd91a73f3e50591025faec53e4a22878afd3bd46a3fb7b9cd7c72ed5",
+    "revision/results/original_anchor_validation/graph_baseline_seed3663425383/predictions.npz": "010d0daf96039e0aecd5ceea6c3259d7a08eca305911c5bf410e2e9904902a10",
+    "revision/results/original_anchor_local_audit/graph_baseline_seed3663425383.json": "87ea7ee53ca80e953e1c7c0e09b3dc8f35b5927abeab71b5bddbee4a402b9c9a",
+    "revision/results/original_anchor_validation/graph_baseline_seed451851728/audit.json": "b2fef50a81c41220cf04798b685b99e316a068a2174fa16811f6daa5cb96ae5b",
+    "revision/results/original_anchor_validation/graph_baseline_seed451851728/predictions.npz": "5ecdb6e68d672f5ebba2c2847a15b7bf24c289d93678dec3eacb8b887974bf04",
+    "revision/results/original_anchor_local_audit/graph_baseline_seed451851728.json": "14505c01862eeabdafc29bd7a50ea4e05a1aa1394e2ca2be32be9255578e93fc",
+    "revision/protocol_original_ensemble_graph_unatq.json": "b0f57f8830d02838b1a563b19d326186a41570318844e8a812a83d46363c771d",
+    "revision/results/original_anchor_validation/graph_unatq_seed2737188456/audit.json": "01863ae86332aa94ec7b1e9a66857b015214b7f262f71fb5ca283e20c90d9cad",
+    "revision/results/original_anchor_validation/graph_unatq_seed2737188456/predictions.npz": "bde5d4c091e6cf6d90df0c038c6b90eb809c9546e8b3da972b95fe6dc5fea84d",
+    "revision/results/original_anchor_local_audit/graph_unatq_seed2737188456.json": "155fb5e643b2880657ee225242a45940769e439eb572c4641083f66a4978a04b",
+    "revision/results/original_anchor_validation/graph_unatq_seed1409281222/audit.json": "1a4c5beb51244799dda799b86207e83baf5d37b7400e3af5a320e8cf7925e82c",
+    "revision/results/original_anchor_validation/graph_unatq_seed1409281222/predictions.npz": "2952aa180d115ae532862d6251dd6bb30bebcfbfbfa50a36270a1437b0f204cc",
+    "revision/results/original_anchor_local_audit/graph_unatq_seed1409281222.json": "20b5e7df430d8ad45471a8a8118731693d1af2fc0006ee21445927b6fefbda09",
+    "revision/results/original_anchor_validation/graph_unatq_seed2696188251/audit.json": "6d8f791c472e594e20c6371702b2de6929874f61970d35a127279a9db341421d",
+    "revision/results/original_anchor_validation/graph_unatq_seed2696188251/predictions.npz": "2f3a46eff6ee4b9c4def547055376eb048688abc12f80b7ce207f642019468a2",
+    "revision/results/original_anchor_local_audit/graph_unatq_seed2696188251.json": "c1cc6f6497caa45812eedca15cfd434676b1385e36e9dfbfae7cac0141c0b007",
+    "revision/results/original_anchor_validation/graph_unatq_seed3663425383/audit.json": "d4e7c9f2fd2a150c9961b8ae5f45ba4ed0d79c6c9ef47b2c64cdd36736f8d375",
+    "revision/results/original_anchor_validation/graph_unatq_seed3663425383/predictions.npz": "8a322dc58c52d0d79e674154118829d03e27ff33826e9ebf348e00973cec8854",
+    "revision/results/original_anchor_local_audit/graph_unatq_seed3663425383.json": "8a1a4673672a6c78ddcb333cb0fc0c973442cade15d41d2ad0590e29c102850c",
+    "revision/results/original_anchor_validation/graph_unatq_seed451851728/audit.json": "6836cf3dda3e8fc7d7b3a3a8ab1cab70fe88c55cbbd4e1266d8d8e0e54dfc1f9",
+    "revision/results/original_anchor_validation/graph_unatq_seed451851728/predictions.npz": "2be19ae43538bf6f2c1a0177b81d22f6f9b5f42db92cd4e739b5f40e801c0692",
+    "revision/results/original_anchor_local_audit/graph_unatq_seed451851728.json": "507ff5c87fd3838b6de30828a85dc6f4b9849bd946fe731853b8be37d78b654f",
+    "revision/protocol_original_ensemble_graph_dnatq.json": "01602d9f658bbadfe7a9cbbd575682bbbe1fd2bf024270dffc405d1236cabd71",
+    "revision/results/original_anchor_validation/graph_dnatq_seed2737188456/audit.json": "10bab5f52e9190570e1f80705282349b13c5a7dde9f8d9a88d24f1c74d3ff6ba",
+    "revision/results/original_anchor_validation/graph_dnatq_seed2737188456/predictions.npz": "aa1b5bea985f77040da861afedffe39470587a6ae856d30d3f892d13a59e3043",
+    "revision/results/original_anchor_local_audit/graph_dnatq_seed2737188456.json": "5d30216a02bd8399e1d5ecc99b0cd4b4763b5cb09f87d0752c0bf936da558658",
+    "revision/results/original_anchor_validation/graph_dnatq_seed1409281222/audit.json": "c1c9ecf85133ef6df4cb2fbdc64f33c35053d622b3798988b4ae3d0408b9c819",
+    "revision/results/original_anchor_validation/graph_dnatq_seed1409281222/predictions.npz": "db451df1d1eb68bbe059f409498219d8d2fdb8b91efd042a8e6dd625e4302ff0",
+    "revision/results/original_anchor_local_audit/graph_dnatq_seed1409281222.json": "c05e6c4a46a0e56439e6f77f738d706ad5c910aa29c61d06d36669219b32f0c9",
+    "revision/results/original_anchor_validation/graph_dnatq_seed2696188251/audit.json": "5059ca8c666dd6548392b302f1bb89053d001e12e4022674ff5eb2a45fe6453d",
+    "revision/results/original_anchor_validation/graph_dnatq_seed2696188251/predictions.npz": "9978487c30eb06d0f7ab7b0b80010ad1b9edec1b3516bbb05e25fcdff87e67c6",
+    "revision/results/original_anchor_local_audit/graph_dnatq_seed2696188251.json": "f735ff01f72d7e687655877d3053aa3ace038df8070d905f24448439105e5e54",
+    "revision/results/original_anchor_validation/graph_dnatq_seed3663425383/audit.json": "36af0c7e261b169db7b86e13a1231c653ba37940c7e2c5295001e8b8b3155fc7",
+    "revision/results/original_anchor_validation/graph_dnatq_seed3663425383/predictions.npz": "ed2ecc8af7dbc397fb4154f215796a8cab055c29cce4d539403cfe7ebd16e55c",
+    "revision/results/original_anchor_local_audit/graph_dnatq_seed3663425383.json": "4afd4f7998dc01984b5c202f2476026e2b2469207a703068a1000e033fb5f7c8",
+    "revision/results/original_anchor_validation/graph_dnatq_seed451851728/audit.json": "ad74b7468a24faf341e58f84877a6c8aa3576d99d2080db5b454641187c9e3f3",
+    "revision/results/original_anchor_validation/graph_dnatq_seed451851728/predictions.npz": "eb1ca7ade706efb7d8910d9dd901c5fb614057350a92b6b54015b9301e817627",
+    "revision/results/original_anchor_local_audit/graph_dnatq_seed451851728.json": "8d9786460a8d8409dad4c096d023b9817be540a5ef2fc3fcdf4b4d66bc772939",
+    "revision/protocol_original_ensemble_painn_baseline_fusion.json": "9bc091e102909ca52ae5569668e8277ab7a8902a1c173df31f351f5e8dcbaf25",
+    "revision/results/original_anchor_validation/painn_baseline_fusion_seed2737188456/audit.json": "59a450124ffdddb2a53bede920a94001cd30d585c0e455501a28bd34bba4a30d",
+    "revision/results/original_anchor_validation/painn_baseline_fusion_seed2737188456/predictions.npz": "b5a039885bf5c179d7f41c74cd8a2afd8885dcf2f9889353431f280570c02502",
+    "revision/results/original_anchor_local_audit/painn_baseline_fusion_seed2737188456.json": "4aa5b7a60cc57d75be0a8af5308d982ea37d97b01e43c6aee96da9a3611acefc",
+    "revision/results/original_anchor_validation/painn_baseline_fusion_seed1409281222/audit.json": "844fb33fb58be6a3c31d92e1ce14e495809f64161627200f28294593dbcc45aa",
+    "revision/results/original_anchor_validation/painn_baseline_fusion_seed1409281222/predictions.npz": "381e702ecd37c0464ee933144098affd80bbc6553cb159a329f46a00ced0687d",
+    "revision/results/original_anchor_local_audit/painn_baseline_fusion_seed1409281222.json": "cc71701f396c905ae4a0fd87bd21c70f848c32ba8bfd7c601c8fe30797ed8c1d",
+    "revision/results/original_anchor_validation/painn_baseline_fusion_seed2696188251/audit.json": "b803c259b4186ec42f00e2e4e4132af724b95e564f7421bb2f7aa9b9723f9e3f",
+    "revision/results/original_anchor_validation/painn_baseline_fusion_seed2696188251/predictions.npz": "8a5e7eb75d9d3ab71992607257131610bdc01650e4540b82889f6b067e0f5408",
+    "revision/results/original_anchor_local_audit/painn_baseline_fusion_seed2696188251.json": "8b245c4f68c570f9fb293e3b3f479f9c42d651775063a91bb3240fbdff88009a",
+    "revision/results/original_anchor_validation/painn_baseline_fusion_seed3663425383/audit.json": "229a02dff2408d2b18968623b14837dc3ae2956e3d8a1a25512c91f062f6c767",
+    "revision/results/original_anchor_validation/painn_baseline_fusion_seed3663425383/predictions.npz": "2ed095acb7b9f51dd5e258ccb15be2730b20e83693d10b43cc58eeefc1278b3d",
+    "revision/results/original_anchor_local_audit/painn_baseline_fusion_seed3663425383.json": "bf92107e726c2a21107ba53705d8abca284cd4fad0986f48d8bfa690a0911b58",
+    "revision/results/original_anchor_validation/painn_baseline_fusion_seed451851728/audit.json": "6a9bf5bcdc70ca71108409a52a79ea9352263daec00e26314816457952097e0c",
+    "revision/results/original_anchor_validation/painn_baseline_fusion_seed451851728/predictions.npz": "eae215a14ea4c733e921242bd0a2b7e253d5bcaaf9b3c8d7f51e61cf8ddbcdc3",
+    "revision/results/original_anchor_local_audit/painn_baseline_fusion_seed451851728.json": "6925f1958c935e35715ababfb7c96dedb9251be6814769097c9d4673153ae7fa",
+    "revision/protocol_original_ensemble_painn_unatq_fusion.json": "3d65a1d11307b7a828638c634f1eca3c266bb1b25ce10862b9537e8576dd29c1",
+    "revision/results/original_anchor_validation/painn_unatq_fusion_seed2737188456/audit.json": "9a07370d233331a229b1bbdf4c5ef33baf5ca434e122f218cf474de9261f0f61",
+    "revision/results/original_anchor_validation/painn_unatq_fusion_seed2737188456/predictions.npz": "bfa2805a878bd6a1fba73bed01a7aaeada64872659675f636a46733b3f7ce278",
+    "revision/results/original_anchor_local_audit/painn_unatq_fusion_seed2737188456.json": "a919c24e80752c6954b11e4ee81aca74c2b0bc71578f964f20f3f60e50bb1f60",
+    "revision/results/original_anchor_validation/painn_unatq_fusion_seed1409281222/audit.json": "49a94f0d7f5784e0862a361808195bedae7ac5b1f9a0d6ea62a6768346cf2a92",
+    "revision/results/original_anchor_validation/painn_unatq_fusion_seed1409281222/predictions.npz": "fda7c21f26586e5ea809d3de89d1b46a2c625bc18a103e09187cc2c29b3cf6b5",
+    "revision/results/original_anchor_local_audit/painn_unatq_fusion_seed1409281222.json": "513eeaf5d83db92025b55f287996a828cbf55ef6e3bbf3e1feaace8195c35790",
+    "revision/results/original_anchor_validation/painn_unatq_fusion_seed2696188251/audit.json": "a82d1bf45e3b260ef47ab1b3ce6046e6a98f878bd9a8de76d2e45dfb86c79072",
+    "revision/results/original_anchor_validation/painn_unatq_fusion_seed2696188251/predictions.npz": "f1ed535a3a6acd6d7fa240174f8cf64d133554e091daf86a070142e42b1776a3",
+    "revision/results/original_anchor_local_audit/painn_unatq_fusion_seed2696188251.json": "38df655d92f63d16c183844526453e90b4f1e396f073690769c47be1f6596277",
+    "revision/results/original_anchor_validation/painn_unatq_fusion_seed3663425383/audit.json": "ebb909ac22a16646470513ad04a24d6eedcafcb6af17f1e87f83065d76966a7e",
+    "revision/results/original_anchor_validation/painn_unatq_fusion_seed3663425383/predictions.npz": "b51c0d199db3dd4b1ca6224ca858f73feca294e881bd043e35723184a4c567a8",
+    "revision/results/original_anchor_local_audit/painn_unatq_fusion_seed3663425383.json": "84f91214c7ec9cfaa37bbece1c299630f6d3e79bab8fe460806a2c6315fc5e31",
+    "revision/results/original_anchor_validation/painn_unatq_fusion_seed451851728/audit.json": "ec37f64e47973ac5218ab4d2d0031e5518fdd295147da798119bd90364c56013",
+    "revision/results/original_anchor_validation/painn_unatq_fusion_seed451851728/predictions.npz": "7eab86d69bb3ff69d4a72c635697028afe6553495bf55fb2661332c386d74dd1",
+    "revision/results/original_anchor_local_audit/painn_unatq_fusion_seed451851728.json": "53c15b20269d41f5d288514a684a227c0f730cf31eb9a6419ead1081be1ff57c",
+    "revision/protocol_original_ensemble_painn_dnatq_fusion.json": "e72b1319dbe5f36c4dc1c87ce47cee48957091761760ebb308ddaee51b6a313e",
+    "revision/results/original_anchor_validation/painn_dnatq_fusion_seed2737188456/audit.json": "92020fec929cb05fd7599c2e0624248c28777e15f9b448eeb7afd406515525e8",
+    "revision/results/original_anchor_validation/painn_dnatq_fusion_seed2737188456/predictions.npz": "fe0322e85b6289c29e47c0d5dd705b415021604c7b27c77418e666f70dd584f0",
+    "revision/results/original_anchor_local_audit/painn_dnatq_fusion_seed2737188456.json": "561a0c338966b87cb35ffaf343a97eb5a208322b0cfd37cc65b3c37a58b63846",
+    "revision/results/original_anchor_validation/painn_dnatq_fusion_seed1409281222/audit.json": "dafcaaadbecfbb77283f66714026349c97d0e183bf96dd0a19b667620e3d2d44",
+    "revision/results/original_anchor_validation/painn_dnatq_fusion_seed1409281222/predictions.npz": "0da0e0520a72f09973607a61aabed37ff3d5f511144350957a1e7472f2fb1a43",
+    "revision/results/original_anchor_local_audit/painn_dnatq_fusion_seed1409281222.json": "7d55dec4206cf9d36f033f68bf1be12972b1e4fa2bf9e6593d54c63d58a660bf",
+    "revision/results/original_anchor_validation/painn_dnatq_fusion_seed2696188251/audit.json": "d58fbb3b895c3e979cc3eabd8109391c79ffa7f402ffdb8c4afe20096030aca3",
+    "revision/results/original_anchor_validation/painn_dnatq_fusion_seed2696188251/predictions.npz": "7d48cf5869a3a0389ece85800e5a4bad2c32ff6181677d54a02cb044740512cc",
+    "revision/results/original_anchor_local_audit/painn_dnatq_fusion_seed2696188251.json": "6a8ff66fa8df9c097f8df75f28a9a59de4cb4d98b223266bd7a9eea7ce7a89bf",
+    "revision/results/original_anchor_validation/painn_dnatq_fusion_seed3663425383/audit.json": "4a40be806f8069941f81a923428fd804bb041e4b6128e0f347232fab6beccc92",
+    "revision/results/original_anchor_validation/painn_dnatq_fusion_seed3663425383/predictions.npz": "536ff5f3be1dc2f76c5df52c4cc14e0a20e58e6cdd94d5af27532bfb1ba3bcff",
+    "revision/results/original_anchor_local_audit/painn_dnatq_fusion_seed3663425383.json": "a40d813ecdf0a9c560ce7a0b4c3e14473baeeb55dc164ab996253ea92a1e192f",
+    "revision/results/original_anchor_validation/painn_dnatq_fusion_seed451851728/audit.json": "447f1d96fe42485b4bb1755a106e9d338a3d9283932010f1ddb91fe0eddf351a",
+    "revision/results/original_anchor_validation/painn_dnatq_fusion_seed451851728/predictions.npz": "44b95319519261a5c32b8717039d99e79aabddd6a585421075dcc3ff0bdf8df2",
+    "revision/results/original_anchor_local_audit/painn_dnatq_fusion_seed451851728.json": "737aa065361949c41b2d9a5e4334c83485ba54167b58323ccc8928d4cb5eab92",
+    "revision/protocol_original_anchor_comparison.json": "b01add6ba02871d5e888e567f075d5a7e2420c38b36fa7422565593c8a2b8604",
+    "revision/protocol_richer_ensembles.json": "7230e0034e2e8d2dcfb12230c8dac9ee25803d5b29d0d674f00c453d83a9e58b",
+    "revision/results/richer_ensembles_local_audit.json": "2647c23aef11fb016419d124f0ae6950f0ad1082626f57e513602fa1c4faf140",
+    "revision/results/richer_ensembles_native_audit.json": "400cbf09f289dccfc21b88c853e55aa019d9d04683e9d80231fc6e91a638f6b3"
+  },
+  "conditions": [
+    "geometry_separate",
+    "geometry_shared_flag",
+    "geometry_smiles_separate",
+    "geometry_smiles_shared_flag",
+    "structure_separate",
+    "structure_shared_flag",
+    "structure_nbo_separate",
+    "structure_nbo_shared_flag",
+    "structure_nbo_gs_separate",
+    "structure_nbo_gs_shared_flag",
+    "original_painn_3d",
+    "original_schnet_3d",
+    "graph_unatq_matched_capacity"
+  ],
+  "contrasts": [
+    [
+      "geometry_separate",
+      "original_painn_3d"
+    ],
+    [
+      "geometry_separate",
+      "original_schnet_3d"
+    ],
+    [
+      "geometry_separate",
+      "graph_unatq_matched_capacity"
+    ],
+    [
+      "geometry_shared_flag",
+      "original_painn_3d"
+    ],
+    [
+      "geometry_shared_flag",
+      "original_schnet_3d"
+    ],
+    [
+      "geometry_shared_flag",
+      "graph_unatq_matched_capacity"
+    ],
+    [
+      "geometry_smiles_separate",
+      "original_painn_3d"
+    ],
+    [
+      "geometry_smiles_separate",
+      "original_schnet_3d"
+    ],
+    [
+      "geometry_smiles_separate",
+      "graph_unatq_matched_capacity"
+    ],
+    [
+      "geometry_smiles_shared_flag",
+      "original_painn_3d"
+    ],
+    [
+      "geometry_smiles_shared_flag",
+      "original_schnet_3d"
+    ],
+    [
+      "geometry_smiles_shared_flag",
+      "graph_unatq_matched_capacity"
+    ],
+    [
+      "structure_separate",
+      "original_painn_3d"
+    ],
+    [
+      "structure_separate",
+      "original_schnet_3d"
+    ],
+    [
+      "structure_separate",
+      "graph_unatq_matched_capacity"
+    ],
+    [
+      "structure_shared_flag",
+      "original_painn_3d"
+    ],
+    [
+      "structure_shared_flag",
+      "original_schnet_3d"
+    ],
+    [
+      "structure_shared_flag",
+      "graph_unatq_matched_capacity"
+    ],
+    [
+      "structure_nbo_separate",
+      "original_painn_3d"
+    ],
+    [
+      "structure_nbo_separate",
+      "original_schnet_3d"
+    ],
+    [
+      "structure_nbo_separate",
+      "graph_unatq_matched_capacity"
+    ],
+    [
+      "structure_nbo_shared_flag",
+      "original_painn_3d"
+    ],
+    [
+      "structure_nbo_shared_flag",
+      "original_schnet_3d"
+    ],
+    [
+      "structure_nbo_shared_flag",
+      "graph_unatq_matched_capacity"
+    ],
+    [
+      "structure_nbo_gs_separate",
+      "original_painn_3d"
+    ],
+    [
+      "structure_nbo_gs_separate",
+      "original_schnet_3d"
+    ],
+    [
+      "structure_nbo_gs_separate",
+      "graph_unatq_matched_capacity"
+    ],
+    [
+      "structure_nbo_gs_shared_flag",
+      "original_painn_3d"
+    ],
+    [
+      "structure_nbo_gs_shared_flag",
+      "original_schnet_3d"
+    ],
+    [
+      "structure_nbo_gs_shared_flag",
+      "graph_unatq_matched_capacity"
+    ],
+    [
+      "geometry_shared_flag",
+      "geometry_separate"
+    ],
+    [
+      "geometry_smiles_shared_flag",
+      "geometry_smiles_separate"
+    ],
+    [
+      "structure_shared_flag",
+      "structure_separate"
+    ],
+    [
+      "structure_nbo_shared_flag",
+      "structure_nbo_separate"
+    ],
+    [
+      "structure_nbo_gs_shared_flag",
+      "structure_nbo_gs_separate"
+    ],
+    [
+      "geometry_smiles_separate",
+      "geometry_separate"
+    ],
+    [
+      "geometry_smiles_shared_flag",
+      "geometry_shared_flag"
+    ],
+    [
+      "structure_separate",
+      "geometry_smiles_separate"
+    ],
+    [
+      "structure_shared_flag",
+      "geometry_smiles_shared_flag"
+    ],
+    [
+      "structure_nbo_separate",
+      "structure_separate"
+    ],
+    [
+      "structure_nbo_shared_flag",
+      "structure_shared_flag"
+    ],
+    [
+      "structure_nbo_gs_separate",
+      "structure_nbo_separate"
+    ],
+    [
+      "structure_nbo_gs_shared_flag",
+      "structure_nbo_shared_flag"
+    ]
+  ],
+  "contrast_groups": {
+    "descriptor_minus_neural": [
+      [
+        "geometry_separate",
+        "original_painn_3d"
+      ],
+      [
+        "geometry_separate",
+        "original_schnet_3d"
+      ],
+      [
+        "geometry_separate",
+        "graph_unatq_matched_capacity"
+      ],
+      [
+        "geometry_shared_flag",
+        "original_painn_3d"
+      ],
+      [
+        "geometry_shared_flag",
+        "original_schnet_3d"
+      ],
+      [
+        "geometry_shared_flag",
+        "graph_unatq_matched_capacity"
+      ],
+      [
+        "geometry_smiles_separate",
+        "original_painn_3d"
+      ],
+      [
+        "geometry_smiles_separate",
+        "original_schnet_3d"
+      ],
+      [
+        "geometry_smiles_separate",
+        "graph_unatq_matched_capacity"
+      ],
+      [
+        "geometry_smiles_shared_flag",
+        "original_painn_3d"
+      ],
+      [
+        "geometry_smiles_shared_flag",
+        "original_schnet_3d"
+      ],
+      [
+        "geometry_smiles_shared_flag",
+        "graph_unatq_matched_capacity"
+      ],
+      [
+        "structure_separate",
+        "original_painn_3d"
+      ],
+      [
+        "structure_separate",
+        "original_schnet_3d"
+      ],
+      [
+        "structure_separate",
+        "graph_unatq_matched_capacity"
+      ],
+      [
+        "structure_shared_flag",
+        "original_painn_3d"
+      ],
+      [
+        "structure_shared_flag",
+        "original_schnet_3d"
+      ],
+      [
+        "structure_shared_flag",
+        "graph_unatq_matched_capacity"
+      ],
+      [
+        "structure_nbo_separate",
+        "original_painn_3d"
+      ],
+      [
+        "structure_nbo_separate",
+        "original_schnet_3d"
+      ],
+      [
+        "structure_nbo_separate",
+        "graph_unatq_matched_capacity"
+      ],
+      [
+        "structure_nbo_shared_flag",
+        "original_painn_3d"
+      ],
+      [
+        "structure_nbo_shared_flag",
+        "original_schnet_3d"
+      ],
+      [
+        "structure_nbo_shared_flag",
+        "graph_unatq_matched_capacity"
+      ],
+      [
+        "structure_nbo_gs_separate",
+        "original_painn_3d"
+      ],
+      [
+        "structure_nbo_gs_separate",
+        "original_schnet_3d"
+      ],
+      [
+        "structure_nbo_gs_separate",
+        "graph_unatq_matched_capacity"
+      ],
+      [
+        "structure_nbo_gs_shared_flag",
+        "original_painn_3d"
+      ],
+      [
+        "structure_nbo_gs_shared_flag",
+        "original_schnet_3d"
+      ],
+      [
+        "structure_nbo_gs_shared_flag",
+        "graph_unatq_matched_capacity"
+      ]
+    ],
+    "shared_minus_separate": [
+      [
+        "geometry_shared_flag",
+        "geometry_separate"
+      ],
+      [
+        "geometry_smiles_shared_flag",
+        "geometry_smiles_separate"
+      ],
+      [
+        "structure_shared_flag",
+        "structure_separate"
+      ],
+      [
+        "structure_nbo_shared_flag",
+        "structure_nbo_separate"
+      ],
+      [
+        "structure_nbo_gs_shared_flag",
+        "structure_nbo_gs_separate"
+      ]
+    ],
+    "successive_feature_tiers": [
+      [
+        "geometry_smiles_separate",
+        "geometry_separate"
+      ],
+      [
+        "geometry_smiles_shared_flag",
+        "geometry_shared_flag"
+      ],
+      [
+        "structure_separate",
+        "geometry_smiles_separate"
+      ],
+      [
+        "structure_shared_flag",
+        "geometry_smiles_shared_flag"
+      ],
+      [
+        "structure_nbo_separate",
+        "structure_separate"
+      ],
+      [
+        "structure_nbo_shared_flag",
+        "structure_shared_flag"
+      ],
+      [
+        "structure_nbo_gs_separate",
+        "structure_nbo_separate"
+      ],
+      [
+        "structure_nbo_gs_shared_flag",
+        "structure_nbo_shared_flag"
+      ]
+    ]
+  },
+  "bootstrap": {
+    "seed": 20261013,
+    "resamples": 2000,
+    "interval": "percentile95%; resample eligible original identity groups separately for each distinct label mask, retain their molecules together and calculate molecule-weighted mean differences. Fewer than2 eligible identity groups: undefined interval. Same deterministic draws across measures with the same mask. Conditional on fixed ensembles; not training-seed uncertainty and not multiplicity-adjusted."
+  },
+  "limits": "All five fixed members retained. All ten descriptor configurations retained; neural anchors fixed before paired analysis. Feature tiers have different input costs and are not equal-cost controls. Hyperparameters and checkpoint selection used validation. Contrasts are descriptive, not isolated causal feature/readout effects. Bootstrap intervals are conditional on fixed fits and unadjusted for multiple comparisons. CT/NTO refer only to the qualifying visible transition. Canonical masks retained; unavailable labels are not zeros.",
+  "metadata": "Tree fit settings, rounds, elapsed times and hashes are distinct from neural epochs. Times are not an end-to-end geometry/input cost benchmark."
+}

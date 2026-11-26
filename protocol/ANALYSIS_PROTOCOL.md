@@ -1,18 +1,18 @@
-# Frozen Confirmatory Analysis Protocol
+# Frozen Confirmatory V2 Analysis Protocol
 
 ## 1. Purpose
 
-This protocol defines the analysis before any model is trained or evaluated
+This protocol defines the analysis before any V2 model is trained or evaluated
 on the new test set. Its purpose is to prevent accidental test-set leakage and
 post hoc choices. In simple terms, we write down the rules before seeing the
 final answers, and then we follow those rules even if a different choice would
 make a result look better.
 
-is a **prospectively frozen confirmatory reevaluation of model families
-selected during exploratory work**. It is not an independent discovery of
-SchNet, PaiNN, or NatQ-based models. The old random test set influenced
-decisions and is therefore treated as development data. No test result
-is a confirmatory result.
+V2 is a **prospectively frozen confirmatory reevaluation of model families
+selected during exploratory V1 work**. It is not an independent discovery of
+SchNet, PaiNN, MACE, or NatQ-based models. The old random test set influenced
+V1 decisions and is therefore treated as development data. No V1 test result
+is a confirmatory V2 result.
 
 This protocol is frozen locally because no public repository is currently
 available. A local Git commit, annotated tag, and SHA-256 manifest preserve the
@@ -41,8 +41,8 @@ The neural models are trained to predict:
 6. The occupied and virtual NTO metal fractions when their labels are defined.
 
 Solvatochromic energy shifts are derived from paired acetone and gas-phase
-predictions. does not train a direct wavelength-shift or intensity-shift
-head. This removes the ambiguous and partially corrupted shift target from
+predictions. V2 does not train a direct wavelength-shift or intensity-shift
+head. This removes the ambiguous and partially corrupted V1 shift target from
 the optimization objective.
 
 ## 3. Source data and exclusions
@@ -62,7 +62,7 @@ Predeclared label handling:
 - No direct `lambda_delta`, `f_delta`, or categorical shift flag is used for
   training, model selection, or a confirmatory claim.
 
-No molecule may be removed because a model predicts it poorly.
+No molecule may be removed because a V2 model predicts it poorly.
 
 ## 4. Identity-aware split
 
@@ -111,6 +111,19 @@ freeze. The following previously motivated families are included:
 7. PaiNN fused with the baseline graph.
 8. PaiNN fused with u-NatQ.
 9. PaiNN fused with d-NatQ.
+10. The exact MACE-MP-0 architecture with randomly initialized representation
+    weights.
+11. The same exact MACE-MP-0 architecture initialized from MACE-MP-0 weights.
+
+The legacy custom MACE and non-invariant MACE variants are excluded. They are
+preserved in V1 for provenance but cannot support V2 claims.
+
+The two MACE-MP conditions must have identical architecture, cutoff, element
+table, radial basis, readout, heads, loss, optimizer, schedule, data, and
+training seeds. The only scientific variable is representation-weight
+initialization. Original MACE energy readout parameters that are not on the
+excited-state prediction path are excluded from both optimization conditions.
+
 ## 6. Fixed seeds and training budget
 
 Five training seeds are deterministically derived from NumPy
@@ -133,6 +146,8 @@ The common neural training budget is:
 - SchNet, PaiNN, and NatQ variants use hidden size 192, five 3D interactions,
   three NatQ layers, conditioning size 256, dropout 0.1, cutoff 5.0 angstrom,
   and batch size 256.
+- MACE-MP variants use the checkpoint architecture, cutoff 6.0 angstrom,
+  projection size 128, conditioning size 256, dropout 0.1, and batch size 64.
 
 The loss weights are frozen as:
 
@@ -199,17 +214,18 @@ does not treat its 60 correlated predictions as 60 independent molecules.
 
 ### Confirmatory comparisons
 
-The comparisons included in this package are:
+The three confirmatory comparisons are:
 
 1. PaiNN + d-NatQ fusion versus structure-only PaiNN.
-2. PaiNN + d-NatQ fusion versus XGBoost.
+2. Pretrained exact-architecture MACE-MP versus randomly initialized
+   exact-architecture MACE-MP.
+3. PaiNN + d-NatQ fusion versus XGBoost.
 
 For each pair, define the per-molecule difference as
 `absolute-error(A) - absolute-error(B)`. Negative values favor A. Use 20,000
 paired molecule-level bootstrap resamples with seed `20260724`. Report the
 mean difference and percentile 95% confidence interval. A two-sided paired
-bootstrap p-value retains the original three-test Holm correction. Exporting this
-model subset does not change the reported adjusted p-values.
+bootstrap p-value is adjusted across the three comparisons by the Holm method.
 
 The statement "A outperforms B" is permitted only when:
 
@@ -261,6 +277,16 @@ input fingerprints differ from the checkpoint.
 ## 11. Reporting limitation
 
 The new grouped test set comes from the same approximately 74,000-complex pool
-that was explored during main. The numerical evaluation is protected from
+that was explored during V1. The numerical V2 evaluation is protected from
 test-result-driven choices, but the model families and scientific questions
-were informed by main. The manuscript must state this distinction plainly.
+were informed by V1. The manuscript must state this distinction plainly.
+
+## Clarification added during peer review
+
+In the early random-split experiments,we compared geometry-only SchNet and PaiNN. The test results informed our choice of PaiNN as the geometry backbone for the hybrid models. SchNet remained a geometry-only comparator in the subsequent identity-grouped benchmark. The neural hyperparameters for each configuration remained fixed throughout the early experiments. We performed no neural hyperparameter search or tuning.
+
+For the identity-grouped benchmark, we retained the same hidden dimension, interaction depth and optimization settings used in the earlier project configuration. We chose the loss weights for the grouped benchmark heuristically and fixed them before training. SI §S4.1 gives the settings and loss weights used.
+
+The identity-grouped benchmark used the same collection of approximately 74,000 complexes as the earlier random-split experiments. We assigned each molecular identity group to a single partition, fitted the models on the training partition and selected checkpoints on the validation partition. The model configurations, loss weights and evaluation rules were fixed before we first examined the grouped test results.
+
+The grouped test scores measure performance on molecular groups held out from those fits. The broader collection had already informed our choice of PaiNN as the hybrid backbone. Subsequent comparisons reused the same grouped test partition and therefore do not provide an additional independent evaluation.

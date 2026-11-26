@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-07-24T19:15:30Z",
+  "verified_code_commit": "d318336ef6809be6f245c4f1d7504ae1db72f5f8",
+  "local_test_suite": {
+    "passed": 43,
+    "skipped": 2,
+    "skipped_reason": "MACE is not installed on the laptop.",
+    "coverage_note": "Includes source-data audit integration tests."
+  },
+  "vulcan_test_suite": {
+    "passed": 35,
+    "skipped": 12,
+    "skipped_reason": "Raw source CSV files are not copied to Vulcan.",
+    "coverage_note": "Includes the exact MACE random/pretrained control and rotational-invariance tests."
+  },
+  "environment_freeze_sha256": "b6c800b15f8506aeb719996da619de0a5e9bbc6a5521448527bdfafed21f874b",
+  "smoke_runs": {
+    "painn_cpu": {
+      "status": "completed",
+      "run_manifest_sha256": "5230eab494a482ac9b5f342d8b338b253e3d24abe52eba381e4600db7ca7587f",
+      "report_sha256": "6b591d6bf3c6d8474828d11893d5390010e44e1996f1b57fc8e609aefe22ada6",
+      "checkpoint_sha256": "e1009bcaef0ad321d2863ccfcfe8ed0dea9caf55e3a74234b657d60b07069ab2"
+    },
+    "painn_dnatq_cpu": {
+      "status": "completed",
+      "run_manifest_sha256": "37dded080ed504774d55bf74ec86b1641af6ec9c75519f00459876504ed2e2de",
+      "report_sha256": "adce1507af29bb6368b9a29caadf0bde212fa9ddac706dd43cbabf2e56e8339b",
+      "checkpoint_sha256": "3cdd648be4230fefc816dddd5db2d045b3fc2893c6c1ad35247a60fe1d47937e"
+    },
+    "mace_pretrained_gpu": {
+      "status": "completed",
+      "slurm_job_id": "95779",
+      "elapsed": "00:00:29",
+      "run_manifest_sha256": "7a2f9811cdb9aeff9a254db7755cbd93429d2589af794e0ebbac0a77e02ff2a6",
+      "report_sha256": "d34465adf3480a8c8b79db740014048b0b66ed63d0368651a28fd4807427fad5",
+      "checkpoint_sha256": "6d6ccfa8a3903bd28fce101eef195240960bcecd4ec6b189f3821b951fae3eb1"
+    }
+  },
+  "infrastructure_preflight_failures": [
+    {
+      "slurm_job_id": "95686",
+      "exit_code": "127:0",
+      "reason": "The non-login batch shell did not define the module function.",
+      "python_started": false
+    },
+    {
+      "slurm_job_id": "95728",
+      "exit_code": "1:0",
+      "reason": "Strict nounset mode was enabled before /etc/profile initialized locale variables.",
+      "python_started": false
+    }
+  ],
+  "locked_test_accessed": false
+}

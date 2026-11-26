@@ -1,0 +1,19 @@
+{
+  "status": "launch_files_frozen_not_submitted",
+  "execution": "cheap_topology_20261020",
+  "design_sha256": "3fc06eef6bbaeb6a8cf7977b965a26fa97d1388841bfd7e42d0f6fe312b980ee",
+  "wrapper_sha256": {
+    "revision/vulcan_cheap_topology_prepare.sbatch": "f4d406b8caca3429f889bd60a916a383b9241c2950e2a6f03d3bf0fbb2f24a6a",
+    "revision/vulcan_cheap_topology_smoke.sbatch": "ad6a9512eb57e80160a722e631ba4c21032598795a2ea97c273f88771a6ec1c4",
+    "revision/vulcan_cheap_topology_training.sbatch": "55233c301d4f55ab76d419b4ddc5c887f941cdebbb6e1cab1c989b5f5c39ca68"
+  },
+  "local_tests_passed": 39,
+  "native_ready": false,
+  "submission_order": [
+    "prepare_and_reload_audit",
+    "two_optimizer_smokes",
+    "ten_training_tasks"
+  ],
+  "requirements": "Reconcile scheduler and receipts before each submission; verify wrapper hashes; independently retrieve and audit each preceding gate before submitting the next stage. No automatic chained submissions.",
+  "test_inference_authorized": false
+}

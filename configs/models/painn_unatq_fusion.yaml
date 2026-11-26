@@ -18,7 +18,7 @@ warmup_epochs: 5
 dropout: 0.1
 grad_clip: 5.0
 seed: 2737188456
-cache_dir: outputs/cache
+cache_dir: /scratch/ismael/tmqmg_es_data/v2/outputs/cache
 num_workers: 4
 resume: true
 use_ct: true
@@ -26,9 +26,9 @@ use_nto: true
 use_peak: true
 use_band: true
 loss_weights: {}
-development_table: outputs/phase1/development_cleaned.parquet
-development_split: outputs/phase1/splits/development.json
-data_fingerprint_file: outputs/phase1/data_fingerprint.json
+development_table: /scratch/ismael/tmqmg_es_data/v2/outputs/phase1/development_cleaned.parquet
+development_split: /scratch/ismael/tmqmg_es_data/v2/outputs/phase1/splits/development.json
+data_fingerprint_file: /scratch/ismael/tmqmg_es_data/v2/outputs/phase1/data_fingerprint.json
 confirmatory: false
 study_status: post_confirmatory_rerun
-out_dir: outputs/runs/painn_unatq_fusion_seed2737188456
+out_dir: /scratch/ismael/tmqmg_es_data/v2/outputs/runs/painn_unatq_fusion_seed2737188456

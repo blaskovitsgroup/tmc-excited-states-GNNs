@@ -1,0 +1,1727 @@
+{
+  "status": "frozen_before_training",
+  "created_utc": "2026-10-14T03:04:38.386011+00:00",
+  "study": "revision_r1_architecture",
+  "scope": "training_validation_only",
+  "test_inference_authorized": false,
+  "seeds": [
+    2737188456,
+    1409281222,
+    2696188251,
+    3663425383,
+    451851728
+  ],
+  "conditions": [
+    {
+      "condition": {
+        "name": "graph_baseline_mean",
+        "model": "graph_baseline",
+        "readout": "mean",
+        "hidden": 192,
+        "graph_layers": 3
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "graph_baseline",
+        "backbone": "painn",
+        "regime": "G",
+        "natqg_type": "baseline",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 3,
+        "cutoff": 5.0,
+        "hidden": 192,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/graph_baseline_mean_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "mean"
+      },
+      "capacity": {
+        "total_parameters": 957720,
+        "trainable_parameters": 957720,
+        "buffer_elements": 12,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 384,
+            "trainable": 384,
+            "buffer_elements": 0
+          },
+          "natqg": {
+            "parameters": 446026,
+            "trainable": 446026,
+            "buffer_elements": 12
+          },
+          "cond": {
+            "parameters": 164608,
+            "trainable": 164608,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          },
+          "natqg_readout": {
+            "parameters": 0,
+            "trainable": 0,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "graph_baseline_metal_attention",
+        "model": "graph_baseline",
+        "readout": "metal_attention",
+        "hidden": 192,
+        "graph_layers": 3
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "graph_baseline",
+        "backbone": "painn",
+        "regime": "G",
+        "natqg_type": "baseline",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 3,
+        "cutoff": 5.0,
+        "hidden": 192,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/graph_baseline_metal_attention_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "metal_attention"
+      },
+      "capacity": {
+        "total_parameters": 1167192,
+        "trainable_parameters": 1167192,
+        "buffer_elements": 12,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 384,
+            "trainable": 384,
+            "buffer_elements": 0
+          },
+          "natqg": {
+            "parameters": 446026,
+            "trainable": 446026,
+            "buffer_elements": 12
+          },
+          "cond": {
+            "parameters": 262912,
+            "trainable": 262912,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          },
+          "natqg_readout": {
+            "parameters": 111168,
+            "trainable": 111168,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "graph_unatq_mean",
+        "model": "graph_unatq",
+        "readout": "mean",
+        "hidden": 192,
+        "graph_layers": 3
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "graph_unatq",
+        "backbone": "painn",
+        "regime": "G",
+        "natqg_type": "u-NatQ",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 3,
+        "cutoff": 5.0,
+        "hidden": 192,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/graph_unatq_mean_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "mean"
+      },
+      "capacity": {
+        "total_parameters": 963928,
+        "trainable_parameters": 963928,
+        "buffer_elements": 76,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 384,
+            "trainable": 384,
+            "buffer_elements": 0
+          },
+          "natqg": {
+            "parameters": 452234,
+            "trainable": 452234,
+            "buffer_elements": 76
+          },
+          "cond": {
+            "parameters": 164608,
+            "trainable": 164608,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          },
+          "natqg_readout": {
+            "parameters": 0,
+            "trainable": 0,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "graph_unatq_metal_attention",
+        "model": "graph_unatq",
+        "readout": "metal_attention",
+        "hidden": 192,
+        "graph_layers": 3
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "graph_unatq",
+        "backbone": "painn",
+        "regime": "G",
+        "natqg_type": "u-NatQ",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 3,
+        "cutoff": 5.0,
+        "hidden": 192,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/graph_unatq_metal_attention_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "metal_attention"
+      },
+      "capacity": {
+        "total_parameters": 1173400,
+        "trainable_parameters": 1173400,
+        "buffer_elements": 76,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 384,
+            "trainable": 384,
+            "buffer_elements": 0
+          },
+          "natqg": {
+            "parameters": 452234,
+            "trainable": 452234,
+            "buffer_elements": 76
+          },
+          "cond": {
+            "parameters": 262912,
+            "trainable": 262912,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          },
+          "natqg_readout": {
+            "parameters": 111168,
+            "trainable": 111168,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "graph_dnatq_mean",
+        "model": "graph_dnatq",
+        "readout": "mean",
+        "hidden": 192,
+        "graph_layers": 3
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "graph_dnatq",
+        "backbone": "painn",
+        "regime": "G",
+        "natqg_type": "d-NatQ",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 3,
+        "cutoff": 5.0,
+        "hidden": 192,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/graph_dnatq_mean_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "mean"
+      },
+      "capacity": {
+        "total_parameters": 963928,
+        "trainable_parameters": 963928,
+        "buffer_elements": 76,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 384,
+            "trainable": 384,
+            "buffer_elements": 0
+          },
+          "natqg": {
+            "parameters": 452234,
+            "trainable": 452234,
+            "buffer_elements": 76
+          },
+          "cond": {
+            "parameters": 164608,
+            "trainable": 164608,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          },
+          "natqg_readout": {
+            "parameters": 0,
+            "trainable": 0,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "graph_dnatq_metal_attention",
+        "model": "graph_dnatq",
+        "readout": "metal_attention",
+        "hidden": 192,
+        "graph_layers": 3
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "graph_dnatq",
+        "backbone": "painn",
+        "regime": "G",
+        "natqg_type": "d-NatQ",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 3,
+        "cutoff": 5.0,
+        "hidden": 192,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/graph_dnatq_metal_attention_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "metal_attention"
+      },
+      "capacity": {
+        "total_parameters": 1173400,
+        "trainable_parameters": 1173400,
+        "buffer_elements": 76,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 384,
+            "trainable": 384,
+            "buffer_elements": 0
+          },
+          "natqg": {
+            "parameters": 452234,
+            "trainable": 452234,
+            "buffer_elements": 76
+          },
+          "cond": {
+            "parameters": 262912,
+            "trainable": 262912,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          },
+          "natqg_readout": {
+            "parameters": 111168,
+            "trainable": 111168,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "schnet_3d_mean",
+        "model": "schnet_3d",
+        "readout": "mean",
+        "hidden": 192,
+        "graph_layers": 3
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "schnet_3d",
+        "backbone": "schnet",
+        "regime": "A",
+        "natqg_type": "d-NatQ",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 3,
+        "cutoff": 5.0,
+        "hidden": 192,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/schnet_3d_mean_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "mean"
+      },
+      "capacity": {
+        "total_parameters": 1320974,
+        "trainable_parameters": 1320974,
+        "buffer_elements": 50,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 384,
+            "trainable": 384,
+            "buffer_elements": 0
+          },
+          "backbone": {
+            "parameters": 809280,
+            "trainable": 809280,
+            "buffer_elements": 50
+          },
+          "readout": {
+            "parameters": 0,
+            "trainable": 0,
+            "buffer_elements": 0
+          },
+          "cond": {
+            "parameters": 164608,
+            "trainable": 164608,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "painn_3d_mean",
+        "model": "painn_3d",
+        "readout": "mean",
+        "hidden": 192,
+        "graph_layers": 3
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "painn_3d",
+        "backbone": "painn",
+        "regime": "A",
+        "natqg_type": "d-NatQ",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 3,
+        "cutoff": 5.0,
+        "hidden": 192,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/painn_3d_mean_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "mean"
+      },
+      "capacity": {
+        "total_parameters": 2712974,
+        "trainable_parameters": 2712974,
+        "buffer_elements": 50,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 384,
+            "trainable": 384,
+            "buffer_elements": 0
+          },
+          "backbone": {
+            "parameters": 2201280,
+            "trainable": 2201280,
+            "buffer_elements": 50
+          },
+          "readout": {
+            "parameters": 0,
+            "trainable": 0,
+            "buffer_elements": 0
+          },
+          "cond": {
+            "parameters": 164608,
+            "trainable": 164608,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "graph_baseline_matched_capacity",
+        "model": "graph_baseline",
+        "readout": "metal_attention",
+        "hidden": 308,
+        "graph_layers": 5
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "graph_baseline",
+        "backbone": "painn",
+        "regime": "G",
+        "natqg_type": "baseline",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 5,
+        "cutoff": 5.0,
+        "hidden": 308,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/graph_baseline_matched_capacity_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "metal_attention"
+      },
+      "capacity": {
+        "total_parameters": 2920136,
+        "trainable_parameters": 2920136,
+        "buffer_elements": 12,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 616,
+            "trainable": 616,
+            "buffer_elements": 0
+          },
+          "natqg": {
+            "parameters": 1905606,
+            "trainable": 1905606,
+            "buffer_elements": 12
+          },
+          "cond": {
+            "parameters": 381696,
+            "trainable": 381696,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          },
+          "natqg_readout": {
+            "parameters": 285516,
+            "trainable": 285516,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "graph_unatq_matched_capacity",
+        "model": "graph_unatq",
+        "readout": "metal_attention",
+        "hidden": 308,
+        "graph_layers": 5
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "graph_unatq",
+        "backbone": "painn",
+        "regime": "G",
+        "natqg_type": "u-NatQ",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 5,
+        "cutoff": 5.0,
+        "hidden": 308,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/graph_unatq_matched_capacity_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "metal_attention"
+      },
+      "capacity": {
+        "total_parameters": 2930056,
+        "trainable_parameters": 2930056,
+        "buffer_elements": 76,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 616,
+            "trainable": 616,
+            "buffer_elements": 0
+          },
+          "natqg": {
+            "parameters": 1915526,
+            "trainable": 1915526,
+            "buffer_elements": 76
+          },
+          "cond": {
+            "parameters": 381696,
+            "trainable": 381696,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          },
+          "natqg_readout": {
+            "parameters": 285516,
+            "trainable": 285516,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "graph_dnatq_matched_capacity",
+        "model": "graph_dnatq",
+        "readout": "metal_attention",
+        "hidden": 308,
+        "graph_layers": 5
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "graph_dnatq",
+        "backbone": "painn",
+        "regime": "G",
+        "natqg_type": "d-NatQ",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 5,
+        "cutoff": 5.0,
+        "hidden": 308,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/graph_dnatq_matched_capacity_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "metal_attention"
+      },
+      "capacity": {
+        "total_parameters": 2930056,
+        "trainable_parameters": 2930056,
+        "buffer_elements": 76,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 616,
+            "trainable": 616,
+            "buffer_elements": 0
+          },
+          "natqg": {
+            "parameters": 1915526,
+            "trainable": 1915526,
+            "buffer_elements": 76
+          },
+          "cond": {
+            "parameters": 381696,
+            "trainable": 381696,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          },
+          "natqg_readout": {
+            "parameters": 285516,
+            "trainable": 285516,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "schnet_3d_matched_capacity",
+        "model": "schnet_3d",
+        "readout": "metal_attention",
+        "hidden": 301,
+        "graph_layers": 5
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "schnet_3d",
+        "backbone": "schnet",
+        "regime": "A",
+        "natqg_type": "d-NatQ",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 5,
+        "cutoff": 5.0,
+        "hidden": 301,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/schnet_3d_matched_capacity_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "metal_attention"
+      },
+      "capacity": {
+        "total_parameters": 2919433,
+        "trainable_parameters": 2919433,
+        "buffer_elements": 50,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 602,
+            "trainable": 602,
+            "buffer_elements": 0
+          },
+          "backbone": {
+            "parameters": 1924895,
+            "trainable": 1924895,
+            "buffer_elements": 50
+          },
+          "readout": {
+            "parameters": 272706,
+            "trainable": 272706,
+            "buffer_elements": 0
+          },
+          "cond": {
+            "parameters": 374528,
+            "trainable": 374528,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "painn_baseline_fusion_metal_attention",
+        "model": "painn_baseline_fusion",
+        "readout": "metal_attention",
+        "hidden": 192,
+        "graph_layers": 3
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "painn_baseline_fusion",
+        "backbone": "painn",
+        "regime": "C",
+        "natqg_type": "baseline",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 3,
+        "cutoff": 5.0,
+        "hidden": 192,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/painn_baseline_fusion_metal_attention_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "metal_attention"
+      },
+      "capacity": {
+        "total_parameters": 3627096,
+        "trainable_parameters": 3627096,
+        "buffer_elements": 62,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 384,
+            "trainable": 384,
+            "buffer_elements": 0
+          },
+          "natqg": {
+            "parameters": 446026,
+            "trainable": 446026,
+            "buffer_elements": 12
+          },
+          "backbone": {
+            "parameters": 2201280,
+            "trainable": 2201280,
+            "buffer_elements": 50
+          },
+          "readout": {
+            "parameters": 111168,
+            "trainable": 111168,
+            "buffer_elements": 0
+          },
+          "cond": {
+            "parameters": 410368,
+            "trainable": 410368,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          },
+          "natqg_readout": {
+            "parameters": 111168,
+            "trainable": 111168,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "painn_unatq_fusion_metal_attention",
+        "model": "painn_unatq_fusion",
+        "readout": "metal_attention",
+        "hidden": 192,
+        "graph_layers": 3
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "painn_unatq_fusion",
+        "backbone": "painn",
+        "regime": "C",
+        "natqg_type": "u-NatQ",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 3,
+        "cutoff": 5.0,
+        "hidden": 192,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/painn_unatq_fusion_metal_attention_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "metal_attention"
+      },
+      "capacity": {
+        "total_parameters": 3633304,
+        "trainable_parameters": 3633304,
+        "buffer_elements": 126,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 384,
+            "trainable": 384,
+            "buffer_elements": 0
+          },
+          "natqg": {
+            "parameters": 452234,
+            "trainable": 452234,
+            "buffer_elements": 76
+          },
+          "backbone": {
+            "parameters": 2201280,
+            "trainable": 2201280,
+            "buffer_elements": 50
+          },
+          "readout": {
+            "parameters": 111168,
+            "trainable": 111168,
+            "buffer_elements": 0
+          },
+          "cond": {
+            "parameters": 410368,
+            "trainable": 410368,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          },
+          "natqg_readout": {
+            "parameters": 111168,
+            "trainable": 111168,
+            "buffer_elements": 0
+          }
+        }
+      }
+    },
+    {
+      "condition": {
+        "name": "painn_dnatq_fusion_metal_attention",
+        "model": "painn_dnatq_fusion",
+        "readout": "metal_attention",
+        "hidden": 192,
+        "graph_layers": 3
+      },
+      "configuration_first_seed_relative_paths": {
+        "model_id": "painn_dnatq_fusion",
+        "backbone": "painn",
+        "regime": "C",
+        "natqg_type": "d-NatQ",
+        "natqg_root": "/scratch/ismael/tmqmg_es_data/natqg",
+        "natqg_layers": 3,
+        "cutoff": 5.0,
+        "hidden": 192,
+        "n_interactions": 5,
+        "cond_dim": 256,
+        "batch_size": 256,
+        "lr": 0.0002,
+        "backbone_lr": null,
+        "backbone_frozen_epochs": 0,
+        "weight_decay": 1e-05,
+        "epochs": 300,
+        "patience": 40,
+        "scheduler_patience": 10,
+        "min_delta": 0.0001,
+        "warmup_epochs": 5,
+        "dropout": 0.1,
+        "grad_clip": 5.0,
+        "seed": 2737188456,
+        "cache_dir": "revision/cache/architecture",
+        "num_workers": 4,
+        "resume": false,
+        "use_ct": true,
+        "use_nto": true,
+        "use_peak": true,
+        "use_band": true,
+        "loss_weights": {},
+        "checkpoint_selection": "energy_mae",
+        "checkpoint_energy_scale_eV": 0.15,
+        "checkpoint_logf_scale": 0.05,
+        "checkpoint_energy_fraction": 0.5,
+        "development_table": "outputs/phase1/development_cleaned.parquet",
+        "development_split": "outputs/phase1/splits/development.json",
+        "data_fingerprint_file": "outputs/phase1/data_fingerprint.json",
+        "confirmatory": false,
+        "study_status": "revision_r1_architecture",
+        "require_valid_checkpoint": false,
+        "subset": null,
+        "out_dir": "revision/results/architecture_training/painn_dnatq_fusion_metal_attention_seed2737188456",
+        "initial_checkpoint": null,
+        "initial_checkpoint_sha256": null,
+        "revision_readout": "metal_attention"
+      },
+      "capacity": {
+        "total_parameters": 3633304,
+        "trainable_parameters": 3633304,
+        "buffer_elements": 126,
+        "modules": {
+          "solvent_emb": {
+            "parameters": 384,
+            "trainable": 384,
+            "buffer_elements": 0
+          },
+          "natqg": {
+            "parameters": 452234,
+            "trainable": 452234,
+            "buffer_elements": 76
+          },
+          "backbone": {
+            "parameters": 2201280,
+            "trainable": 2201280,
+            "buffer_elements": 50
+          },
+          "readout": {
+            "parameters": 111168,
+            "trainable": 111168,
+            "buffer_elements": 0
+          },
+          "cond": {
+            "parameters": 410368,
+            "trainable": 410368,
+            "buffer_elements": 0
+          },
+          "state": {
+            "parameters": 147004,
+            "trainable": 147004,
+            "buffer_elements": 0
+          },
+          "band": {
+            "parameters": 33283,
+            "trainable": 33283,
+            "buffer_elements": 0
+          },
+          "peak": {
+            "parameters": 99849,
+            "trainable": 99849,
+            "buffer_elements": 0
+          },
+          "ct": {
+            "parameters": 33412,
+            "trainable": 33412,
+            "buffer_elements": 0
+          },
+          "nto": {
+            "parameters": 33154,
+            "trainable": 33154,
+            "buffer_elements": 0
+          },
+          "natqg_readout": {
+            "parameters": 111168,
+            "trainable": 111168,
+            "buffer_elements": 0
+          }
+        }
+      }
+    }
+  ],
+  "new_fits": 75,
+  "input_sha256": {
+    "outputs/phase1/data_fingerprint.json": "7855590e999b7c1d40fd0e35279beaeaf3d3ff1cab44c5e4ad6e03a41575c9eb",
+    "outputs/phase1/development_cleaned.parquet": "afce9d3cb538594c7e2f37d0c7a80ae085512f37cc5a71ae1493da4ef9dc1700",
+    "outputs/phase1/splits/development.json": "29de20a0b1325915920d7cff88f8005fd581dc9bc16d580665456de9370cb4ef",
+    "revision/protocol_test_eligibility.json": "0d9953572b7735a7df4cbedb10581b2e2b5d145e86f99cc624985688ce3965f4",
+    "revision/data/tmQM_2024/matched_geometries.csv": "92977533cea0a536fd5f687a7752280abf7c56df27354c8ad08bf8be4979c77b",
+    "manifests/final_ensemble_manifest.json": "409d5c34eedcd928bfe2ca099886719eaf7817b95d45b2e85cc648e05e1370cb",
+    "revision/results/original_model_capacity.json": "fcf3b043ebac235cd8ecc7b91c2477c63511d785c3cea9ff68a64265d03d9477"
+  },
+  "ids_sha256": {
+    "train": "166686fc7bb33985bd7c7d62a186d1b8b2d3a9401be9df7b022d07aa2d2a1d12",
+    "val": "6fd698b248046ab37cad698cded0dd701cd474d6347230401498db59547f744f"
+  },
+  "counts": {
+    "train": 59417,
+    "val": 7431
+  },
+  "targets": "All 30 energies and log(1+f) values in both environments; all original regional, band, visible-CT and visible-NTO labels with unchanged masks. CT/NTO are not state-resolved.",
+  "effective_loss_weights": {
+    "E": 1.0,
+    "f": 0.2,
+    "spectrum": 0.2,
+    "band": 0.2,
+    "peak": 0.2,
+    "ct": 0.1,
+    "nto": 0.1,
+    "consistency": 0.05
+  },
+  "training": "Original AdamW, batch 256, lr 0.0002, weight decay 0.00001, maximum 300 epochs, warmup 5, early-stopping patience 40/min_delta 0.0001, scheduler patience 10, gradient clipping 5.0. Same energy-only validation checkpoint rule; no new tuning.",
+  "validity": "Audit every completed fixed seed and every selected validation head. Selected energy predictions must be finite and in (0,15] eV. Preserve failures; no seed replacement or error-based exclusion. Freeze membership/calibration after all five seeds terminate; require at least four technically valid members before test evaluation.",
+  "anchors": "Reuse original five-seed checkpoints as documented anchors, with the verified historical configuration-hash mapping where needed. No retraining of unchanged anchors. No previous checkpoint initializes a new condition.",
+  "inputs": "Original DFT XYZ and original Connectivity/u-NatQ/d-NatQ features; new development-only caches. Attributed metal indices come from graph atomic numbers, not assumed XYZ order. Exclude root GML target_* fields from model inputs.",
+  "cache_gate": "Rebuild and independently audit all 66848 development records for each input type: XYZ hashes/composition/metal, NetworkX versus parser node and directed-edge features, IDs/charge, all labels/masks and cache tensors. No test IDs. Native optimizer/all-head smoke for every condition before training.",
+  "comparisons": [
+    "Common mean pooling across graph and coordinate models at original widths/depths; graph mean+sum versus mean isolates removal of size-dependent pooling together with its conditioning dimension.",
+    "Common mean+metal+attention pooling across graph and coordinate models at original widths/depths; not yet depth/capacity matched.",
+    "Five-layer common-attention models with total parameter counts nearest the original PaiNN 2922446 anchor. Widths chosen from parameter counts only, never validation/test scores; depth and capacity change together.",
+    "Hybrid graph mean+sum replaced by intensive metal-attention; coordinate branch retained. This changes readout information and parameter count, so it does not isolate sum pooling alone."
+  ],
+  "limitations": "Equal counts do not imply equal expressiveness, equal optimization difficulty or equal wall time. Same seeds do not imply identical random draws for layers of different shapes. Earlier benchmark exposure remains disclosed; new comparisons are revision experiments, not a fresh confirmatory benchmark.",
+  "source_sha256": {
+    "revision/architecture_controls.py": "95877c39e3f7ad88505dbeab1cac75a911dfb7dc6f53a4ecedb65f878596fef4",
+    "revision/readout_models.py": "98cbdfe734ee492093bbc94f8c11465f44dfdfedc25a158f9252c9a2ce52ddd9",
+    "tmqmg_es/train/trainer.py": "89b7f3cae302b5038bcf337e932c120ea8c8aedce7cdaf0eef62865649501a6d"
+  }
+}

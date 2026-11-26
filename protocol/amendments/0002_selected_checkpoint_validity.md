@@ -2,7 +2,7 @@
 
 Date: 2026-07-25
 
-Status when adopted: the locked test set had not been unlocked, loaded, or
+Status when adopted: the locked V2 test set had not been unlocked, loaded, or
 evaluated. This correction was prompted exclusively by validation-only failure
 records.
 

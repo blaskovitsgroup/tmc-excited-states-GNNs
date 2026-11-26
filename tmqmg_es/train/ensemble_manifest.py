@@ -63,9 +63,6 @@ def _load_valid_member(run_dir: Path, model_id: str, seed: int) -> dict:
         "validation_predictions": str(predictions),
         "validation_predictions_sha256": sha256_file(predictions),
         "config_sha256": report["config_sha256"],
-        "serialized_config_sha256": report.get(
-            "serialized_config_sha256", report["config_sha256"]
-        ),
         "data_fingerprint_sha256": report["data_fingerprint_sha256"],
     }
 

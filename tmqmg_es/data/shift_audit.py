@@ -1,4 +1,4 @@
-"""Recompute source shift labels for auditing; does not train on them."""
+"""Recompute source shift labels for auditing; revised does not train on them."""
 
 from __future__ import annotations
 
@@ -129,7 +129,7 @@ def audit_source_shifts(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         "issue_rows": len(issues),
         "training_use": "excluded",
         "reason": (
-            "derives solvent energy shifts from paired state predictions and "
+            "revised derives solvent energy shifts from paired state predictions and "
             "does not optimize source lambda_delta/f_delta labels"
         ),
     }

@@ -1,4 +1,4 @@
-"""Command-line entry points for the confirmatory tmQMg* workflow."""
+"""Command-line entry points for the confirmatory tmQMg* revised workflow."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def cmd_split(args) -> None:
     )
 
     if args.seed != SPLIT_SEED:
-        raise SystemExit(f"split seed is frozen at {SPLIT_SEED}")
+        raise SystemExit(f"revised split seed is frozen at {SPLIT_SEED}")
     out = Path(args.out)
     cleaned_path = out / "cleaned_tmQMg_star.parquet"
     cleaned = pd.read_parquet(cleaned_path).sort_values("id", kind="stable")
@@ -51,7 +51,7 @@ def cmd_split(args) -> None:
         "identity_groups_sha256": sha256_file(split_dir / "identity_groups.csv"),
         "split_audit_sha256": sha256_file(split_dir / "split_audit.json"),
         "protocol_sha256": sha256_file(C.PROTOCOL_PATH),
-        "preprocessing_version": "tmqmg-preprocess-1",
+        "preprocessing_version": "tmqmg-v2-preprocess-1",
     }
     fingerprint_path = out / "data_fingerprint.json"
     fingerprint_path.write_text(json.dumps(fingerprint, indent=2) + "\n")
@@ -182,18 +182,80 @@ def cmd_audit_selected_outputs(args) -> None:
     )
 
 
+def cmd_audit_followup_runs(args) -> None:
+    from .train.followup import audit_followup_runs
+
+    audit_followup_runs(Path(args.runs_root), Path(args.output))
 
 
+def cmd_audit_followup_outputs(args) -> None:
+    from .train.followup import audit_followup_selected_outputs
+
+    audit_followup_selected_outputs(
+        Path(args.runs_root),
+        Path(args.development_table),
+        Path(args.development_split),
+        Path(args.data_fingerprint),
+        Path(args.output),
+    )
 
 
+def cmd_freeze_followup(args) -> None:
+    from .train.followup import freeze_followup_ensemble
+
+    freeze_followup_ensemble(
+        Path(args.runs_root),
+        Path(args.run_audit),
+        Path(args.selected_output_audit),
+        Path(args.output),
+    )
 
 
+def cmd_authorize_followup_test(args) -> None:
+    from .train.followup import create_followup_evaluation_record
+
+    create_followup_evaluation_record(
+        Path(args.ensemble_manifest),
+        Path(args.data_fingerprint),
+        Path(args.locked_ids),
+        Path(args.output),
+    )
 
 
+def cmd_predict_followup_test(args) -> None:
+    from .train.followup import predict_followup_test
+
+    predict_followup_test(
+        Path(args.ensemble_manifest),
+        Path(args.authorization),
+        Path(args.data_fingerprint),
+        Path(args.locked_ids),
+        Path(args.cleaned_table),
+        Path(args.output_dir),
+    )
 
 
+def cmd_summarize_followup_test(args) -> None:
+    from .train.followup import summarize_followup_test
+
+    summarize_followup_test(
+        Path(args.prediction_dir),
+        Path(args.ensemble_manifest),
+        Path(args.authorization),
+        Path(args.output_dir),
+    )
 
 
+def cmd_audit_followup_release(args) -> None:
+    from .train.followup import audit_followup_release
+
+    audit_followup_release(
+        Path(args.prediction_dir),
+        Path(args.results_dir),
+        Path(args.ensemble_manifest),
+        Path(args.authorization),
+        Path(args.output),
+    )
 
 
 def cmd_all(args) -> None:
@@ -208,7 +270,7 @@ def main(argv: list[str] | None = None) -> None:
         "--out",
         type=Path,
         default=C.PHASE1_DIR,
-        help="data-audit and split artifact directory",
+        help="revised data-audit and split artifact directory",
     )
     commands = parser.add_subparsers(dest="command", required=True)
 
@@ -217,7 +279,7 @@ def main(argv: list[str] | None = None) -> None:
     ).set_defaults(func=cmd_audit)
 
     split = commands.add_parser(
-        "split", help="build the one frozen identity-grouped split"
+        "split", help="build the one frozen identity-grouped revised split"
     )
     split.add_argument("--seed", type=int, default=20260724)
     split.set_defaults(func=cmd_split)
@@ -232,7 +294,7 @@ def main(argv: list[str] | None = None) -> None:
     prepare.add_argument("--cache-dir", required=True)
     prepare.add_argument("--cutoff", type=float, default=5.0)
     prepare.add_argument("--natqg-type", default=None)
-    prepare.add_argument("--natqg-root", default="source_inputs/natqg")
+    prepare.add_argument("--natqg-root", default="/scratch/ismael/tmqmg_es_data/natqg")
     prepare.set_defaults(func=cmd_prepare)
 
     train = commands.add_parser(
@@ -306,7 +368,7 @@ def main(argv: list[str] | None = None) -> None:
         default="manifests/final_ensemble_manifest.json",
     )
     summarize.add_argument("--unlock", default="protocol/TEST_UNLOCKED.json")
-    summarize.add_argument("--output-dir", default="outputs/results")
+    summarize.add_argument("--output-dir", default="outputs/results_v2")
     summarize.set_defaults(func=cmd_locked_summarize)
 
     selected_outputs = commands.add_parser(
@@ -332,6 +394,78 @@ def main(argv: list[str] | None = None) -> None:
         default="outputs/development_audit/selected_checkpoint_outputs",
     )
     selected_outputs.set_defaults(func=cmd_audit_selected_outputs)
+
+    followup_runs = commands.add_parser(
+        "audit-followup-runs",
+        help="audit the five validation-only MACE-MP-0 stability runs",
+    )
+    followup_runs.add_argument("--runs-root", required=True)
+    followup_runs.add_argument("--output", required=True)
+    followup_runs.set_defaults(func=cmd_audit_followup_runs)
+
+    followup_outputs = commands.add_parser(
+        "audit-followup-outputs",
+        help="reproduce every output head for the follow-up validation ensemble",
+    )
+    followup_outputs.add_argument("--runs-root", required=True)
+    followup_outputs.add_argument("--development-table", required=True)
+    followup_outputs.add_argument("--development-split", required=True)
+    followup_outputs.add_argument("--data-fingerprint", required=True)
+    followup_outputs.add_argument("--output", required=True)
+    followup_outputs.set_defaults(func=cmd_audit_followup_outputs)
+
+    followup_freeze = commands.add_parser(
+        "freeze-followup",
+        help="freeze the validation-selected five-seed follow-up ensemble",
+    )
+    followup_freeze.add_argument("--runs-root", required=True)
+    followup_freeze.add_argument("--run-audit", required=True)
+    followup_freeze.add_argument("--selected-output-audit", required=True)
+    followup_freeze.add_argument("--output", required=True)
+    followup_freeze.set_defaults(func=cmd_freeze_followup)
+
+    followup_authorize = commands.add_parser(
+        "authorize-followup-test",
+        help="record authorization for one exploratory follow-up test evaluation",
+    )
+    followup_authorize.add_argument("--ensemble-manifest", required=True)
+    followup_authorize.add_argument("--data-fingerprint", required=True)
+    followup_authorize.add_argument("--locked-ids", required=True)
+    followup_authorize.add_argument("--output", required=True)
+    followup_authorize.set_defaults(func=cmd_authorize_followup_test)
+
+    followup_predict = commands.add_parser(
+        "predict-followup-test",
+        help="predict the test partition for the frozen exploratory follow-up",
+    )
+    followup_predict.add_argument("--ensemble-manifest", required=True)
+    followup_predict.add_argument("--authorization", required=True)
+    followup_predict.add_argument("--data-fingerprint", required=True)
+    followup_predict.add_argument("--locked-ids", required=True)
+    followup_predict.add_argument("--cleaned-table", required=True)
+    followup_predict.add_argument("--output-dir", required=True)
+    followup_predict.set_defaults(func=cmd_predict_followup_test)
+
+    followup_summary = commands.add_parser(
+        "summarize-followup-test",
+        help="compute descriptive post-confirmatory follow-up metrics",
+    )
+    followup_summary.add_argument("--prediction-dir", required=True)
+    followup_summary.add_argument("--ensemble-manifest", required=True)
+    followup_summary.add_argument("--authorization", required=True)
+    followup_summary.add_argument("--output-dir", required=True)
+    followup_summary.set_defaults(func=cmd_summarize_followup_test)
+
+    followup_release = commands.add_parser(
+        "audit-followup-release",
+        help="verify hashes and recompute the follow-up primary result",
+    )
+    followup_release.add_argument("--prediction-dir", required=True)
+    followup_release.add_argument("--results-dir", required=True)
+    followup_release.add_argument("--ensemble-manifest", required=True)
+    followup_release.add_argument("--authorization", required=True)
+    followup_release.add_argument("--output", required=True)
+    followup_release.set_defaults(func=cmd_audit_followup_release)
 
     all_steps = commands.add_parser("all", help="audit + frozen split + stats")
     all_steps.add_argument("--seed", type=int, default=20260724)

@@ -1,4 +1,4 @@
-"""Masked and normalized multitask objective."""
+"""Masked and normalized revised multitask objective."""
 
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ class MultiTaskLoss(torch.nn.Module):
         super().__init__()
         unknown = set(weights or {}) - set(DEFAULT_WEIGHTS)
         if unknown:
-            raise ValueError(f"unknown loss weights: {sorted(unknown)}")
+            raise ValueError(f"unknown revised loss weights: {sorted(unknown)}")
         self.w = {**DEFAULT_WEIGHTS, **(weights or {})}
         self.register_buffer("grid", torch.linspace(0.5, 8.0, n_grid))
         self.register_buffer(

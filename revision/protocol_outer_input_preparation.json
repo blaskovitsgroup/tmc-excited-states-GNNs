@@ -1,0 +1,24 @@
+{
+  "status": "frozen_ground_state_input_preparation_only",
+  "created_utc": "2026-10-19T22:36:34.354768+00:00",
+  "input_sha256": {
+    "revision/protocol_generalization_evaluation.json": "dedf2afdcaf38b76444fb0ae970de2740cd20e4329118682513c1c32e1795193",
+    "revision/protocol_test_eligibility.json": "0d9953572b7735a7df4cbedb10581b2e2b5d145e86f99cc624985688ce3965f4",
+    "revision/protocol_richer_descriptors.json": "427e4d55b0412d8bf865c93b5c74e9057f0147a4ea73af3cdf0904f2ad6986ce",
+    "revision/protocol_structural_features.json": "56dc444968adb641087e6fd31961e7f8ec934eb4c5276c2f5a2ceeb37d99a7e9",
+    "revision/data/tmQMg_properties_and_targets.csv": "3920c1c8f4ec81bc8e44b8d0256a7da1e36c8805c3c0adfd47e50c46e633f473",
+    "revision/results/structural_features_native_audit.json": "ed7b2eb13ebabd619f8ede699d5e35804194d279c494642962767a72c006171c",
+    "revision/results/structural_features_local_audit.json": "0c0402d9f3baef56aa737a3d8916e681ab3063a4f4c06a5cdaa65cf6e78e81eb",
+    "revision/data/structural_features/summary.json": "417e6b9b187cf4da7dd9416fd27699ecdc26d884d42d70fea755e8428c75b998",
+    "revision/data/structural_features/features.parquet": "e124365d04b511ae2f448e23ab527b8d3a914247c5c2a70cadf7fdf77a6cef62",
+    "revision/data/structural_features/preparation.csv": "4979320481327d8de4fe100697ea2dd8166b0d720a8ab77329b28d4ee31428ad"
+  },
+  "new_feature_rows": "7424 eligible original-test IDs; KADCOI excluded",
+  "reuse": "Existing audited development features; no refitting or recalculation of those rows",
+  "excited_state_target_access_authorized": false,
+  "test_or_held_domain_inference_authorized": false,
+  "source_staging_job": "1850601",
+  "parent_projection": "id, charge, smiles, metal_center, n_atoms and GROUND_SCALARS only",
+  "semantics": "Unchanged feature_schema/prepare_one/assemble_features/availability; preserve failures, NaNs and all IDs. New rows require native/local audit before use.",
+  "user_instruction": "Current human instruction to finish all necessary computations and evaluations; this preparation protocol is not final evaluation authorization."
+}

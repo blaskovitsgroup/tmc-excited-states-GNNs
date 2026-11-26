@@ -1,4 +1,4 @@
-"""One-time locked-test prediction and preregistered analysis."""
+"""One-time locked-test prediction and preregistered revised analysis."""
 
 from __future__ import annotations
 
@@ -29,9 +29,9 @@ from .trainer import TrainConfig, _validate_config, build_model, pick_device
 BOOTSTRAP_RESAMPLES = 20_000
 BOOTSTRAP_SEED = 20260724
 PRACTICAL_THRESHOLD_EV = 0.005
-PREREGISTERED_FAMILY_SIZE = 3
 CONFIRMATORY_COMPARISONS = (
     ("painn_dnatq_fusion", "painn_3d"),
+    ("mace_mp_exact_pretrained", "mace_mp_exact_random"),
     ("painn_dnatq_fusion", "xgboost_descriptors"),
 )
 
@@ -230,9 +230,7 @@ def _predict_xgboost(
     predictions = []
     for member in members:
         artifact = joblib.load(member["artifact"])
-        if artifact["config_sha256"] != member.get(
-            "serialized_config_sha256", member["config_sha256"]
-        ):
+        if artifact["config_sha256"] != member["config_sha256"]:
             raise RuntimeError("XGBoost artifact/config hash mismatch")
         if object_sha256(artifact["cfg"]) != artifact["config_sha256"]:
             raise RuntimeError("XGBoost serialized configuration hash mismatch")
@@ -293,9 +291,7 @@ def _predict_neural(
             member["artifact"], map_location=device, weights_only=False
         )
         cfg = TrainConfig(**checkpoint["cfg"])
-        if checkpoint["config_sha256"] != member.get(
-            "serialized_config_sha256", member["config_sha256"]
-        ):
+        if checkpoint["config_sha256"] != member["config_sha256"]:
             raise RuntimeError("checkpoint/config hash mismatch")
         if object_sha256(checkpoint["cfg"]) != checkpoint["config_sha256"]:
             raise RuntimeError("checkpoint serialized configuration hash mismatch")
@@ -705,9 +701,7 @@ def _analyze_confirmatory_comparisons(
         multiplicity_p.append(comparison["multiplicity_p_value"])
         comparisons.append(comparison)
 
-    # Retain the original multiplicity correction when exporting a model subset.
-    padded_p = multiplicity_p + [1.0] * (PREREGISTERED_FAMILY_SIZE - len(multiplicity_p))
-    for comparison, adjusted_p in zip(comparisons, _holm_adjust(padded_p)):
+    for comparison, adjusted_p in zip(comparisons, _holm_adjust(multiplicity_p)):
         comparison["holm_adjusted_p"] = adjusted_p
         if comparison["status"] == "not_tested":
             comparison["decision"] = "not_tested_ineligible_ensemble"
@@ -820,7 +814,7 @@ def summarize_locked_predictions(
         "minimum_improvement_eV": PRACTICAL_THRESHOLD_EV,
         "ci_must_exclude_zero": True,
         "holm_adjusted_alpha": 0.05,
-        "preregistered_family_size": PREREGISTERED_FAMILY_SIZE,
+        "preregistered_family_size": len(CONFIRMATORY_COMPARISONS),
         "ineligible_comparison_multiplicity_p_value": 1.0,
     }
     results = _json_safe(results)

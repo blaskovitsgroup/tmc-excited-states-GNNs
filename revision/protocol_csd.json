@@ -1,0 +1,21 @@
+{
+  "study": "referee1_unrelaxed_csd_geometry",
+  "date": "2026-10-13",
+  "scope": "validation_only_until_separate_test_authorization",
+  "source": "User-supplied CSD CIF exports, read-only",
+  "inventory_sha256": "b04d26d7ced766e25de5244387262863efe475e098806f19852fcfb2c8e700c8",
+  "extraction_sha256": "b2a58058f7d6d077c1b88a5424eeffa3ea335eb6b46b83afff34ce3f68b54f5c",
+  "models": ["schnet_3d", "painn_3d"],
+  "conditions": ["csd_unrelaxed"],
+  "seeds": [2737188456, 1409281222, 2696188251, 3663425383, 451851728],
+  "targets": "All 30 state energies and oscillator strengths, all three regional targets, conditional visible CT/NTO targets, and shifts in both original environments; original DFT-geometry TD-DFT labels unchanged",
+  "eligibility": "Inherited validation IDs with exactly one complete CIF bonded component matching the DFT elemental composition and one transition metal; explicit identity-image bond table; supplied hydrogens; no imputation, relaxation, alignment, or selection by prediction quality",
+  "ambiguities": "Multiple composition-matched components, nonidentity symmetry, absent files and overlapping sites excluded and counted before inference",
+  "paired_comparison": "Restrict existing DFT and xTB validation outputs to exactly the same ordered CSD-eligible IDs; do not compare different cohorts as geometry effects",
+  "formal_charge": "Inherited tmQMg charge. CSD ID and composition do not independently validate oxidation state or metal-ligand bonding",
+  "interpretation": "Recovery of the original DFT-geometry targets from CSD inputs, not TD-DFT properties computed at the crystal coordinates",
+  "calibration": "Use the original DFT-validation variance scale unchanged; do not recalibrate for each geometry condition",
+  "batch_size": 128,
+  "source_caveat": "CCDC-export coordinates may be normalized/curated; not necessarily original refinement coordinates",
+  "license": "No public redistribution of CSD-derived coordinates without checking the CSD license"
+}

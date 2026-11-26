@@ -70,3 +70,97 @@ def _synthetic_arrays(n_members: int, n_molecules: int, neural: bool) -> dict:
     return arrays
 
 
+def test_locked_summary_end_to_end_with_descriptive_only_model(tmp_path):
+    prediction_dir = tmp_path / "predictions"
+    output_dir = tmp_path / "results"
+    prediction_dir.mkdir()
+    molecule_ids = np.asarray(["A", "B", "C", "D"])
+    models = {}
+
+    for model_id in MODEL_IDS:
+        valid_seeds = list(FROZEN_SEEDS)
+        eligible = True
+        if model_id == "mace_mp_exact_pretrained":
+            valid_seeds = valid_seeds[:3]
+            eligible = False
+        members = [{"seed": seed, "status": "valid"} for seed in valid_seeds]
+        members.extend(
+            {"seed": seed, "status": "failed"}
+            for seed in FROZEN_SEEDS[len(valid_seeds) :]
+        )
+        models[model_id] = {
+            "members": members,
+            "confirmatory_eligible": eligible,
+            "validation_calibration": {"epistemic_variance_scale": 1.5},
+        }
+        arrays = _synthetic_arrays(
+            len(valid_seeds),
+            len(molecule_ids),
+            neural=model_id != "xgboost_descriptors",
+        )
+        prediction_path = prediction_dir / f"{model_id}.npz"
+        np.savez_compressed(
+            prediction_path,
+            molecule_ids=molecule_ids,
+            member_seeds=np.asarray(valid_seeds),
+            **arrays,
+        )
+        metadata = {
+            "model_id": model_id,
+            "ensemble_manifest_sha256": "",
+            "unlock_record_sha256": "",
+            "prediction_sha256": sha256_file(prediction_path),
+            "n_members": len(valid_seeds),
+            "member_seeds": valid_seeds,
+            "confirmatory_eligible": eligible,
+            "metrics_computed": False,
+        }
+        (prediction_dir / f"{model_id}.metadata.json").write_text(
+            json.dumps(metadata) + "\n"
+        )
+
+    ensemble_path = tmp_path / "ensemble.json"
+    ensemble = {"models": models, "content_sha256": "synthetic"}
+    ensemble_path.write_text(json.dumps(ensemble) + "\n")
+    ensemble_hash = sha256_file(ensemble_path)
+    unlock_path = tmp_path / "unlock.json"
+    unlock_path.write_text(
+        json.dumps({"ensemble_manifest_sha256": ensemble_hash}) + "\n"
+    )
+    unlock_hash = sha256_file(unlock_path)
+    for model_id in MODEL_IDS:
+        metadata_path = prediction_dir / f"{model_id}.metadata.json"
+        metadata = json.loads(metadata_path.read_text())
+        metadata["ensemble_manifest_sha256"] = ensemble_hash
+        metadata["unlock_record_sha256"] = unlock_hash
+        metadata_path.write_text(json.dumps(metadata) + "\n")
+
+    results = summarize_locked_predictions(
+        prediction_dir,
+        ensemble_path,
+        unlock_path,
+        output_dir,
+    )
+    assert (
+        results["models"]["painn_3d"]["uncertainty"]["validation_fitted_variance_scale"]
+        == 1.5
+    )
+    mace_comparison = results["confirmatory_comparisons"][1]
+    assert mace_comparison["decision"] == "not_tested_ineligible_ensemble"
+    serialized = (output_dir / "locked_test_results.json").read_text()
+    assert "NaN" not in serialized
+    assert "Infinity" not in serialized
+    assert (
+        json.loads(serialized)["models"]["painn_3d"]["secondary"]["solvents"][
+            "gasphase"
+        ]["nto"]["metal_fraction_mae"]
+        is None
+    )
+    assert (
+        np.asarray(
+            json.loads(serialized)["models"]["painn_3d"]["secondary"]["solvents"][
+                "gasphase"
+            ]["ct"]["confusion_matrix"]
+        ).sum()
+        == 1
+    )

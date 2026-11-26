@@ -1,4 +1,4 @@
-"""Hashing and runtime provenance used by every artifact."""
+"""Hashing and runtime provenance used by every revised artifact."""
 
 from __future__ import annotations
 
@@ -99,6 +99,8 @@ def runtime_manifest(repo: Path) -> dict:
                 "scipy",
                 "rdkit",
                 "torch-geometric",
+                "mace-torch",
+                "e3nn",
                 "xgboost",
                 "PyYAML",
             )
