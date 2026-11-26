@@ -253,7 +253,9 @@ those outputs as accepted valid-performance estimates.
 
 ## Installation checks
 
-With the local prediction assets installed, run `python3.11 predictor_webapp/run_painn.py --selftest`. To check the target and configuration code, run `.venv/bin/python -m pytest tests/test_targets.py tests/test_config.py`.
+To check target construction and model configuration, install the test dependencies with `python3.11 predictor_webapp/setup_painn.py --dev`, then run `.venv/bin/python -m pytest tests/test_targets.py tests/test_config.py`. On Windows, use `py -3.11` and `.venv\Scripts\python.exe`, respectively. One check reads the source dataset and skips when it is unavailable.
+
+With the local prediction assets installed, run `python3.11 predictor_webapp/run_painn.py --selftest` to exercise both PaiNN ensembles.
 
 ## Troubleshooting
 

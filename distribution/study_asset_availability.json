@@ -1,4 +1,5 @@
 {
+  "included_field_scope": "Whether the file was supplied in the reviewed study bundle. Checkout contents are listed by git ls-files.",
   "files": [
     {
       "path": "revision/protocol_generalization_ensemble_metal_Fe_painn_3d.json",

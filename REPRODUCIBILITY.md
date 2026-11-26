@@ -39,13 +39,14 @@ fingerprint bits, 1,024 ligand fingerprint bits, 104 ligand autocorrelations,
 used, is additional to that molecular-feature count. Hyperparameter and
 checkpoint selection use validation data, not test errors.
 
-Saved evaluation results and audit receipts are in `revision/results/`.
-The supplied prediction arrays can be traced to their run/protocol manifests;
-`provenance/execution_manifests/` retains source hashes. Current matched
-energy plotting and scoring sources are in
+The review bundle stores saved evaluation results and audit records under
+`revision/results/` and source hashes under `provenance/execution_manifests/`.
+Both directories are omitted from this code-only checkout. For example,
+`revision/build_audited_anchor_tables.py` reads the archived scores for six
+ensembles on the same 7,424 test complexes to export the expanded energy
+comparison. Running that script requires the corresponding archived records.
+The matched energy plotting and scoring code is in
 `revision/build/matched_all_models_20261030/` and its adjacent scorer file.
-These files are supplied for review and reproduction, not automatically
-executed during installation or web prediction.
 
 ## Cohorts
 
@@ -64,11 +65,12 @@ unavailable contrasts remain in the records rather than being replaced.
 
 ## External inputs and full-study reproduction
 
-`distribution/study_asset_availability.json` lists exactly which files from
-the verified selected-study inventory are supplied. It is not a list of
-files silently downloaded by the software. The full-study archive and MLIP
-supplement are separately preserved, with compact verification records in
-`provenance/`. Licensed CSD files and extracted CSD coordinates are excluded.
+`distribution/study_asset_availability.json` describes the selected files in
+the review bundle. An `included` value of `true` refers to that bundle.
+Use `git ls-files` to list the files distributed in this checkout. Contact the
+maintainers through the project repository about access to archived records.
+The full-study archive and MLIP supplement are preserved separately.
+Licensed CSD files and extracted CSD coordinates are excluded.
 Processed source tables, training coordinates, graph caches and many
 full-study model binaries are not supplied in this distribution.
 
