@@ -22,10 +22,14 @@ from tmqmg_es.provenance import object_sha256, sha256_file
 
 
 def verify_prediction(saved, ids, y, mask, family):
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if saved["molecule_ids"].tolist() != ids:
         raise ValueError("Validation row order mismatch")
     np.testing.assert_array_equal(saved["mask"], mask)
     if family in ("peak_logf", "peak_logwidth"):
+        # Compare the recomputed numbers with their reference values, allowing the stated numerical
+        # tolerance.
         np.testing.assert_allclose(saved["target"], y, rtol=1e-14, atol=1e-14, equal_nan=True)
     else:
         np.testing.assert_equal(saved["target"], y)
@@ -93,6 +97,8 @@ def validate_final_task(task, protocol, selection_hash, execution_hash, script_h
 
 def main(args):
     root = args.project_root.resolve()
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev":
         raise ValueError("Audit root must remain V3_After_Rev")
     protocol_path = root / "revision/protocol_descriptors.json"
@@ -104,6 +110,7 @@ def main(args):
             or selection["final_seeds"] != protocol["final_seeds"]):
         raise ValueError("Frozen selection guard failed")
     for relative in ("revision/protocol_descriptors.json", "revision/protocol_descriptor_selection.json"):
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(root / relative) != sha256_file(C.REPO_ROOT / relative):
             raise ValueError("Audit snapshot protocol differs from project")
     audit_manifest = C.REPO_ROOT / "source_manifest.json"

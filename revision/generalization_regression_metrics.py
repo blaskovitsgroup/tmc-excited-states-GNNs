@@ -64,6 +64,7 @@ def cohort_groups(root, plan, cohort):
     overlap_path = "revision/results/all_geometry_overlap_components.json"
     eligibility_path = "revision/protocol_test_eligibility.json"
     for relative in (identity_path, eligibility_path):
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(root / relative) != plan["input_sha256"][relative]:
             raise ValueError("Identity/geometry grouping evidence changed")
     eligibility = json.loads((root / eligibility_path).read_text())
@@ -71,6 +72,8 @@ def cohort_groups(root, plan, cohort):
             or sha256_file(root / overlap_path) != eligibility["audit_sha256"]):
         raise ValueError("Transitive geometry grouping evidence changed")
     ids = cohort["ids"]
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if len(ids) != cohort["n"] or len(ids) != len(set(ids)) or object_sha256(ids) != cohort["ids_sha256"]:
         raise ValueError("Cohort identity/order changed")
     identity = pd.read_csv(root / identity_path).set_index("id", verify_integrity=True, drop=False)

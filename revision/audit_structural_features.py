@@ -57,6 +57,8 @@ def reference_racs(vendor, z, adjacency, constants):
                 reference = functions[name](Adapter(), properties[:, prop], origin, 3, oct=False)
                 delta = np.max(np.abs(values[origin, prop] - reference))
                 maximum = max(maximum, float(delta))
+                # Compare the recomputed numbers with their reference values, allowing the stated
+                # numerical tolerance.
                 np.testing.assert_allclose(values[origin, prop], reference, atol=1e-9, rtol=1e-12)
     return maximum
 
@@ -65,6 +67,8 @@ def main(args):
     root = args.project_root.resolve()
     folder = revision_output(args.folder, root=root)
     out = revision_output(args.out, root=root)
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or out.exists():
         raise ValueError("Invalid audit root or existing output")
     summary = json.loads((folder / "summary.json").read_text())
@@ -77,6 +81,7 @@ def main(args):
     vendor = root / "revision/third_party/molSimplify"
     constants = atomic_constants(vendor, protocol)
     for filename, field in (("features.parquet", "features_sha256"), ("preparation.csv", "preparation_sha256")):
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(folder / filename) != summary[field]:
             raise ValueError("Prepared feature file changed")
     if summary["rdkit_version"] != rdBase.rdkitVersion and not args.allow_cross_runtime:
@@ -96,6 +101,8 @@ def main(args):
     parts = {part: split[part][:n] if n else split[part] for part in ("train", "val")}
     if frame.index.tolist() != parts["train"] + parts["val"]:
         raise ValueError("Features omit, reorder or add development IDs")
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if summary["partition_ids_sha256"] != {part: object_sha256(ids) for part, ids in parts.items()}:
         raise ValueError("Prepared partition checksum differs")
     source = dict(summary["source_paths_private"])

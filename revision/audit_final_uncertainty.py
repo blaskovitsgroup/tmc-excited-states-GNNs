@@ -20,6 +20,8 @@ def interval(error, std, report):
         if value is None:
             assert report[key] is None
         else:
+            # Compare the recomputed numbers with their reference values, allowing the stated
+            # numerical tolerance.
             np.testing.assert_allclose(report[key], value, rtol=1e-10, atol=1e-12)
 
 
@@ -29,12 +31,15 @@ def audit(root, directory):
     assert record["protocol_sha256"] == sha256_file(plan_path)
     plan = json.loads(plan_path.read_text())
     task = next(t for t in plan["tasks"] if t["task_id"] == record["task_id"])
+    # Verify the saved outputs against the run record before interpreting their values.
     for name, digest in record["output_sha256"].items():
         assert sha256_file(directory / name) == digest
     report = json.loads((directory / "metrics.json").read_text())["energy_uncertainty"]
     scale = task["energy_uncertainty_calibration"]["epistemic_variance_scale"]
     assert report["frozen_variance_scale"] == scale and scale > 0
     assert report["member_variance_ddof"] == 0 and not report["variance_floor_applied_at_evaluation"]
+    # Read the saved predictions for this calculation. The model need not be trained again to check
+    # its scores.
     with np.load(directory / "predictions.npz", allow_pickle=False) as data:
         members, y = data["energy_prediction"], data["energy_target"]
         mask = data["energy_mask"]
@@ -69,6 +74,8 @@ def audit(root, directory):
                 else:
                     assert row["spearman_error_spread"] is None
                 order = sorted(range(len(err)), key=lambda i: (spread[i], ids[keep][i]))
+                # Walk the inputs together. Strict pairing catches different lengths instead of
+                # silently dropping trailing entries.
                 for expected, indices in zip(row["equal_count_spread_bins"], np.array_split(order, 10), strict=True):
                     assert expected["n"] == len(indices)
                     if len(indices):

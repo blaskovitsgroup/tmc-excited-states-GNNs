@@ -15,6 +15,8 @@ from tmqmg_es.provenance import sha256_file, object_sha256
 
 def checked_ids(eligibility, split):
     ids = eligibility['eligible_test_ids']
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if len(ids) != 7424 or len(set(ids)) != 7424 or 'KADCOI' in ids:
         raise ValueError('Eligible original-test cohort changed')
     if set(ids) & set(split['train'] + split['val']):

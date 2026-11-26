@@ -16,6 +16,8 @@ def probabilities(values, support, n, width, classes):
     values, support = np.asarray(values), np.asarray(support)
     if values.shape != (n, 2, width, classes) or support.shape != (2, width) or support.dtype != bool:
         raise ValueError("Probability/support axes changed")
+    # Reuse the same values across the requested dimensions so they line up with the entries being
+    # compared.
     checked = np.broadcast_to(support[None, ..., None], values.shape)
     if (not np.isfinite(values[checked]).all() or (values[checked] < 0).any()
             or (values[checked] > 1).any()):
@@ -81,6 +83,7 @@ def raw_f(values, mask):
         raise ValueError("Invalid supported log oscillator strength")
     result = np.full(values.shape, np.nan)
     with np.errstate(over="ignore"):
+        # Undo the log(1 + x) transform before working in the original units.
         result[mask] = np.expm1(values[mask])
     if not np.isfinite(result[mask]).all():
         raise ValueError("Oscillator-strength transform overflow; no clipping")
@@ -97,6 +100,8 @@ def solvent_shift_metrics(target, mask, prediction, support):
     scored = scored_mask(target, mask, support)
     if target.shape[-1] != 30 or prediction.shape != target.shape or not np.isfinite(prediction[scored]).all():
         raise ValueError("Invalid state-index solvent-shift inputs")
+    # A measured shift needs a reference in both solvents. Keep that same molecule and state on both
+    # sides of the subtraction.
     reference = mask[:, 0] & mask[:, 1]
     valid = scored[:, 0] & scored[:, 1]
     actual = target[:, 1].astype(float) - target[:, 0].astype(float)
@@ -110,6 +115,8 @@ def solvent_shift_metrics(target, mask, prediction, support):
 def energy_uncertainty(target, mask, members, support, ids, variance_scale):
     members = np.asarray(members, dtype=np.float64)
     eligible = scored_mask(target, mask, support)
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if (np.shape(target) != (len(ids), 2, 30) or members.shape != (5, len(ids), 2, 30)
             or len(set(ids)) != len(ids) or any(not isinstance(i, str) or not i for i in ids)
             or not np.isfinite(members[:, eligible]).all() or not np.isfinite(variance_scale) or variance_scale <= 0):

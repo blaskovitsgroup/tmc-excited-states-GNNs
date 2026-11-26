@@ -34,6 +34,7 @@ def inputs(root, task):
     if task["study"] != "learning_1.0":
         table, split, _, preparation = load_inner(root, task["study"])
         relative = f"revision/data/generalization/{task['study']}/{tier}.parquet"
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(root / relative) != preparation["files_sha256"][relative]:
             raise ValueError("Inner descriptor feature hash changed")
         features = pd.read_parquet(root / relative)
@@ -107,6 +108,8 @@ def main():
     parser.add_argument("--task", type=int, required=True, help="Index within the24 descriptor tasks")
     args = parser.parse_args()
     root = args.project_root.resolve()
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or sha256_file(root / PLAN) != PLAN_SHA or sha256_file(C.REPO_ROOT / PLAN) != PLAN_SHA:
         raise ValueError("Changed project or frozen plan")
     source = C.REPO_ROOT / "source_manifest.json"
@@ -114,6 +117,7 @@ def main():
         raise ValueError("Native smoke requires a clean frozen execution")
     verify_snapshot(root, C.REPO_ROOT.name, sha256_file(source))
     plan = json.loads((root / PLAN).read_text())
+    # Verify that the inputs are the same files used to define this calculation.
     for path, digest in plan["input_sha256"].items():
         if sha256_file(root / path) != digest:
             raise ValueError("Changed plan metadata: " + path)

@@ -25,6 +25,8 @@ TRAIN_SOURCE = "771a6231befbf24919a4af20869cf7d280944aea9b0dfdaba6086004eb75d1da
 
 
 def context(root, study, condition):
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or sha256_file(root / PROTOCOL) != PROTOCOL_HASH:
         raise ValueError("Isolated V3 and frozen protocol required")
     protocol, _, _ = load_protocol(root)
@@ -123,6 +125,8 @@ def main(args):
 
     def bind(path):
         path = path.resolve()
+        # Check where the resolved path points before using it. A relative path can still lead
+        # outside the expected directory.
         if not path.is_relative_to(root):
             raise ValueError("Evidence outside V3")
         digest = sha256_file(path)

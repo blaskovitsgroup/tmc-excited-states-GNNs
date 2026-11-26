@@ -67,6 +67,8 @@ def check_records(report, run, checkpoint, initialization, expected, fingerprint
 def check_inner_arrays(arrays, table, split):
     ids = split["val"]
     _validate_prediction_arrays(arrays, "painn_3d", 1, len(ids))
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if arrays["molecule_ids"].tolist() != ids:
         raise ValueError("Inner validation IDs changed")
     rows = {}
@@ -82,6 +84,8 @@ def check_inner_arrays(arrays, table, split):
             expected = y.astype(np.float32)
         if family == "peak_logwidth":
             epsilon = 8 * np.finfo(np.float32).eps
+            # Compare the recomputed numbers with their reference values, allowing the stated
+            # numerical tolerance.
             np.testing.assert_allclose(observed, expected, rtol=epsilon, atol=epsilon, equal_nan=True)
         else:
             np.testing.assert_equal(observed, expected)
@@ -90,6 +94,8 @@ def check_inner_arrays(arrays, table, split):
         elif family == "ct":
             observed_mask = arrays["ct_mask"][..., None].astype(bool)
         elif family == "nto":
+            # Reuse the same values across the requested dimensions so they line up with the entries
+            # being compared.
             observed_mask = np.broadcast_to(arrays["nto_mask"][..., None], y.shape).astype(bool) & np.isfinite(observed)
         elif family == "band":
             observed_mask = np.ones_like(mask)
@@ -143,6 +149,7 @@ def audit_run(root, study, condition, seed):
     for item in files:
         if item["path"].startswith("tmqmg_es/") or item["path"] in (
                 "revision/generalization_neural.py", "revision/readout_models.py"):
+            # Compare the file contents with the recorded fingerprint before relying on this input.
             if sha256_file(C.REPO_ROOT / item["path"]) != item["sha256"]:
                 raise ValueError("Audit model implementation differs from training")
     expected = asdict(make_config(REMOTE_ROOT, study, condition, seed, protocol))
@@ -173,6 +180,8 @@ def audit_run(root, study, condition, seed):
         raise ValueError("Trained model capacity changed")
     if any(torch.is_floating_point(v) and not torch.isfinite(v).all() for v in checkpoint["model"].values()):
         raise ValueError("Nonfinite model weights/buffers")
+    # Read the saved predictions for this calculation. The model need not be trained again to check
+    # its scores.
     with np.load(out / "validation_energy_predictions.npz", allow_pickle=False) as values:
         metrics, saved = check_saved_predictions(values, table, split["val"], report)
     record = {"status": "passed_saved_energy_logf_audit", "scope": "inner_validation_only", "study": study,

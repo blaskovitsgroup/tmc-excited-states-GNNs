@@ -14,6 +14,8 @@ from tmqmg_es.train.losses import DEFAULT_WEIGHTS
 from tmqmg_es.train.trainer import FROZEN_SEEDS, MODEL_SPECS, TrainConfig, _validate_config, build_model
 
 
+# Enumerate the readout and capacity controls. These are explicit alternatives the experiment will
+# fit and compare.
 def conditions():
     rows = []
     # Compare two ways of pooling atom features at the same graph width and depth.
@@ -31,7 +33,10 @@ def conditions():
     return rows
 
 
+# Translate one allowed condition into the trainer's settings, including its hidden width, graph
+# layers, input cache and output directory.
 def make_config(root, condition, seed):
+    # Require a model and seed that belong to the planned comparison.
     if condition not in conditions() or seed not in FROZEN_SEEDS:
         raise ValueError("Unspecified architecture condition/seed")
     model = condition["model"]
@@ -49,6 +54,8 @@ def make_config(root, condition, seed):
     return cfg
 
 
+# Load the frozen specification and check that its settings and files still agree with the code used
+# to launch the run.
 def load_protocol(root):
     path = root / "revision/protocol_architecture.json"
     protocol = json.loads(path.read_text())
@@ -56,6 +63,7 @@ def load_protocol(root):
             or protocol["seeds"] != list(FROZEN_SEEDS)
             or [r["condition"] for r in protocol["conditions"]] != conditions()):
         raise ValueError("Invalid architecture protocol")
+    # Verify that the inputs are the same files used to define this calculation.
     for relative, expected in protocol["input_sha256"].items():
         if sha256_file(root / relative) != expected:
             raise ValueError(f"Changed architecture input: {relative}")
@@ -67,6 +75,7 @@ def load_protocol(root):
             raise ValueError("Training configuration differs from frozen architecture protocol")
     snapshot = C.REPO_ROOT / "source_manifest.json"
     if snapshot.exists():
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(path) != sha256_file(C.REPO_ROOT / "revision/protocol_architecture.json"):
             raise ValueError("Execution snapshot protocol mismatch")
         for item in json.loads(snapshot.read_text())["files"]:
@@ -75,6 +84,8 @@ def load_protocol(root):
     return protocol
 
 
+# Build the protocol by walking through each condition, recording its training configuration and the
+# evidence used for the comparison.
 def freeze(root):
     out = root / "revision/protocol_architecture.json"
     if root.name != "V3_After_Rev" or out.exists():
@@ -93,6 +104,8 @@ def freeze(root):
              "outputs/phase1/splits/development.json", "revision/protocol_test_eligibility.json",
              "revision/data/tmQM_2024/matched_geometries.csv", "manifests/final_ensemble_manifest.json",
              "revision/results/original_model_capacity.json"]
+    # Record the validity rules and source fingerprints alongside the designs. These tell later
+    # stages what counts as an acceptable completed fit.
     record = {"status": "frozen_before_training", "created_utc": datetime.now(timezone.utc).isoformat(),
               "study": "revision_r1_architecture", "scope": "training_validation_only", "test_inference_authorized": False,
               "seeds": list(FROZEN_SEEDS), "conditions": records, "new_fits": len(records) * len(FROZEN_SEEDS),

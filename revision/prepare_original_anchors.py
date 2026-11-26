@@ -53,6 +53,8 @@ def prepare(root):
     table, split = load_development(root)
     counts = {k: len(split[k]) for k in ("train", "val")}
     ids_hash = {k: object_sha256(split[k]) for k in ("train", "val")}
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if counts != {"train": 59417, "val": 7431} or ids_hash != energy["ids_sha256"]:
         raise ValueError("Original development split changed")
     if counts != architecture["counts"] or ids_hash != architecture["ids_sha256"]:

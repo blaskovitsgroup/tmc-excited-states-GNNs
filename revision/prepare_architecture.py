@@ -67,6 +67,7 @@ def audit_gml(path, kind, graph, molecule_id, charge):
 
 
 def audit_geometry(graph, path, expected_hash, row):
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(path) != expected_hash:
         raise ValueError("DFT XYZ differs from frozen geometry match")
     lines = path.read_text().strip().splitlines()
@@ -109,6 +110,7 @@ def audit_targets(graph, targets, index):
         elif family.startswith("peak_"):
             np.testing.assert_array_equal(graph.peak_mask.numpy()[0] & np.isfinite(observed), mask[index])
         if family == "peak_logwidth":
+            # Work with log(1 + x), which maps a zero to zero and compresses large values.
             observed = np.log1p(np.maximum(observed, 0))
             np.testing.assert_allclose(observed, expected, atol=8*np.finfo(np.float32).eps,
                                        rtol=8*np.finfo(np.float32).eps, equal_nan=True)
@@ -168,6 +170,8 @@ def main(args):
                                      (cache, cache.with_suffix(".metadata.json"), cache.with_suffix(".ids.json"))},
               "source_manifest_sha256": sha256_file(C.REPO_ROOT / "source_manifest.json"),
               "slurm_job_id": os.environ.get("SLURM_JOB_ID"), "script_sha256": sha256_file(Path(__file__))}
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if not args.smoke and (counts != protocol["counts"] or report["ids_sha256"] != protocol["ids_sha256"]):
         raise ValueError("Complete architecture cache differs from frozen partitions")
     out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")

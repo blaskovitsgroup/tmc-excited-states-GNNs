@@ -53,6 +53,8 @@ def main():
             bind(folder/'local_independent_audit.json')
             run=ROOT/f'revision/results/cheap_topology_training/{condition}_seed{seed}'
             for name,digest in native['artifact_sha256'].items(): assert bind(run/name)==digest
+            # Read the saved predictions for this calculation. The model need not be trained again to
+            # check its scores.
             with np.load(folder/'predictions.npz',allow_pickle=False) as raw:
                 arrays={k:raw[k].copy() for k in raw.files}
             members.append(dict(seed=seed,arrays=arrays))
@@ -65,6 +67,8 @@ def main():
         e=arrays['energy_prediction']; mean=sum(e)/5
         variance=sum((member-mean)**2 for member in e)/5
         independent_scale=float(((mean-target)[mask]**2/np.maximum(variance[mask],1e-8)).mean())
+        # Compare the recomputed numbers with their reference values, allowing the stated numerical
+        # tolerance.
         np.testing.assert_allclose(independent_scale,calibration['epistemic_variance_scale'],rtol=1e-12,atol=1e-12)
         for key in PREDICTION_HEADS:
             np.testing.assert_allclose(aggregate[key][0],sum(m['arrays'][key][0].astype(np.float64) for m in members)/5,rtol=1e-12,atol=1e-12)

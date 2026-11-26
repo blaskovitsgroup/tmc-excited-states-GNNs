@@ -15,6 +15,7 @@ FAMILIES = ['peak_energy', 'peak_logf', 'peak_logwidth']
 def extract(metrics, solvent):
     index = SOLVENTS.index(solvent)
     reports = {}
+    # Collect peak metrics for one solvent at a time so each region uses the reference count for that solvent.
     for family in FAMILIES:
         report = metrics['continuous'][family]
         if (report['reference_counts'] != COUNTS or report['scored_counts'] != COUNTS
@@ -42,6 +43,7 @@ def build(root):
     source = checked_read(root, evidence_path, receipt['sha256'][evidence_path])
     hashes = {p: sha(root / p) for p in (receipt_path, evidence_path)}
     rows = []
+    # Use the same extraction for every model shown in the paper table.
     for task, label in LABELS.items():
         path = f'revision/results/generalization_evaluation/task_{task:03d}/metrics.json'
         metrics = checked_read(root, path, source['input_sha256'][path])

@@ -22,6 +22,8 @@ from tmqmg_es.provenance import object_sha256, runtime_manifest, sha256_file
 LOGLOSS_EPSILON = 1e-15
 
 
+# Put predicted class probabilities into a fixed column order. A class missing from training still
+# needs a defined position in the evaluation arrays.
 def expanded_probabilities(raw, classes, nclasses):
     raw = np.asarray(raw)
     classes = np.asarray(classes, dtype=int)
@@ -37,6 +39,8 @@ def expanded_probabilities(raw, classes, nclasses):
     return result
 
 
+# Compute classification loss with the aligned probabilities. Separate postprocessing converts raw
+# outputs to the allowed range for each target.
 def fixed_class_logloss(raw, matrix, classes, nclasses):
     probabilities = expanded_probabilities(raw, classes, nclasses)
     labels = matrix.get_label().astype(int)
@@ -52,6 +56,7 @@ def postprocess(raw, family):
     return raw.copy()
 
 
+# Check that the available labels belong to the permitted classes before attempting a fit.
 def check_labels(y, mask, nclasses):
     if y.ndim != 1 or mask.shape != y.shape or mask.dtype != bool or not np.isfinite(y[mask]).all():
         raise ValueError("Invalid target/mask")
@@ -59,6 +64,8 @@ def check_labels(y, mask, nclasses):
         raise ValueError("Unknown fixed class label")
 
 
+# Prepare one target's training and validation features and masks. Both sets must use the same input
+# columns.
 def fit_output(xt, yt, mt, xv, yv, mv, family, setting, seed, threads, path):
     """Fit one shared-solvent output; outer targets are not an argument."""
     nclasses = 4 if family == "ct" else 2 if family == "band" else 0
@@ -77,6 +84,8 @@ def fit_output(xt, yt, mt, xv, yv, mv, family, setting, seed, threads, path):
     early_stopping = params["early_stopping_rounds"] if mv.any() else None
     params.update(early_stopping_rounds=early_stopping, random_state=seed,
                   n_jobs=threads, tree_method="hist")
+    # Count usable examples before fitting. An unavailable target or a single observed class needs an
+    # explicit fallback and a record of what happened.
     classes = np.unique(yt[mt]).astype(int) if nclasses else None
     record = {"n_train": int(mt.sum()), "n_validation": int(mv.sum()),
               "train_class_counts": np.bincount(yt[mt].astype(int), minlength=nclasses).tolist() if nclasses else None,
@@ -108,6 +117,8 @@ def fit_output(xt, yt, mt, xv, yv, mv, family, setting, seed, threads, path):
         if len(classes) > 2:
             native["num_class"] = len(classes)
         validation = [(xgb.DMatrix(xv[mv], label=yv[mv], nthread=threads), "validation_0")] if mv.any() else []
+        # Fit and save the classification model or regression model as appropriate. Early stopping
+        # depends on having usable validation labels.
         history = {}
         model = xgb.train(native, xgb.DMatrix(xt[mt], label=labels, nthread=threads),
                           num_boost_round=rounds, evals=validation, evals_result=history,
@@ -135,6 +146,8 @@ def fit_output(xt, yt, mt, xv, yv, mv, family, setting, seed, threads, path):
         record.update(best_iteration=int(model.best_iteration) if early_stopping else params["n_estimators"] - 1,
                       fitted_rounds=booster.num_boosted_rounds(), fitted_trees=len(booster.get_dump()),
                       evaluation_history=model.evals_result() if mv.any() else {})
+        # Convert predictions to the target's representation and retain the fit information needed to
+        # reproduce them.
         record["selected_rounds"] = record["best_iteration"] + 1
         model.save_model(model_path)
         record["model_file"] = model_path.name
@@ -148,6 +161,8 @@ def fit_output(xt, yt, mt, xv, yv, mv, family, setting, seed, threads, path):
     return processed, record
 
 
+# Reconstruct predictions from a saved fit. Handle constant or unavailable outputs separately from
+# estimators stored on disk.
 def replay_output(folder, record, features, check_hash=True):
     path = folder / record["model_file"]
     if path.parent != folder or (check_hash and sha256_file(path) != record["model_sha256"]):
@@ -173,11 +188,15 @@ def replay_output(folder, record, features, check_hash=True):
     return expanded_probabilities(raw, record["observed_classes"], nclasses) if nclasses else raw
 
 
+# Score only outputs for which the training data provided support. Classification uses class-based
+# scores while numerical targets use absolute error.
 def supported_score(y, mask, prediction, family, available):
     classification = family in ("ct", "band")
     expected = (*y.shape, 4 if family == "ct" else 2) if classification else y.shape
     if prediction.shape != expected or available.shape != (y.shape[-1],) or available.dtype != bool:
         raise ValueError("Prediction/support shape mismatch")
+    # Reuse the same values across the requested dimensions so they line up with the entries being
+    # compared.
     supported = np.broadcast_to(available, y.shape)
     finite = np.isfinite(prediction).all(-1) if classification else np.isfinite(prediction)
     missing = np.isnan(prediction).all(-1) if classification else np.isnan(prediction)
@@ -204,6 +223,8 @@ def supported_score(y, mask, prediction, family, available):
             "available_outputs": available.tolist(), "no_validation_selection_possible": score is None}
 
 
+# Fit the outputs belonging to one target family, preserving which rows have valid answers in each
+# solvent.
 def fit_family(table, split, features, family, setting, seed, threads, folder):
     if folder.exists():
         raise RuntimeError("Refusing to overwrite descriptor family")
@@ -222,6 +243,8 @@ def fit_family(table, split, features, family, setting, seed, threads, folder):
                                    folder / f"output_{k + 1}_shared")
         prediction[:, :, k] = value.reshape((len(xv), 2, nclasses) if nclasses else (len(xv), 2))
         record["output"] = k + 1
+        # Save the validation arrays, score and molecule identities together so the later search can
+        # compare candidates on the correct examples.
         records.append(record)
     available = np.array([r["available"] for r in records], dtype=bool)
     np.savez_compressed(folder / "validation_predictions.npz", molecule_ids=np.array(split["val"]),
@@ -236,6 +259,8 @@ def fit_family(table, split, features, family, setting, seed, threads, folder):
     return report
 
 
+# Use a small trial fit to check the inner table, descriptor dimensions and task setup before
+# spending the full training budget.
 def smoke(root, study, tier, threads):
     protocol, _, _ = load_protocol(root)
     table, split, fingerprint, _ = load_inner(root, study)
@@ -257,6 +282,8 @@ def smoke(root, study, tier, threads):
         raise RuntimeError("Refusing to overwrite smoke evidence")
     out.mkdir(parents=True)
     start = time.monotonic()
+    # Run the trial families and preserve a completion or failure record. The command-line options
+    # identify the study and descriptor tier being checked.
     task = {"status": "running", "smoke": True, "study": study, "tier": tier, "scope": "inner_only",
             "test_data_used": False, "held_domain_targets_used": False, "protocol_sha256": PROTOCOL_HASH,
             "execution_path": str(C.REPO_ROOT), "source_manifest_sha256": sha256_file(source),

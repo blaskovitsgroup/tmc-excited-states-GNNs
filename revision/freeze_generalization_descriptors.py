@@ -46,6 +46,8 @@ def main(args):
 
     def bind(path, expected=None):
         path = path.resolve()
+        # Check where the resolved path points before using it. A relative path can still lead
+        # outside the expected directory.
         if not path.is_relative_to(root):
             raise ValueError("Selection evidence outside project")
         digest = sha256_file(path)

@@ -16,6 +16,8 @@ from tmqmg_es.train import trainer
 from tmqmg_es.train.losses import MultiTaskLoss
 
 
+# Turn a permitted graph condition and seed into a training configuration with its own cache and run
+# directory.
 def configuration(root, protocol, condition, seed):
     if condition not in protocol["conditions"] or seed not in protocol["seeds"]:
         raise ValueError("Unspecified topology condition or seed")
@@ -33,6 +35,8 @@ def configuration(root, protocol, condition, seed):
 
 
 @contextmanager
+# Supply a replacement dataset loader that returns the audited graph examples. Check the requested
+# split before it can use those examples.
 def cached_factory(datasets, protocol):
     original = trainer.make_datasets
 
@@ -49,18 +53,21 @@ def cached_factory(datasets, protocol):
 
     # Use the matched graphs in the shared trainer. Restore its normal loader when the fit ends.
     trainer.make_datasets = factory
+    # Restore the trainer's ordinary dataset loader when the temporary replacement ends.
     try:
         yield
     finally:
         trainer.make_datasets = original
 
 
+# Verify the source and prescribed study configuration before reading any prepared graph files.
 def main(args):
     root = args.project_root.resolve()
     if root.name != "V3_After_Rev":
         raise ValueError("Wrong root")
     snapshot = C.REPO_ROOT / "source_manifest.json"
     for item in json.loads(snapshot.read_text())["files"]:
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(C.REPO_ROOT / item["path"]) != item["sha256"]:
             raise ValueError("Execution source changed")
     protocol_path = root / "revision/protocol_cheap_topology_design.json"
@@ -71,6 +78,8 @@ def main(args):
     cfg = configuration(root, protocol, args.condition, args.seed)
     cache = Path(cfg.cache_dir)
     prep_path, replay_path = cache / "preparation.json", cache / "reload_audit.json"
+    # Match the cache preparation and independent replay records to their fingerprints before
+    # deserializing the datasets.
     prep, replay = (json.loads(p.read_text()) for p in (prep_path, replay_path))
     # Check the preparation and replay records before using these cached graphs.
     if (prep["status"] != "passed_full_matched_dataset_preparation"
@@ -91,6 +100,7 @@ def main(args):
     datasets = torch.load(cache / f"{args.condition}.pt", map_location="cpu", weights_only=False)
     gate = {"protocol_sha256": protocol_hash, "replay_sha256": sha256_file(replay_path),
             "source_sha256": sha256_file(snapshot)}
+    # For a full fit, first require successful short training trials for the prescribed conditions.
     smoke_dir = root / "revision/results/cheap_topology_optimizer_smoke"
     if not args.smoke:
         capacities = []
@@ -104,6 +114,8 @@ def main(args):
                     or not receipt["weights_discarded"]):
                 raise ValueError("Both native optimizer smokes must pass")
             capacities.append(receipt["capacity"])
+        # Record that this run starts from scratch and invoke the shared trainer using the verified
+        # datasets.
         if capacities[0] != capacities[1]:
             raise ValueError("Matched conditions have different model capacities")
         out = Path(cfg.out_dir)
@@ -122,6 +134,8 @@ def main(args):
         raise ValueError("Native smoke requires fixed first seed and CUDA")
     out = smoke_dir / f"{args.condition}.json"
     if out.exists():
+        # For a trial run, build the model and optimizer, run a batch through forward and backward
+        # passes, and check that the model can update.
         raise RuntimeError("Optimizer smoke output exists")
     trainer.set_reproducible_seed(cfg.seed)
     model = trainer.build_model(cfg).cuda().train()
@@ -133,20 +147,28 @@ def main(args):
     losses = []
     # Check optimizer updates on a small slice of training molecules.
     for batch in DataLoader(datasets["train"][:512], batch_size=256, shuffle=False):
+        # Clear gradients left by the previous batch so that this update uses only the current batch.
         optimizer.zero_grad(set_to_none=True)
         batch = batch.cuda()
         loss, _ = loss_fn(model(batch), batch)
         if not torch.isfinite(loss):
             raise ValueError("Nonfinite smoke loss")
+        # Differentiate the batch loss with respect to the trainable weights. The optimizer uses
+        # these gradients for the next update.
         loss.backward()
         if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in model.parameters()):
             raise ValueError("Nonfinite smoke gradients")
+        # Limit the size of the combined gradient before the optimizer step so a single batch cannot
+        # produce an arbitrarily large gradient.
         torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
         optimizer.step()
         losses.append(float(loss.detach()))
+    # Evaluate the trial outputs and write the evidence that the later full training job will check.
     model.eval()
     # Check the prediction values and shapes on one validation batch.
     batch = next(iter(DataLoader(datasets["val"][:32], batch_size=32))).cuda()
+    # Produce predictions with gradient tracking switched off. This pass reads the fitted weights
+    # without updating them.
     with torch.no_grad():
         outputs = model(batch)
     if any(not torch.isfinite(v).all() for heads in outputs.values() for v in heads.values()):

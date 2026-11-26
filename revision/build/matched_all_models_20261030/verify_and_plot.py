@@ -6,6 +6,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 r=Path(__file__).resolve().parents[3];o=Path(__file__).parent;a=r/'manuscript/RSC_DD/descriptor_comparison_20261030';d=json.loads((o/'scores.json').read_text());ids=d['eligible_ids'];rows=d['models']
+# Read the saved predictions for this calculation. The model need not be trained again to check its
+# scores.
 anchor=np.load(r/'revision/results/generalization_evaluation/task_065/predictions.npz');ix={str(v):i for i,v in enumerate(anchor['molecule_ids'])};target=anchor['energy_target'][[ix[v] for v in ids]]
 # Independent accumulation: average each member's predictions in a loop and
 # sum per-molecule errors, rather than reuse the primary scorer's reduction.

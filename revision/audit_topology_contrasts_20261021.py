@@ -20,6 +20,8 @@ def main():
     anchor=root/'revision/results/generalization_evaluation/task_066'
     old=json.loads((anchor/'run.json').read_text())
     assert sha256_file(anchor/'predictions.npz')==old['output_sha256']['predictions.npz']
+    # Read the saved predictions for this calculation. The model need not be trained again to check
+    # its scores.
     with np.load(anchor/'predictions.npz',allow_pickle=False) as raw:
         lookup={m:i for i,m in enumerate(raw['molecule_ids'].tolist())}; ix=[lookup[m] for m in ids]
         targets={f:raw[f+'_target'][ix] for f in ('energy','peak_energy')}
@@ -44,9 +46,13 @@ def main():
                 row=result['metrics'][condition]['uncertainty']['solvents'][solvent][name]
                 assert row['n']==len(e)
                 corr=spearmanr(v,e).statistic
+                # Compare the recomputed numbers with their reference values, allowing the stated
+                # numerical tolerance.
                 np.testing.assert_allclose(row['spearman_error_spread'],corr,atol=1e-10)
                 names=np.asarray(ids)[keep]
                 order=sorted(range(len(e)),key=lambda i:(v[i],names[i]))
+                # Walk the inputs together. Strict pairing catches different lengths instead of
+                # silently dropping trailing entries.
                 for block,positions in zip(row['equal_count_spread_bins'],np.array_split(order,10),strict=True):
                     assert block['n']==len(positions)
                     np.testing.assert_allclose(block['mae_eV'],e[positions].mean(),atol=1e-12)

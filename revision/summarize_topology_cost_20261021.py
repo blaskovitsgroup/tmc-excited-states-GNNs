@@ -6,11 +6,13 @@ from tmqmg_es.provenance import sha256_file
 
 
 def timing(history, selected):
+    # A gap in epoch numbering would leave some training time unaccounted for.
     if [r['epoch'] for r in history] != list(range(len(history))):
         raise ValueError('Nonconsecutive epoch history')
     seconds = [r['seconds'] for r in history]
     if not seconds or not all(math.isfinite(x) and x > 0 for x in seconds):
         raise ValueError('Invalid timing')
+    # The selected epoch marks the checkpoint used for prediction. Later epochs still contribute to the full cost of training.
     if selected not in range(len(history)):
         raise ValueError('Selected epoch absent')
     return dict(epochs=len(seconds), selected_epoch=selected,

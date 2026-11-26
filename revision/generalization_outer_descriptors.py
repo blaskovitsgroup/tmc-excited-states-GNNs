@@ -45,6 +45,7 @@ def load_outer_descriptors(root, task_id, authorization_file, execution_source_s
     auth = json.loads(scoped_file(root, authorization_file).read_text())
     ready = json.loads(scoped_file(root, auth["readiness_file"]).read_text())
     path = scoped_file(root, manifest_file)
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if ready["evidence_sha256"].get(manifest_file) != sha256_file(path):
         raise ValueError("Feature manifest absent from approved readiness")
     manifest = json.loads(path.read_text())
@@ -62,6 +63,8 @@ def load_outer_descriptors(root, task_id, authorization_file, execution_source_s
             raise ValueError("Unbound required feature evidence")
     for key in ("native_audit", "local_audit"):
         audit = json.loads(scoped_file(root, manifest[key]).read_text())
+        # Check the requested molecule IDs against the recorded IDs before using positions to match
+        # the rows.
         if (audit["status"] != "passed" or audit["ids_sha256"] != manifest["ids_sha256"]
                 or audit["features_sha256"] != files[manifest["features"]]
                 or audit["availability_sha256"] != files[manifest["availability"]]):

@@ -61,6 +61,7 @@ def main(args):
         raise ValueError("MLIP coordinate audit did not pass")
     if not audit["forces_recomputed"]:
         raise ValueError("MLIP audit did not independently recompute forces")
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if audit["protocol_sha256"] != sha256_file(paths["protocol"]):
         raise ValueError("Audit used a different protocol")
     records, tables, _ = collect(folder)

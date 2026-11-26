@@ -22,6 +22,7 @@ from tmqmg_es.provenance import object_sha256, sha256_file
 
 def state_energy_mae(arrays):
     """Per-molecule, per-solvent mean absolute error over the 30 states."""
+    # Average the ensemble predictions first. Scoring each member separately would answer how well a typical model performs.
     prediction = arrays["energy_prediction"].astype(float).mean(0)
     target = arrays["energy_target"].astype(float)
     return np.abs(prediction - target).mean(-1)
@@ -35,6 +36,7 @@ def main(args):
     if eligibility["test_targets_read"] or eligibility["prediction_errors_used_for_selection"]:
         raise ValueError("Invalid MLIP eligibility scope")
     identities = pd.read_csv(C.REPO_ROOT / "outputs/phase1/splits/identity_groups.csv").set_index("id", verify_integrity=True)
+    # Keep a separate list of molecules for each comparison so competing geometry sources are scored on the same cases.
     cohorts = {"paired_five_source": ("paired_856", eligibility["paired_uff_cohort_ids"]),
                "mlip_extended": ("extended_csd_eligible", eligibility["eligible_validation_ids"])}
     report = {

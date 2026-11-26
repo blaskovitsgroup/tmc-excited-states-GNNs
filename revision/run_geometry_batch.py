@@ -44,13 +44,19 @@ def audit_smoke():
         assert all(r["dtype_safe_readout_cpu_bitwise_equal"] for r in precision[model])
         assert max(max(r["maximum_double_precision_differences"].values()) for r in precision[model]) < 1e-9
         report["models"][model] = {}
+        # Read the saved predictions for this calculation. The model need not be trained again to
+        # check its scores.
         with np.load(root / f"{model}_dft/predictions.npz") as reference:
             for condition in ("rigid", "permuted"):
                 differences = {}
                 with np.load(root / f"{model}_{condition}/predictions.npz") as control:
+                    # Check the order as well as the identities. Equal lengths alone would allow a
+                    # prediction to be scored against the wrong molecule.
                     np.testing.assert_array_equal(reference["molecule_ids"], control["molecule_ids"])
                     for key in PREDICTION_HEADS:
                         atol = 1e-5 if key == "energy_prediction" else 1e-4
+                        # Compare the recomputed numbers with their reference values, allowing the
+                        # stated numerical tolerance.
                         np.testing.assert_allclose(reference[key], control[key], atol=atol, rtol=1e-5)
                         differences[key] = float(np.max(np.abs(reference[key] - control[key])))
                     np.testing.assert_array_equal(reference["ct_probability"].argmax(-1), control["ct_probability"].argmax(-1))

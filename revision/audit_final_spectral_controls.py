@@ -38,10 +38,13 @@ def audit(root, directory):
     plan = json.loads(plan_path.read_text())
     task = next(t for t in plan["tasks"] if t["task_id"] == run["task_id"])
     fitted = load_constants(root, task)
+    # Verify the saved outputs against the run record before interpreting their values.
     for name, digest in run["output_sha256"].items():
         assert sha256_file(directory / name) == digest
     report = json.loads((directory / "metrics.json").read_text())["baselines"]["spectra"]
     assert report["grid_eV"] == [.5, 8.] and report["grid_points"] == 256 and report["sigma_eV"] == .2
+    # Read the saved predictions for this calculation. The model need not be trained again to check
+    # its scores.
     with np.load(directory / "predictions.npz", allow_pickle=False) as data:
         energy, logf = data["energy_target"], data["logf_target"]
         ep, lp = data["energy_prediction"].mean(0), data["logf_prediction"].mean(0)
@@ -57,6 +60,7 @@ def audit(root, directory):
             if not valid.any():
                 assert not block["curves"]
                 continue
+            # Undo the log(1 + x) transform before working in the original units.
             e, f = energy[valid, s], np.expm1(logf[valid, s])
             predicted_e, predicted_f = ep[valid, s], np.expm1(lp[valid, s])
             constants = fitted["spectra"][solvent]
@@ -73,6 +77,8 @@ def audit(root, directory):
             assert curves.keys() == block["curves"].keys()
             for name, curve in curves.items():
                 cosine, iae = scores(curve, truth)
+                # Compare the recomputed numbers with their reference values, allowing the stated
+                # numerical tolerance.
                 np.testing.assert_allclose(block["curves"][name]["cosine"], cosine.mean(), rtol=1e-10, atol=1e-12)
                 np.testing.assert_allclose(block["curves"][name]["iae"], iae.mean(), rtol=1e-10, atol=1e-12)
     with (directory / "local_spectral_control_audit.json").open("x") as handle:

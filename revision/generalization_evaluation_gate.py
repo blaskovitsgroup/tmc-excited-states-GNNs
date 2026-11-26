@@ -10,6 +10,8 @@ from tmqmg_es.provenance import object_sha256, sha256_file
 
 def scoped_file(root, relative):
     path = (root / relative).resolve()
+    # Check where the resolved path points before using it. A relative path can still lead outside
+    # the expected directory.
     if Path(relative).is_absolute() or not path.is_relative_to(root / "revision") or not path.is_file():
         raise ValueError("Evaluation control file must exist inside this revision")
     return path
@@ -18,6 +20,8 @@ def scoped_file(root, relative):
 def require_authorization(root, task_id, authorization_file, execution_source_sha256):
     """Only consume human approval; never create, infer, or broaden approval."""
     root = root.resolve()
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev":
         raise ValueError("Wrong project root")
     plan_path, eligibility_path = root / PLAN, root / ELIGIBILITY
@@ -48,6 +52,7 @@ def require_authorization(root, task_id, authorization_file, execution_source_sh
             or len(allowed) != len(set(allowed)) or task_id not in allowed):
         raise ValueError("Task not explicitly authorized")
     proof_path = scoped_file(root, auth["human_message_file"])
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(proof_path) != auth["human_message_sha256"]:
         raise ValueError("Approval evidence changed")
     proof = json.loads(proof_path.read_text())
@@ -77,6 +82,8 @@ def require_authorization(root, task_id, authorization_file, execution_source_sh
             raise ValueError("Frozen plan input changed")
     task = tasks[task_id]
     cohort = plan["cohorts"][task["cohort"]]
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if len(cohort["ids"]) != cohort["n"] or object_sha256(cohort["ids"]) != cohort["ids_sha256"]:
         raise ValueError("Cohort IDs changed")
     if cohort["kind"] == "original_test":

@@ -6,6 +6,8 @@ import pandas as pd
 from revision.audit_stda_case import digest
 
 
+# Require a complete matrix of 30 ranked states per molecule. Subtract reference from prediction and
+# summarize absolute, squared and signed errors.
 def scores(prediction,target):
     prediction=np.asarray(prediction,dtype=float); target=np.asarray(target,dtype=float)
     if prediction.shape!=target.shape or prediction.ndim!=2 or prediction.shape[1]!=30:
@@ -20,6 +22,8 @@ def scores(prediction,target):
         per_state_mae=abs(residual).mean(0).tolist(),per_molecule_mae=abs(residual).mean(1).tolist())
 
 
+# Collect file fingerprints as evidence is loaded. A changed source would change the meaning of the
+# comparison.
 def main():
     root=Path(__file__).resolve().parents[1]; hashes={}
     def bind(path,expected=None):
@@ -32,6 +36,8 @@ def main():
     protocol=read(root/'revision/protocol_stda_subset_20261020.json')
     closeout=read(root/'revision/results/computational_audit_closeout_20261021.json')
     assert closeout['status']=='completed_topology_member_and_stda_raw_audits'
+    # Verify the cohort definition and align reference rows by molecule ID before reading the
+    # calculated transitions.
     assert closeout['fixed_stda_denominator']==60
     for name,h in closeout['input_sha256'].items(): bind(root/name,h)
     split=read(root/'outputs/phase1/splits/development.json',protocol['input_sha256']['outputs/phase1/splits/development.json'])
@@ -43,6 +49,8 @@ def main():
     table=pd.read_parquet(table_path).set_index('id',verify_integrity=True).loc[ids]
     target_E=table[[f'E_{i}_gasphase_eV' for i in range(1,31)]].to_numpy(float)
     target_logf=table[[f'logf_{i}_gasphase' for i in range(1,31)]].to_numpy(float)
+    # Recover the first 30 states from each checked case, including the separately documented parsing
+    # recovery, and collect calculation times.
     energies=[]; strengths=[]; runtime=[]; inventories=[]
     for index,molecule in enumerate(ids):
         folder=root/f'revision/results/stda_validation_20261020/case_{index:03d}_{molecule}'
@@ -62,6 +70,7 @@ def main():
         inventories.append(dict(id=molecule,metal=protocol['records'][index]['metal'],n_states=len(states),
                                 first_energy_eV=float(states[0,1]),seconds=runtime[-1],original_status=receipt['status']))
     E=np.asarray(energies); f=np.asarray(strengths)
+    # Align PaiNN member predictions to those same 60 molecules and average across the members.
     plan=read(root/'revision/protocol_generalization_evaluation.json')
     task=next(t for t in plan['tasks'] if t['task_id']==65)
     bind(root/task['manifest'],task['manifest_sha256'])
@@ -72,9 +81,13 @@ def main():
         with np.load(path,allow_pickle=False) as arrays:
             val_ids=arrays['molecule_ids'].tolist(); assert len(val_ids)==len(set(val_ids)) and set(val_ids)==set(split['val'])
             positions=[val_ids.index(m) for m in ids]
+            # Compare the recomputed numbers with their reference values, allowing the stated
+            # numerical tolerance.
             np.testing.assert_allclose(arrays['gasphase_target'][positions],target_E,rtol=1e-6,atol=1e-6)
             predictions.append(arrays['gasphase_prediction'][positions].astype(float))
     painn=np.mean(predictions,axis=0)
+    # Score energies and oscillator strengths and record the state-index convention, cohort and
+    # sources used for the comparison.
     result=dict(status='state_energy_intensity_comparison_pending_independent_audit',ids=ids,
         inventories=inventories,fixed_denominator=60,all30_molecules=60,
         stda_energy=scores(E,target_E),stda_log1pf=scores(np.log1p(f),target_logf),

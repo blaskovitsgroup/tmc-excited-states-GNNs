@@ -58,6 +58,8 @@ def majority(y, nclasses):
 
 
 def regression(y, mask, prediction):
+    # Reuse the same values across the requested dimensions so they line up with the entries being
+    # compared.
     p = np.broadcast_to(prediction, y.shape)
     valid = mask & np.isfinite(p)
     if not np.isfinite(y[mask]).all():
@@ -108,6 +110,7 @@ def targets(table, families):
     logf, mask = result["logf"]
     if not mask.all() or np.any(logf < 0):
         raise ValueError("Complete finite30-state logf labels required")
+    # Undo the log(1 + x) transform before working in the original units.
     result["raw_f"] = (np.expm1(logf), mask.copy())
     return result
 
@@ -207,6 +210,8 @@ def evaluate(validation, fitted):
 
 def context(root):
     protocol_path = root / PROTOCOL
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or sha256_file(protocol_path) != sha256_file(C.REPO_ROOT / PROTOCOL):
         raise ValueError("Wrong project or protocol differs from frozen source")
     protocol = json.loads(protocol_path.read_text())
@@ -217,12 +222,14 @@ def context(root):
             or protocol["spectrum"]["grid_points"] != len(GRID)
             or protocol["spectrum"]["sigma_eV"] != SIGMA):
         raise ValueError("Baseline scope/grid differs from frozen definition")
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(root / AMENDMENT) != sha256_file(C.REPO_ROOT / AMENDMENT):
         raise ValueError("Missing-label amendment differs from frozen source")
     amendment = json.loads((root / AMENDMENT).read_text())
     if (amendment["parent_protocol_sha256"] != sha256_file(protocol_path)
             or amendment["test_inference_authorized"] or amendment["held_domain_inference_authorized"]):
         raise ValueError("Wrong missing-label amendment/scope")
+    # Verify that the inputs are the same files used to define this calculation.
     for name, digest in protocol["input_sha256"].items():
         if sha256_file(root / name) != digest:
             raise ValueError("Changed development input: " + name)

@@ -26,6 +26,7 @@ def replay(history, config, corrected):
     if not history or [r["epoch"] for r in history] != list(range(len(history))):
         raise ValueError("Missing, repeated, or noncontiguous history epochs")
     best, epoch, stale = math.inf, -1, 0
+    # Walk through validation scores in training order to reconstruct which epoch the checkpoint rule would retain.
     for i, row in enumerate(history):
         score = row["val_joint_molecule_mae_eV"]
         if not math.isfinite(score):
@@ -52,6 +53,7 @@ def audit(root):
     manifest_path = root / "manifests/final_ensemble_manifest.json"
     manifest = json.loads(manifest_path.read_text())
     sources = {}
+    # Read both historical trainer versions to establish the selection rule in use at each commit.
     for label, commit in (("corrected", "1870031"), ("older", "9dea6c9")):
         source = subprocess.check_output(
             ["git", "show", f"{commit}:tmqmg_es/train/trainer.py"], cwd=root

@@ -11,6 +11,7 @@ def parse_states(text, log):
     if lines.count('DATXY') != 1 or lines[1] not in ('UV', 'VELO'):
         raise ValueError('Unknown spectral output layout')
     rows = []
+    # Read the numerical state records that follow the DATXY marker.
     for line in lines[lines.index('DATXY') + 1:]:
         fields = line.split()
         if len(fields) != 6:
@@ -31,6 +32,7 @@ def parse_states(text, log):
         raise ValueError('Incomplete root inventory')
     table = log.rsplit('state    eV', 1)[-1]
     printed = {}
+    # Parse the independently printed state table so the extracted numerical records can be checked against the log.
     for line in table.splitlines():
         fields = line.split()
         if len(fields) >= 5 and fields[0].isdigit():

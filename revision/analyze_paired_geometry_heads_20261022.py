@@ -41,6 +41,8 @@ def digest(path):
 def load(path, selected_ids):
     with np.load(path, allow_pickle=False) as archive:
         ids = archive["molecule_ids"].tolist()
+        # Check the requested molecule IDs against the recorded IDs before using positions to match
+        # the rows.
         if len(ids) != len(set(ids)) or not set(selected_ids).issubset(ids):
             raise ValueError(f"Missing or duplicate IDs: {path}")
         index = {value: i for i, value in enumerate(ids)}

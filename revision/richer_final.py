@@ -28,12 +28,15 @@ def task_map(protocol):
 
 
 def check_gate(root):
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or C.REPO_ROOT.resolve() != root / "revision/executions" / EXECUTION:
         raise ValueError("Use the isolated frozen richer final execution")
     source_hash = check_execution(root)
     if git_is_dirty(C.REPO_ROOT):
         raise ValueError("Final execution must be clean")
     selection_path = root / SELECTION
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(selection_path) != sha256_file(C.REPO_ROOT / SELECTION):
         raise ValueError("Project selection differs from final snapshot")
     protocol = load_protocol(root)

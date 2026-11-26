@@ -27,6 +27,7 @@ def audit(root, study, tensors):
     ids = split["train"] + split["val"]
     inputs = root / "revision/data/generalization" / study
     readiness = root / "revision/results/architecture_training_readiness.json"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(readiness) != READINESS_HASH:
         raise ValueError("Parent architecture readiness changed")
     ready = json.loads(readiness.read_text())
@@ -56,6 +57,8 @@ def audit(root, study, tensors):
         if any(r.get(k) != v for k, v in expected.items()) or not r.get("slurm_job_id"):
             raise ValueError("Native inner-cache receipt does not match the frozen study")
         cache_files = {root / relative: digest for relative, digest in r["cache_files_sha256"].items()}
+        # Check where the resolved path points before using it. A relative path can still lead
+        # outside the expected directory.
         if len(cache_files) != 3 or any(not p.resolve().is_relative_to((root / "revision/cache/generalization" / study / "processed").resolve()) for p in cache_files):
             raise ValueError("Inner cache points outside its own physical storage")
         if tensors:
@@ -69,6 +72,8 @@ def audit(root, study, tensors):
                 raise ValueError("Physical cache IDs/fingerprint differ")
             data = InMemoryDataset()
             data.load(cache_path)
+            # Check the requested molecule IDs against the recorded IDs before using positions to
+            # match the rows.
             if len(data) != len(ids) or data._data.mol_id != ids or data._data.z.numel() != int(table.n_atoms.sum()):
                 raise ValueError("Retrieved storage retains excluded molecules/atoms")
             for i, mid in enumerate(ids):

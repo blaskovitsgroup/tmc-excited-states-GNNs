@@ -17,6 +17,8 @@ from tmqmg_es.provenance import object_sha256, sha256_file
 DESIGN_SEED = 20261014
 
 
+# Build a connectivity graph from identity and geometry links. Every molecule in a connected
+# component gets a common group label.
 def merged_groups(identity, links):
     graph = nx.Graph()
     graph.add_nodes_from(identity["id"])
@@ -31,15 +33,21 @@ def merged_groups(identity, links):
     return {m: min(component) for component in nx.connected_components(graph) for m in component}
 
 
+# Start with the original development pool and identify every group touched by the selected holdout.
+# Separate exact holdouts from excluded companions.
 def domain_split(split, groups, selected):
     pool = set(split["train"]) | set(split["val"])
     if not selected or not selected <= pool:
         raise ValueError("Domain must be a nonempty subset of original development IDs")
+    # Find the groups associated with the held-out molecules.
     held_groups = {groups[m] for m in selected}
     excluded = {m for m in pool if groups[m] in held_groups} - selected
+    # Remove those groups from both training and validation.
     result = {p: [m for m in split[p] if groups[m] not in held_groups] for p in ("train", "val")}
     result.update(held_out_domain=sorted(selected), group_companions_excluded=sorted(excluded))
     parts = [set(result[p]) for p in result]
+    # Verify that the resulting partitions account for every molecule and that groups cannot cross
+    # from inner training or validation into the held domain.
     if set.union(*parts) != pool or sum(map(len, parts)) != len(pool):
         raise ValueError("Domain split is incomplete or overlapping")
     group_sets = [{groups[m] for m in result[p]} for p in ("train", "val", "held_out_domain")]
@@ -50,6 +58,7 @@ def domain_split(split, groups, selected):
     return result
 
 
+# Build groups within chemical strata, then order them reproducibly for the reduced-data experiment.
 def nested_subsets(train_ids, metadata, groups, fractions=(.01, .1, .5, 1.)):
     strata, members = {}, {}
     for m in train_ids:
@@ -62,6 +71,8 @@ def nested_subsets(train_ids, metadata, groups, fractions=(.01, .1, .5, 1.)):
     for group_list in strata.values():
         group_list.sort(key=lambda g: hashlib.sha256(f"{DESIGN_SEED}|{g}".encode()).hexdigest())
     result = {}
+    # Accumulate whole groups at each fraction and check that every smaller training set is contained
+    # in the next larger one.
     previous = set()
     for fraction in fractions:
         if not 0 < fraction <= 1:
@@ -79,6 +90,7 @@ def nested_subsets(train_ids, metadata, groups, fractions=(.01, .1, .5, 1.)):
     return result
 
 
+# Check the saved split and table against their fingerprints before reading molecular metadata.
 def main(args):
     root = C.REPO_ROOT
     out = revision_output(args.out)
@@ -88,6 +100,7 @@ def main(args):
     fingerprint = json.loads(fingerprint_path.read_text())
     table_path = root / "outputs/phase1/development_cleaned.parquet"
     split_path = root / "outputs/phase1/splits/development.json"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if (sha256_file(table_path) != fingerprint["development_table_sha256"]
             or sha256_file(split_path) != fingerprint["development_split_sha256"]):
         raise ValueError("Development inputs changed")
@@ -97,6 +110,8 @@ def main(args):
     if set(metadata.index) != pool:
         raise ValueError("Unexpected development metadata IDs")
     identity_path = root / "outputs/phase1/splits/identity_groups.csv"
+    # Merge the identity and geometry links. Explicit rules select Fe, Ru, Ir, charge and size
+    # domains, and domain_split applies the same grouping logic to each.
     identity = pd.read_csv(identity_path, usecols=["id", "identity_group"])
     overlap_path = root / "revision/results/all_geometry_overlap_components.json"
     links = json.loads(overlap_path.read_text())["all_distinct_id_links"]
@@ -112,6 +127,8 @@ def main(args):
         domains[name] = {"partitions": parts, "counts": {p: len(v) for p, v in parts.items()},
                          "ids_sha256": {p: object_sha256(v) for p, v in parts.items()}}
     curves = nested_subsets(split["train"], metadata, groups)
+    # Save the domain assignments and nested training subsets with their counts and fingerprints.
+    # These files define the later fits.
     result = {"status": "split_design_only_pending_training_protocol", "created_utc": datetime.now(timezone.utc).isoformat(),
               "scope": "original_development_pool_only", "original_test_ids_included": False,
               "excited_state_target_columns_read": False, "test_inference_authorized": False,

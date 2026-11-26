@@ -18,6 +18,8 @@ def verified_graphs(root, table, ids, cfg, manifest):
     """Low-level builder for supplied rows, also usable on inner readiness fixtures."""
     if cfg.regime not in ("A", "G"):
         raise ValueError("Unsupported evaluation input regime")
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if table.index.tolist() != ids or len(set(ids)) != len(ids):
         raise ValueError("Graph rows must follow exact unique cohort order")
     graph_type = cfg.natqg_type if cfg.regime in ("C", "G") else None
@@ -41,6 +43,8 @@ def verified_graphs(root, table, ids, cfg, manifest):
         if gml:
             paths.append((gml/(name+".gml"), row["gml_sha256"]))
         for path, digest in paths:
+            # Check where the resolved path points before using it. A relative path can still lead
+            # outside the expected directory.
             if not path.resolve().is_relative_to(root.resolve()) or sha256_file(path) != digest:
                 raise ValueError("Graph source changed or escaped project")
         graph = build_data(table.loc[name], xyz, cfg.cutoff, gml)
@@ -51,6 +55,7 @@ def verified_graphs(root, table, ids, cfg, manifest):
         if metals.sum() != 1 or not np.isfinite(pos).all():
             raise ValueError("Graph requires one transition metal and finite coordinates")
         for path, digest in paths:
+            # Compare the file contents with the recorded fingerprint before relying on this input.
             if sha256_file(path) != digest:
                 raise ValueError("Graph source changed during parsing")
             checked[str(path.relative_to(root))] = digest

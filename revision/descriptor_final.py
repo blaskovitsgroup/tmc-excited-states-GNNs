@@ -22,11 +22,14 @@ def task_map(protocol):
 
 def main(args):
     root = args.project_root.resolve()
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev":
         raise ValueError("Final descriptor outputs must remain in V3_After_Rev")
     protocol_path = root / "revision/protocol_descriptors.json"
     selection_path = root / "revision/protocol_descriptor_selection.json"
     for relative in ("revision/protocol_descriptors.json", "revision/protocol_descriptor_selection.json"):
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(root / relative) != sha256_file(C.REPO_ROOT / relative):
             raise ValueError("Execution snapshot and project protocols differ")
     source_manifest = C.REPO_ROOT / "source_manifest.json"
@@ -40,6 +43,8 @@ def main(args):
     if selection["protocol_sha256"] != sha256_file(protocol_path) or selection["final_seeds"] != protocol["final_seeds"]:
         raise ValueError("Frozen protocol or seeds changed")
     _, splits = load_development(root)
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if selection["train_ids_sha256"] != object_sha256(splits["train"]) or selection["validation_ids_sha256"] != object_sha256(splits["val"]):
         raise ValueError("Frozen development partition changed")
     parent = root / "revision/data/tmQMg_properties_and_targets.csv"

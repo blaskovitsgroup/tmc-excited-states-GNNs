@@ -15,6 +15,7 @@ def digest(path):
 def wavefunction_records(data):
     records = []
     offset = 0
+    # Walk through the binary wavefunction one record at a time. Each record stores its byte length at both ends.
     while offset < len(data):
         if offset + 8 > len(data):
             raise ValueError('Truncated wavefunction record')
@@ -52,6 +53,7 @@ def audit(root, case, native=False):
     assert receipt['status'] == 'completed_pending_independent_audit'
     assert receipt['geometry_changed'] is False
     assert receipt['test_or_held_domain_inference'] is False
+    # A completed case needs both program logs and the numerical outputs that let us check their contents.
     required = {'started.json', 'input.xyz', 'ground_state.log', 'excited_state.log', 'wfn.xtb', 'tda.dat'}
     assert required <= set(receipt['output_sha256'])
     for name, expected in receipt['output_sha256'].items():

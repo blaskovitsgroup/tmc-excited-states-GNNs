@@ -101,6 +101,7 @@ def main(args):
                 raise ValueError("Incomplete/nonproduction descriptor task")
             if task.get("setting", "original_fixed") != setting_name or task["tier"] != tier or task["solvent_mode"] != mode or task.get("stage", "initial") != args.stage:
                 raise ValueError("Descriptor task map mismatch")
+            # Compare the file contents with the recorded fingerprint before relying on this input.
             if task["protocol_sha256"] != sha256_file(protocol_path) or task["scope"] != "training_and_validation_only":
                 raise ValueError("Descriptor task protocol/scope mismatch")
             for family in protocol["families"]:
@@ -110,6 +111,8 @@ def main(args):
                     raise ValueError("Descriptor source/protocol mismatch")
                 if report["status"] != "complete" or report["scope"] != "development_only" or report["test_data_used"] or report["smoke"]:
                     raise ValueError("Invalid fit scope")
+                # Check the requested molecule IDs against the recorded IDs before using positions to
+                # match the rows.
                 if report["train_ids_sha256"] != object_sha256(split["train"]) or report["validation_ids_sha256"] != object_sha256(split["val"]):
                     raise ValueError("Molecular partition mismatch")
                 if (report["tier"], report["solvent_mode"], report["family"], report["seed"], report["setting"]) != (tier, mode, family, protocol["tuning_seed"], setting_name):
@@ -128,11 +131,15 @@ def main(args):
                     raise ValueError("Input feature map mismatch")
                 if sha256_file(folder / "validation_predictions.npz") != report["prediction_sha256"]:
                     raise ValueError("Saved prediction hash mismatch")
+                # Read the saved predictions for this calculation. The model need not be trained
+                # again to check its scores.
                 with np.load(folder / "validation_predictions.npz", allow_pickle=False) as arrays:
                     y, mask = target_arrays(data.loc[split["val"]], family)
                     if arrays["molecule_ids"].tolist() != split["val"]:
                         raise ValueError("Validation row order mismatch")
                     if family in ("peak_logf", "peak_logwidth"):
+                        # Compare the recomputed numbers with their reference values, allowing the
+                        # stated numerical tolerance.
                         np.testing.assert_allclose(arrays["target"], y, rtol=1e-14, atol=1e-14, equal_nan=True)
                     else:
                         np.testing.assert_equal(arrays["target"], y)

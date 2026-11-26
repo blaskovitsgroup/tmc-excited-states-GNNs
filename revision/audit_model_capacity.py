@@ -80,6 +80,7 @@ def main(args):
         for member in members:
             artifact = root / member["artifact"]
             report_path = root / member["run_dir"] / "report.json"
+            # Compare the file contents with the recorded fingerprint before relying on this input.
             if (member["status"] != "valid" or sha256_file(artifact) != member["artifact_sha256"]
                     or sha256_file(report_path) != member["report_sha256"]):
                 raise ValueError("Original ensemble artifact changed")

@@ -18,6 +18,7 @@ def main():
     architecture = json.loads((root / "revision/protocol_architecture.json").read_text())
     identity_path = root / "revision/results/cheap_topology_identity.json"
     identity = json.loads(identity_path.read_text())
+    # Verify that the inputs are the same files used to define this calculation.
     for rel, digest in identity["input_sha256"].items():
         if sha256_file(root / rel) != digest:
             raise ValueError(f"Identity evidence changed: {rel}")

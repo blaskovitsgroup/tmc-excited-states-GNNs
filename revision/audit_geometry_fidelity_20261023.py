@@ -60,6 +60,7 @@ def coordination_shell(z, pos):
 def kabsch(P, Q):
     """Rotate P onto Q (both centred); return rotated P."""
     H = P.T @ Q
+    # Decompose the coordinate matrix into directions and scales for the alignment calculation.
     U, _, Vt = np.linalg.svd(H)
     d = np.sign(np.linalg.det(Vt.T @ U.T))
     D = np.diag([1, 1, d])
@@ -100,6 +101,8 @@ def assignment_rmsd(zA, A, zB, B, iterations=20):
                     for e in np.unique(zA):
                         ia, ib = np.where(zA == e)[0], np.where(zB == e)[0]
                         cost = np.linalg.norm(cur[ia][:, None] - PB[ib][None], axis=-1)
+                        # Choose the one-to-one pairing with the smallest total cost. Choosing the
+                        # nearest match separately could reuse the same atom.
                         r, c = linear_sum_assignment(cost)
                         perm[ia[r]] = ib[c]
                     cur = kabsch(PA, PB[perm])

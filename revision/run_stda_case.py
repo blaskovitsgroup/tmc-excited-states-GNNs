@@ -12,6 +12,8 @@ from revision.stda_outputs import check_ground, parse_states
 from tmqmg_es.provenance import sha256_file
 
 
+# Verify the execution plan, select the molecule and create a fresh case directory so an old
+# calculation cannot be overwritten.
 def main(index):
     root = Path(__file__).resolve().parents[1]
     assert root == Path('/scratch/ismael/V3_After_Rev')
@@ -28,6 +30,8 @@ def main(index):
         commands=[], test_or_held_domain_inference=False, geometry_changed=False)
     (out / 'started.json').write_text(json.dumps(receipt, indent=2) + '\n')
 
+    # Run each external command in the case directory and capture its log, elapsed time and failure
+    # status.
     def run(command, name):
         start = time.monotonic()
         with (out / name).open('x') as stream:
@@ -43,6 +47,8 @@ def main(index):
 
     try:
         source = root / row['xyz']
+        # Set up the executable paths and run the ground-state calculation. Check its output before
+        # handing the wavefunction to the excited-state program.
         assert sha256_file(source) == row['xyz_sha256']
         shutil.copyfile(source, out / 'input.xyz')
         assert sha256_file(out / 'input.xyz') == row['xyz_sha256']
@@ -53,6 +59,8 @@ def main(index):
         run([str(producer), 'input.xyz', '-chrg', str(row['charge']), '-uhf', '0'], 'ground_state.log')
         check_ground((out / 'ground_state.log').read_text(), (out / 'wfn.xtb').read_bytes(),
                      row['n_atoms'], row['charge'])
+        # Parse the excited states and record how many were recovered. On failure, keep the attempt
+        # and its output fingerprints for later investigation.
         run([str(consumer), '-xtb', '-e', str(execution['energy_window_eV'])], 'excited_state.log')
         states = parse_states((out / 'tda.dat').read_text(), (out / 'excited_state.log').read_text())
         receipt.update(status='completed_pending_independent_audit', states=states,

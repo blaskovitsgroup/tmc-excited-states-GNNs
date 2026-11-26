@@ -22,15 +22,18 @@ PROTOCOL = "revision/protocol_xtb_training_comparison.json"
 OUTPUT = "revision/results/xtb_training_comparison_validation"
 
 
+# Check the cohort, solvents, states and audit evidence specified for the comparison.
 def context(root):
     protocol = json.loads((root / PROTOCOL).read_text())
     parent, bp, table, split, groups = parent_context(root)
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if (sha256_file(root / PROTOCOL) != sha256_file(C.REPO_ROOT / PROTOCOL)
             or sha256_file(root / PARENT_PROTOCOL) != protocol["parent_protocol_sha256"]
             or protocol["test_inference_authorized"] or protocol["held_domain_inference_authorized"]
             or protocol["states"] != 30 or protocol["solvents"] != list(C.SOLVENTS)
             or protocol["conditions"] != ["original_dft", "original_xtb", "xtb_scratch", "xtb_fine_tune"]):
         raise ValueError("Changed comparison scope/protocol")
+    # Verify that the inputs are the same files used to define this calculation.
     for name, digest in protocol["input_sha256"].items():
         if sha256_file(root / name) != digest:
             raise ValueError("Changed input: " + name)
@@ -45,6 +48,7 @@ def context(root):
     return protocol, parent, bp, table, split, groups
 
 
+# Map each condition to its ensemble and load the corresponding saved files.
 def load_condition(root, name, parent, table, split):
     if name in ("original_dft", "original_xtb"):
         return load_run(root, "painn_3d_" + name.split("_")[1] + "_r0", parent, table, split["val"]), None
@@ -59,6 +63,8 @@ def load_condition(root, name, parent, table, split):
             or manifest["validation_ids_sha256"] != object_sha256(split["val"])):
         raise ValueError("Wrong retrained ensemble/split/scope")
     for relative, digest in manifest["verified_files_sha256"].items():
+        # Verify the members and the validation row order before exposing their arrays to the scoring
+        # code.
         if sha256_file(root / relative) != digest:
             raise ValueError("Changed frozen member evidence: " + relative)
     for suffix in ("pinned_local_audit", "native_audit"):
@@ -74,10 +80,13 @@ def load_condition(root, name, parent, table, split):
     return combine_members(members, parent["seeds"], split["val"]), manifest
 
 
+# Compute absolute errors per molecule and property using the reference masks. An unavailable state
+# contributes no error value.
 def measurements(validation, prediction, scores, s):
     result = {}
     for family in ("energy", "logf", "raw_f", "peak_energy", "peak_logf", "peak_logwidth", "nto"):
         y, mask = validation[family]
+        # Take absolute prediction error where the reference is present.
         error = np.where(mask[:, s], np.abs(prediction[family + "_prediction"][:, s] - y[:, s]), np.nan)
         if family == "energy" or family.startswith("peak_") or family == "nto":
             for i in range(error.shape[1]):
@@ -86,6 +95,8 @@ def measurements(validation, prediction, scores, s):
             counts = mask[:, s].sum(1)
             result[family + "_molecule_mean_absolute_error"] = np.divide(
                 np.nansum(error, axis=1), counts, out=np.full(len(error), np.nan), where=counts > 0)
+    # Collect classification and spectral measurements as well, keeping the definition of each target
+    # intact.
     ct = prediction["ct_probability"][:, s].argmax(-1)
     truth = validation["ct"][0][:, s, 0]
     defined = validation["ct"][1][:, s, 0]
@@ -102,6 +113,8 @@ def measurements(validation, prediction, scores, s):
     return result
 
 
+# Organize each measurement by molecular identity group before estimating intervals. Related entries
+# need to be resampled together.
 def interval_columns(values, groups, bootstrap):
     """Share deterministic group draws among columns with identical label masks."""
     result, masks = {}, {}
@@ -114,14 +127,19 @@ def interval_columns(values, groups, bootstrap):
     for names in masks.values():
         eligible = np.isfinite(values[names[0]])
         matrix = np.column_stack([values[name][eligible] for name in names])
+        # Assign each distinct value an integer index. Repeated values share an index and can be
+        # accumulated together.
         unique, inverse = np.unique(groups[eligible], return_inverse=True)
         g = len(unique)
         point = matrix.mean(0) if len(matrix) else [None] * len(names)
         ci = [None] * len(names)
+        # Draw groups repeatedly and recompute aggregate measurements to obtain uncertainty intervals
+        # for the comparison.
         if g >= 2:
             counts = np.bincount(inverse).astype(float)
             totals = np.column_stack([np.bincount(inverse, weights=matrix[:, j], minlength=g)
                                       for j in range(matrix.shape[1])])
+            # Start the random draws from the recorded seed so the same calculation can be repeated.
             rng = np.random.default_rng(bootstrap["seed"])
             draws = []
             remaining = bootstrap["resamples"]
@@ -130,6 +148,8 @@ def interval_columns(values, groups, bootstrap):
                 weights = np.stack([np.bincount(rng.integers(g, size=g), minlength=g) for _ in range(batch)])
                 draws.append((weights @ totals) / (weights @ counts)[:, None])
                 remaining -= batch
+            # Join the pieces in their existing order. The resulting row or column positions follow
+            # that order.
             ci = np.percentile(np.concatenate(draws), [2.5, 97.5], axis=0).T.tolist()
         for j, name in enumerate(names):
             result[name] = {"mean_difference": point[j], "ci95": ci[j], "n_molecules": len(matrix),
@@ -137,6 +157,7 @@ def interval_columns(values, groups, bootstrap):
     return finite_json(result)
 
 
+# Form paired differences between conditions using the same molecules on both sides.
 def contrasts(measured, groups, protocol):
     result = {}
     for first, second in protocol["contrasts"]:
@@ -150,6 +171,7 @@ def contrasts(measured, groups, protocol):
     return result
 
 
+# Relate the individual member measurements back to the recorded seeds and checkpoints.
 def member_records(arrays, validation, seeds, manifest):
     records = []
     for i, seed in enumerate(seeds):
@@ -164,6 +186,7 @@ def member_records(arrays, validation, seeds, manifest):
     return records
 
 
+# Verify the execution context and collect aligned data for each planned geometry/training condition.
 def main(args):
     root = args.project_root.resolve()
     protocol, parent, bp, table, split, groups = context(root)
@@ -183,6 +206,8 @@ def main(args):
         reports[name], spectral = evaluate(validation, prediction, fitted, groups, protocol["bootstrap"])
         if name.startswith("original_"):
             close(reports[name], previous["painn_3d_" + name.split("_")[1] + "_r0"])
+        # Save the comparison, its supporting files and the provenance record so reported values can
+        # be traced back to the original validation outputs.
         scores.update({f"{name}__{k}": v for k, v in spectral.items()})
         measured[name] = {solvent: measurements(validation, prediction, spectral, s) for s, solvent in enumerate(C.SOLVENTS)}
         members[name] = member_records(arrays, validation, parent["seeds"], manifest)

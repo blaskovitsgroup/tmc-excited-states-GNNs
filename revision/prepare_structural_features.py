@@ -101,6 +101,8 @@ def prepare_one(record):
 
 def main(args):
     root = args.project_root.resolve()
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev":
         raise ValueError("Project root must be V3_After_Rev")
     out = revision_output(args.out, root=root)
@@ -112,6 +114,7 @@ def main(args):
         raise ValueError("Invalid feature-preparation protocol")
     execution_manifest = C.REPO_ROOT / "source_manifest.json"
     if execution_manifest.exists():
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(protocol_path) != sha256_file(C.REPO_ROOT / "revision/protocol_structural_features.json"):
             raise ValueError("Feature protocol differs from execution snapshot")
         for item in json.loads(execution_manifest.read_text())["files"]:

@@ -92,6 +92,7 @@ def main(args):
     split_path = C.REPO_ROOT / "outputs/phase1/splits/development.json"
     table_path = C.REPO_ROOT / "outputs/phase1/development_cleaned.parquet"
     fingerprint = json.loads((C.REPO_ROOT / "outputs/phase1/data_fingerprint.json").read_text())
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(split_path) != fingerprint["development_split_sha256"] or sha256_file(table_path) != fingerprint["development_table_sha256"]:
         raise ValueError("Development provenance changed")
     split = json.loads(split_path.read_text())

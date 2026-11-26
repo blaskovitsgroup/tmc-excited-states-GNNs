@@ -19,6 +19,7 @@ REGISTRY_SHA = "5292bee4ce818f1bc50a8ead4a99ac5177317fcc38ef0cc82546826b2ac125f5
 
 def load_constants(root, task):
     """Read constants only; this is neither an outer-data loader nor authorization."""
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(root / REGISTRY) != REGISTRY_SHA:
         raise ValueError("Frozen baseline registry changed")
     registry = json.loads((root / REGISTRY).read_text())
@@ -30,10 +31,14 @@ def load_constants(root, task):
     if task not in plan["tasks"]:
         raise ValueError("Task is not an exact frozen evaluation task")
     record = registry["studies"][task["study"]]
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if record["train_n"] != task["train_n"] or record["inner_ids_sha256"] != task["inner_ids_sha256"]:
         raise ValueError("Baseline training partition differs from task")
     for relative, digest in registry["verified_files_sha256"].items():
         path = (root / relative).resolve()
+        # Check where the resolved path points before using it. A relative path can still lead
+        # outside the expected directory.
         if not path.is_relative_to((root / "revision").resolve()) or sha256_file(path) != digest:
             raise ValueError("Baseline evidence changed or escaped revision")
     path = root / record["fitted_constants"]
@@ -50,6 +55,8 @@ def constant_prediction(mean, counts, shape):
     support = counts > 0
     if not np.isfinite(mean[support]).all() or np.isfinite(mean[~support]).any():
         raise ValueError("Baseline values disagree with training support")
+    # Reuse the same values across the requested dimensions so they line up with the entries being
+    # compared.
     return np.broadcast_to(mean, shape), support
 
 
@@ -131,6 +138,8 @@ def shift_controls(target, mask, prediction, support, fitted):
     baseline, bs = constant_prediction(np.stack([mean, mean]), np.stack([counts, counts]), target.shape)
     actual = target[:, 1].astype(float) - target[:, 0].astype(float)
     predicted = prediction[:, 1].astype(float) - prediction[:, 0].astype(float)
+    # A measured shift needs a reference in both solvents. Keep that same molecule and state on both
+    # sides of the subtraction.
     reference = mask[:, 0] & mask[:, 1]
     common = reference & support[0] & support[1] & bs[0]
     result["training_mean_all_supported"] = matrix_metrics(actual, baseline[:, 0], reference & bs[0])

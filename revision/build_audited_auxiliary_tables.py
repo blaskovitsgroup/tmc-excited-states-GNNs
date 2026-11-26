@@ -18,6 +18,7 @@ def checked_read(root, relative, digest):
 
 
 def regression(report, counts):
+    # Check how many reference values contributed to each error before putting it in the table.
     if [v['n'] for v in report['by_output']] != counts:
         raise ValueError('Regression output support differs')
     values = [v['mae'] for v in report['by_output']]
@@ -43,6 +44,7 @@ def extract(metrics, solvent):
         raise ValueError('CT class order changed')
     if metrics['classification']['end_to_end_fifth_class'] != 'no_qualifying_visible_band':
         raise ValueError('Joint CT definition changed')
+    # Keep errors on the logarithmic and original oscillator-strength scales separate. They have different numerical meanings.
     logf = metrics['continuous']['logf']['solvents'][solvent]
     raw = metrics['raw_f']['solvents'][solvent]
     regression(logf, [7424] * 30)

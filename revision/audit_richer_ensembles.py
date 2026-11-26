@@ -23,6 +23,7 @@ SOURCE_SHA = "f629d3ad7de3208d0038e9520f5b4a24f8cfd3e29b6637572f714e5627d4e364"
 def reference_score(y, mask, prediction, family):
     if family not in ("ct", "band"):
         return float(mean_absolute_error(y[mask], prediction[mask]))
+    # For each row, select the class with the largest predicted score.
     labels = np.argmax(prediction, axis=-1) if family == "ct" else prediction[..., 1] >= .5
     scores = []
     for j in range(y.shape[-1]):
@@ -45,9 +46,12 @@ def main(args):
     out = root / "revision/results" / f"richer_ensembles_{'native' if args.native else 'local'}_audit.json"
     source = sha256_file(C.REPO_ROOT / "source_manifest.json")
     verify_snapshot(root, C.REPO_ROOT.name, source)
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or out.exists() or git_is_dirty(C.REPO_ROOT):
         raise ValueError("Isolated root, new receipt and clean execution required")
     path = root / OUTPUT
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(path) != MANIFEST_SHA:
         raise ValueError("Frozen ensemble manifest changed")
     record = json.loads(path.read_text())

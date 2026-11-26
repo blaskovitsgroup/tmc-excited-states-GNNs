@@ -28,6 +28,8 @@ def ligand_records(explicit, adjacency, metal):
     mappings = []
     fragments = Chem.GetMolFrags(cut, asMols=True, sanitizeFrags=False, fragsMolAtomMapping=mappings)
     records, seen = [], set()
+    # Walk the inputs together. Strict pairing catches different lengths instead of silently dropping
+    # trailing entries.
     for fragment, indices in zip(fragments, mappings, strict=True):
         index_key = frozenset(indices)
         if index_key not in donor_counts:
@@ -55,6 +57,7 @@ def main(args):
         raise RuntimeError("Refusing to replace ligand inventory")
     previous_path = root / "revision/data/structural_features/summary.json"
     previous = json.loads(previous_path.read_text())
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(args.parent) != previous["source_parent_sha256"]:
         raise ValueError("Changed ground-state parent CSV")
     split_path = root / "outputs/phase1/splits/development.json"
@@ -63,6 +66,8 @@ def main(args):
     if "test" in split or sha256_file(split_path) != fingerprint["development_split_sha256"]:
         raise ValueError("Invalid development split")
     ids = split["train"] + split["val"]
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if len(set(ids)) != 66848 or len(ids) != 66848:
         raise ValueError("Missing/duplicate development IDs")
     parent = pd.read_csv(args.parent, usecols=["id", "smiles", "charge", "metal_center", "n_atoms"]).set_index("id", verify_integrity=True).loc[ids]

@@ -39,6 +39,8 @@ def cohort_records(protocol, designs, original, guard):
         parts = designs[record["design"]]["domains"][record["design_key"]]["partitions"]
         ids = parts["held_out_domain"]
         forbidden = set(parts["train"]) | set(parts["val"]) | set(parts["group_companions_excluded"])
+        # Check the requested molecule IDs against the recorded IDs before using positions to match
+        # the rows.
         if (not ids or len(ids) != len(set(ids)) or set(ids) & forbidden
                 or set(ids) & set(original["test"])
                 or not set(ids) <= set(original["train"] + original["val"])

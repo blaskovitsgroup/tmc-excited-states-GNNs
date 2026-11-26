@@ -17,6 +17,8 @@ CONDITIONS = [
     "painn_baseline_fusion_metal_attention", "painn_unatq_fusion_metal_attention",
     "painn_dnatq_fusion_metal_attention",
 ]
+# List the pairs of conditions to compare. Each pair fixes the order of the two models when the
+# difference is reported.
 CONTRAST_GROUPS = {
     "readout_with_capacity_change": [
         [f"graph_{g}_metal_attention", f"graph_{g}_mean"]
@@ -39,6 +41,7 @@ CONTRAST_GROUPS = {
         [f"painn_{g}_fusion_metal_attention", "painn_baseline_fusion_metal_attention"]
         for g in ("unatq", "dnatq")],
 }
+# Pass the pairs to the comparison routine in the order defined above.
 CONTRASTS = [pair for pairs in CONTRAST_GROUPS.values() for pair in pairs]
 
 

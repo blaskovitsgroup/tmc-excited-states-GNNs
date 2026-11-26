@@ -78,6 +78,8 @@ def rank_diagnostics(error, std, ids, scale, protocol):
 
 
 def evaluate(member_energy, target, ids, scale, protocol):
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if (member_energy.shape != (5, len(ids), 2, 30) or target.shape != (len(ids), 2, 30)
             or not np.isfinite(member_energy).all() or not np.isfinite(target).all()
             or not np.isfinite(scale) or scale <= 0):
@@ -105,6 +107,7 @@ def evaluate(member_energy, target, ids, scale, protocol):
 
 def context(root):
     parent, baseline, table, split, groups = parent_context(root)
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(root / PROTOCOL) != sha256_file(C.REPO_ROOT / PROTOCOL):
         raise ValueError("Uncertainty protocol differs from frozen execution")
     protocol = json.loads((root / PROTOCOL).read_text())
@@ -112,6 +115,7 @@ def context(root):
             or protocol["states"] != 30 or protocol["solvents"] != list(C.SOLVENTS)
             or protocol["parent_protocol_sha256"] != sha256_file(root / "revision/protocol_model_baseline_comparison.json")):
         raise ValueError("Wrong scope/parent protocol")
+    # Verify that the inputs are the same files used to define this calculation.
     for name, digest in protocol["input_sha256"].items():
         if sha256_file(root / name) != digest:
             raise ValueError("Changed uncertainty input: " + name)

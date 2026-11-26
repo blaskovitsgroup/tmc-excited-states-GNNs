@@ -12,6 +12,7 @@ def timing(report):
     history = report["history"]
     if not history or [r["epoch"] for r in history] != list(range(len(history))):
         raise ValueError("Missing, duplicated or resumed epoch history")
+    # Use the recorded duration of each epoch, including epochs trained after the best checkpoint.
     times = [r["seconds"] for r in history]
     if any(type(t) not in (int,float) or not math.isfinite(t) or t <= 0 for t in times):
         raise ValueError("Invalid recorded duration")
@@ -27,6 +28,7 @@ def timing(report):
 def run(root):
     rows=[];evidence={}
     comparison=json.loads((root/'revision/protocol_xtb_training_comparison.json').read_text())
+    # Account for fitting from scratch and fine-tuning separately because the two procedures can stop at different epochs.
     for condition in ("scratch","fine_tune"):
         path=f"revision/protocol_xtb_ensemble_{condition}.json"
         digest=sha256_file(root/path)

@@ -9,21 +9,28 @@ from revision.audit_stda_case import digest
 from revision.trivial_baselines import GRID, SIGMA, spectrum, spectrum_scores
 
 
+# Check the dimensions and energy values, then broaden the discrete transitions onto the shared
+# spectral grid.
 def checked_curve(energy, strength):
     energy, strength = np.asarray(energy, float), np.asarray(strength, float)
     if energy.shape != (60, 30) or strength.shape != energy.shape:
         raise ValueError('Fixed sixty by thirty arrays required')
     if not np.isfinite(energy).all() or np.any(energy <= 0):
         raise ValueError('Invalid energies')
+    # Combine individual transitions into one curve.
     return spectrum(energy, strength)
 
 
+# Rebuild the curves a second way by explicitly summing each transition's broadened contribution at
+# each grid point.
 def scalar_curve(energy, strength):
     return np.array([[math.fsum(float(f) * math.exp(-((float(x)-float(e))**2)/(2*.2**2))
                                for e, f in zip(es, fs))
                       for x in np.linspace(.5, 8., 256)] for es, fs in zip(energy, strength)])
 
 
+# Verify the saved state comparison. Convert reference strengths from their log representation before
+# constructing predicted and reference curves.
 def main():
     root = Path(__file__).resolve().parents[1]
     source = root/'revision/results/stda_state_comparison_20261021.json'
@@ -37,9 +44,13 @@ def main():
     e, f = np.array(data['stda_energy_eV']), np.array(data['stda_f_length'])
     te, tf = np.array(data['reference_energy_eV']), np.expm1(data['reference_log1pf'])
     pred, true = checked_curve(e, f), checked_curve(te, tf)
+    # Compare the curves by cosine similarity and integrated error, then repeat the calculations
+    # independently to check the numbers.
     cosine, iae = spectrum_scores(pred, true)
     # Independently reconstruct each grid point and each molecule's scores.
     other_pred, other_true = scalar_curve(e, f), scalar_curve(te, tf)
+    # Compare the recomputed numbers with their reference values, allowing the stated numerical
+    # tolerance.
     np.testing.assert_allclose(pred, other_pred, rtol=1e-12, atol=1e-14)
     np.testing.assert_allclose(true, other_true, rtol=1e-12, atol=1e-14)
     independent = []
@@ -48,6 +59,8 @@ def main():
         a = math.fsum(abs(p-t))/(math.fsum(t)+1e-12)
         independent.append((c, a))
     np.testing.assert_allclose(np.column_stack([cosine, iae]), independent, rtol=1e-12, atol=1e-14)
+    # Store the spectral results and their scope, including the restriction to the fixed validation
+    # subset and the first 30 states.
     result = dict(status='passed_vectorized_and_independent_scalar_spectral_checks',
         ids=data['ids'], fixed_denominator=60, states_per_molecule=30,
         grid_eV=GRID.tolist(), sigma_eV=SIGMA,

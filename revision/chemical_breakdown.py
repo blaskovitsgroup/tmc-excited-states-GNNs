@@ -84,12 +84,14 @@ def evaluate_subset(validation, prediction, spectra, ix, groups, solvent_index, 
 def context(root):
     parent, baseline, table, split, groups = parent_context(root)
     protocol = json.loads((root / PROTOCOL).read_text())
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if (sha256_file(root / PROTOCOL) != sha256_file(C.REPO_ROOT / PROTOCOL)
             or protocol["parent_protocol_sha256"] != sha256_file(root / "revision/protocol_model_baseline_comparison.json")
             or protocol["test_inference_authorized"] or protocol["held_domain_inference_authorized"]
             or protocol["states"] != 30 or protocol["solvents"] != list(C.SOLVENTS)
             or protocol["ct_labels"] != ["ddT", "LLCT", "MLCT", "LMCT", "no_visible", "visible_unlabeled"]):
         raise ValueError("Changed chemical breakdown scope")
+    # Verify that the inputs are the same files used to define this calculation.
     for name, h in protocol["input_sha256"].items():
         if sha256_file(root / name) != h:
             raise ValueError("Changed prerequisite")

@@ -47,6 +47,7 @@ def main(args):
     summary_path = args.inputs / "summary.json"
     summary = json.loads(summary_path.read_text())
     feasibility_path = args.inputs / "feasibility.csv"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if summary["scope"] != "validation_only" or summary["feasibility_sha256"] != sha256_file(feasibility_path):
         raise ValueError("Unverified UFF input manifest")
     prepared = pd.read_csv(feasibility_path)
@@ -81,6 +82,8 @@ def main(args):
                 folder = "xyz" if result["status"] == "converged" else "not_accepted_xyz"
                 xyz = out / folder / f"{row.id}.xyz"
                 lines = [str(mol.GetNumAtoms()), f"CSD_code = {row.id} | q = {Chem.GetFormalCharge(mol)} | geometry = UFF_from_CSD"]
+                # Walk the inputs together. Strict pairing catches different lengths instead of
+                # silently dropping trailing entries.
                 lines += [f"{atom.GetSymbol()} {p[0]:.10f} {p[1]:.10f} {p[2]:.10f}" for atom, p in zip(mol.GetAtoms(), positions, strict=True)]
                 xyz.write_text("\n".join(lines) + "\n")
                 result["xyz_sha256"] = sha256_file(xyz)

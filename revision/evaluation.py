@@ -7,6 +7,8 @@ from tmqmg_es import config as C
 from tmqmg_es.train.locked_eval import _neural_secondary
 
 
+# Recursively convert numerical values into a JSON-safe representation, including values that cannot
+# be reported as finite numbers.
 def finite_json(value):
     if isinstance(value, dict):
         return {str(k): finite_json(v) for k, v in value.items()}
@@ -21,6 +23,8 @@ def finite_json(value):
     return value
 
 
+# Calculate errors state by state. Keeping states separate can reveal a pattern that the overall
+# energy average hides.
 def state_metrics(y, pred):
     if y.shape != pred.shape or y.ndim != 2 or y.shape[1] != C.N_STATES:
         raise ValueError("State metrics require matched [molecules, 30] arrays")
@@ -37,6 +41,8 @@ def state_metrics(y, pred):
     return rows
 
 
+# Combine the decision about whether a visible band exists with the predicted charge-transfer class,
+# so a missed or spurious band affects the score.
 def end_to_end_ct(arrays, solvent_index):
     ct_mask = arrays["ct_mask"][:, solvent_index].astype(bool)
     present = arrays["band_target"][:, solvent_index, 1].astype(bool)
@@ -59,6 +65,8 @@ def end_to_end_ct(arrays, solvent_index):
             "definition": "Wrong/missed/false-positive visible-band decisions count as errors; distinct five-class task, not directly comparable to four-class conditional macro-F1."}
 
 
+# Average the ensemble's energy predictions, compare them with reference energies and compute the
+# variance across members.
 def evaluate_arrays(arrays, variance_scale):
     ep = arrays["energy_prediction"].mean(0)
     ey = arrays["energy_target"]
@@ -67,6 +75,8 @@ def evaluate_arrays(arrays, variance_scale):
         residual = ep[:, s] - ey[:, s]
         variance = np.asarray(arrays["energy_prediction"][:, :, s], dtype=float).var(0)
         uncertainty = {}
+        # Translate ensemble spread into intervals, both raw and with the supplied calibration. Count
+        # how often each interval contains the reference.
         for name, scale in (("raw", 1.0), ("original_validation_scaled", variance_scale)):
             std = np.sqrt(np.maximum(variance, 0.0) * scale)
             uncertainty[name] = {"coverage_68": float(np.mean(np.abs(residual) <= std)),
@@ -74,6 +84,7 @@ def evaluate_arrays(arrays, variance_scale):
                                  "mean_95_interval_width_eV": float(np.mean(3.92 * std))}
         lp = arrays["logf_prediction"].mean(0)[:, s]
         ly = arrays["logf_target"][:, s]
+        # Assemble the solvent-specific property scores and return the report.
         result["solvents"][solvent] = {
             "energy_mae_eV": float(np.mean(np.abs(residual))),
             "energy_by_state": state_metrics(ey[:, s], ep[:, s]),

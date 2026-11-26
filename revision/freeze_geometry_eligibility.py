@@ -30,6 +30,7 @@ def main(args):
         raise RuntimeError("Eligibility has already been frozen")
     audit = json.loads(args.audit.read_text())
     identities_path = C.REPO_ROOT / "outputs/phase1/splits/identity_groups.csv"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if audit["original_partition_sha256"] != sha256_file(identities_path) or audit["excited_state_targets_read"]:
         raise ValueError("Invalid geometry-only audit provenance")
     identities = pd.read_csv(identities_path).set_index("id", verify_integrity=True)

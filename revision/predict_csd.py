@@ -29,6 +29,7 @@ def main(args):
     uff_path = getattr(args, "uff_eligibility", None)
     condition = "uff_from_csd" if uff_path else "csd_unrelaxed"
     extraction_path = (root / "revision/data/csd_geometries" if uff_path else args.geometry_root) / "extraction.csv"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(extraction_path) != protocol["extraction_sha256"]:
         raise ValueError("CSD extraction manifest differs from protocol")
     extraction = pd.read_csv(extraction_path).set_index("id", verify_integrity=True)
@@ -46,6 +47,8 @@ def main(args):
             if sha256_file(root / relative) != digest:
                 raise ValueError("UFF eligibility evidence changed")
         selected = uff["eligible_validation_ids"]
+        # Check the requested molecule IDs against the recorded IDs before using positions to match
+        # the rows.
         if selected != [m for m in ids if m in set(selected)] or object_sha256(selected) != uff["ids_sha256"] or len(selected) != uff["n_eligible"]:
             raise ValueError("UFF subset is not the frozen ordered validation subset")
         ids = selected

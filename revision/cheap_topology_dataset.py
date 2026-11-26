@@ -14,6 +14,7 @@ def build_smiles_datasets(root, *, smoke_per_partition=None):
     protocol = json.loads((root / "revision/protocol_cheap_topology_design.json").read_text())
     if protocol["status"] != "design_frozen_before_training_implementation":
         raise ValueError("Unexpected topology design")
+    # Verify that the inputs are the same files used to define this calculation.
     for relative, digest in protocol["input_sha256"].items():
         if sha256_file(root / relative) != digest:
             raise ValueError(f"Changed topology design input: {relative}")
@@ -26,6 +27,7 @@ def build_smiles_datasets(root, *, smoke_per_partition=None):
                          usecols=["id", "smiles", "charge"]).set_index("id", verify_integrity=True)
     identity = json.loads((root / "revision/results/cheap_topology_identity.json").read_text())
     parent_rel = "revision/data/tmQMg_properties_and_targets.csv"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(root / parent_rel) != identity["input_sha256"][parent_rel]:
         raise ValueError("Parent input changed")
     datasets = {}

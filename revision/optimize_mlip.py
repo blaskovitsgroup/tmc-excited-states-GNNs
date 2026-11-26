@@ -77,6 +77,7 @@ def build_calculator(protocol, device):
     import mace.calculators
 
     model_path = C.REPO_ROOT / selection["selected_asset"]
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(model_path) != selection["selected_asset_sha256"]:
         raise ValueError("MLIP checkpoint hash differs from the frozen protocol")
     factory = getattr(mace.calculators, name)

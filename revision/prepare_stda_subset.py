@@ -13,6 +13,7 @@ from tmqmg_es.provenance import sha256_file
 def select_ids(table, val_ids):
     frame = table.set_index('id', verify_integrity=True).loc[val_ids]
     chosen = []
+    # Within each metal, rank validation IDs by a reproducible hash and take up to two. Selection needs no excitation labels.
     for metal, rows in frame.groupby('metal_center', sort=True):
         ranked = sorted(rows.index, key=lambda x: hashlib.sha256(('r1-stda-v1:' + x).encode()).hexdigest())
         chosen.extend(ranked[:2])
@@ -35,6 +36,7 @@ def main():
     base = root / 'revision/data/generalization_evaluation_sources'
     reference = json.loads((base / 'task_065_inner.json').read_text())['molecules']
     inventory_path = root / 'revision/results/stda_parameter_inventory_20261020.json'
+    # Look up the elements covered by the parameter sets before assembling the calculation records.
     allowed = set(json.loads(inventory_path.read_text())['common_explicit_atomic_numbers'])
     records = []
     for molecule_id in ids:

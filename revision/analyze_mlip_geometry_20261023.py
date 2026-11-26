@@ -33,6 +33,8 @@ SOURCES = {
 }
 
 
+# Fingerprint a file, then load and reorder its saved arrays to match the requested list of
+# molecules.
 def digest(path):
     h = hashlib.sha256()
     with Path(path).open("rb") as handle:
@@ -46,6 +48,8 @@ def load(path, selected_ids):
         ids = archive["molecule_ids"].tolist()
         if len(ids) != len(set(ids)) or not set(selected_ids).issubset(ids):
             raise ValueError(f"Missing or duplicate IDs: {path}")
+        # Slice the molecule dimension consistently across predictions, targets and masks so the
+        # following comparisons refer to the same complexes.
         index = {value: i for i, value in enumerate(ids)}
         order = [index[value] for value in selected_ids]
         arrays = {}
@@ -60,6 +64,8 @@ def load(path, selected_ids):
     return arrays
 
 
+# Average the member predictions and summarize errors by solvent, including the first state, all
+# states and additional properties.
 def summarize(arrays):
     secondary = _neural_secondary(arrays)
     energy = arrays["energy_prediction"].mean(axis=0)
@@ -79,6 +85,8 @@ def summarize(arrays):
     return finite_json(out)
 
 
+# Subtract the DFT-input error for each molecule and resample identity groups to estimate the
+# uncertainty in that paired difference.
 def paired_against_dft(arrays, dft, groups):
     """Molecule-level paired difference in 30-state energy MAE, source minus DFT."""
     prediction = arrays["energy_prediction"].astype(float).mean(0)
@@ -92,12 +100,15 @@ def paired_against_dft(arrays, dft, groups):
     return out
 
 
+# Check whether a prediction file covers the entire requested cohort before including that source.
 def covers(path, ids):
     """True when a saved prediction archive contains every requested molecule."""
     with np.load(path, allow_pickle=False) as archive:
         return set(ids).issubset(archive["molecule_ids"].tolist())
 
 
+# For one cohort, load each available geometry source, verify comparability and collect its metrics
+# for each model.
 def run_cohort(models, cohort, ids, identities, report_key, report, mlip_results="mlip_validation"):
     for model in models:
         paths = {name: C.REPO_ROOT / template.format(model=model, cohort=cohort, mlip_results=mlip_results)
@@ -125,6 +136,8 @@ def run_cohort(models, cohort, ids, identities, report_key, report, mlip_results
         print(f"{report_key}/{model}: {len(ids)} molecules, sources {sorted(available)}", flush=True)
 
 
+# Load the predetermined geometry eligibility record and run the paired and extended cohorts
+# separately before writing the report.
 def main(args):
     out = C.REPO_ROOT / args.out
     if out.exists():

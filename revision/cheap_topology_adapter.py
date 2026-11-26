@@ -7,6 +7,7 @@ from revision.cheap_topology import smiles_graph
 
 
 def topology_data(molecule_id, smiles, charge):
+    # Turn the charged SMILES into a molecular graph. This path can construct model inputs without XYZ coordinates.
     graph = smiles_graph(smiles, charge)
     return Data(
         num_nodes=graph["n_nodes"],

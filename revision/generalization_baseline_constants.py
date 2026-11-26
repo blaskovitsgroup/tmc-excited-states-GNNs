@@ -26,6 +26,8 @@ def study_tasks(plan):
     result = {}
     for task in plan["tasks"]:
         if task["study"] != "learning_1.0":
+            # Check the requested molecule IDs against the recorded IDs before using positions to
+            # match the rows.
             if task["study"] in result and result[task["study"]]["inner_ids_sha256"] != task["inner_ids_sha256"]:
                 raise ValueError("Study training partitions disagree")
             result.setdefault(task["study"], task)
@@ -42,6 +44,8 @@ def independent_constants(training, fitted):
             for j in range(values.shape[-1]):
                 selected = values[:,s,j][mask[:,s,j]]
                 if len(selected):expected[s,j] = math.fsum(map(float,selected))/len(selected)
+        # Compare the recomputed numbers with their reference values, allowing the stated numerical
+        # tolerance.
         np.testing.assert_allclose(np.asarray(fitted["continuous"][family]["mean"],dtype=float),expected,atol=1e-12,rtol=1e-12,equal_nan=True)
         np.testing.assert_array_equal(fitted["continuous"][family]["counts"],mask.sum(0))
     energy, emask = training["energy"]
@@ -89,11 +93,14 @@ def independent_constants(training, fitted):
 
 
 def context(root,index):
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or sha256_file(root/PLAN) != PLAN_SHA or git_is_dirty(C.REPO_ROOT):
         raise ValueError("Wrong root, plan or dirty execution")
     source_sha = sha256_file(C.REPO_ROOT/"source_manifest.json")
     verify_snapshot(root,C.REPO_ROOT.name,source_sha)
     plan = json.loads((root/PLAN).read_text())
+    # Verify that the inputs are the same files used to define this calculation.
     for path,digest in plan["input_sha256"].items():
         if sha256_file(root/path) != digest:raise ValueError("Changed evaluation metadata: "+path)
     tasks = study_tasks(plan)
@@ -125,6 +132,7 @@ def main():
                   "outer_targets_read":False,"validation_targets_used_for_fitting":False,"new_model_inference":False}
         if any(record.get(k)!=v for k,v in expected.items()) or record["runtime"]["git_dirty"]:
             raise ValueError("Native baseline identity/source/scope changed")
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(out/"fitted_constants.json") != record["fitted_constants_sha256"]:
             raise ValueError("Baseline constants changed")
         fitted=json.loads((out/"fitted_constants.json").read_text())

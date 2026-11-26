@@ -32,10 +32,12 @@ TARGET_HEADS = {"energy_target": "E", "logf_target": "logf", "band_target": "ban
                 "nto_target": "mfrac", "nto_mask": "nto_mask", "peak_logwidth_target": "sigma"}
 
 
+# Verify the development data and its split before building the inputs used in this comparison.
 def load_development(root):
     split_path = root / "outputs/phase1/splits/development.json"
     table_path = root / "outputs/phase1/development_cleaned.parquet"
     fingerprint = json.loads((root / "outputs/phase1/data_fingerprint.json").read_text())
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(split_path) != fingerprint["development_split_sha256"] or sha256_file(table_path) != fingerprint["development_table_sha256"]:
         raise ValueError("Development inputs differ from inherited frozen hashes")
     split = json.loads(split_path.read_text())
@@ -47,6 +49,8 @@ def load_development(root):
     return table, split
 
 
+# Start from the reference molecular example. Load xTB coordinates or apply the requested geometry
+# change while preserving the molecule's identity.
 def condition_data(table, ids, dft_dir, xtb_dir, condition, replicate):
     data, digest = [], hashlib.sha256()
     for molecule_id in ids:
@@ -66,6 +70,8 @@ def condition_data(table, ids, dft_dir, xtb_dir, condition, replicate):
             z, pos = z[order].copy(), pos[order].copy()
         elif condition.startswith("noise_"):
             pos = noise_positions(pos, molecule_id, float(condition.split("_", 1)[1]), replicate)
+        # Rebuild the coordinate-dependent inputs and update their fingerprint so the run can
+        # identify the geometry actually used.
         elif condition != "dft":
             raise ValueError(condition)
         metal_indices = np.flatnonzero(np.isin(z, [C.SYMBOL_TO_Z[s] for s in C.TRANSITION_METALS]))
@@ -85,6 +91,7 @@ def condition_data(table, ids, dft_dir, xtb_dir, condition, replicate):
 
 
 @torch.inference_mode()
+# Run one model on batches in a stable order and collect predictions for each property and solvent.
 def predict(models, data, batch_size, device):
     chunks = {name: [] for name in [*PREDICTION_HEADS, *TARGET_HEADS]}
     observed = []
@@ -100,15 +107,20 @@ def predict(models, data, batch_size, device):
                 values = values.softmax(-1)
             chunks[name].append(values.cpu().numpy())
         for name, head in TARGET_HEADS.items():
+            # Join the batches into arrays that can later be aligned to the reference values.
             values = getattr(batch, head)
             if name == "peak_logwidth_target":
                 values = torch.log1p(values.clamp(min=0))
             chunks[name].append(values.cpu().numpy())
+    # Join the pieces in their existing order. The resulting row or column positions follow that
+    # order.
     arrays = {name: np.concatenate(parts, axis=1 if name in PREDICTION_HEADS else 0) for name, parts in chunks.items()}
     arrays["molecule_ids"] = np.asarray(observed, dtype=str)
     return arrays
 
 
+# Verify the requested condition, replicate and protocol. A run must match one of the planned
+# geometry experiments.
 def main(args):
     root = Path(args.baseline_root).resolve()
     out = revision_output(args.out)
@@ -125,6 +137,8 @@ def main(args):
     table, split = load_development(root)
     ids = list(split["val"])
     matched_path = Path(args.geometry_root) / "matched_geometries.csv"
+    # Select the matched molecules and verify their source structures before assembling graphs for
+    # prediction.
     matching = json.loads((Path(args.geometry_root) / "matching.json").read_text())
     if sha256_file(matched_path) != matching["matched_table_sha256"]:
         raise ValueError("Geometry match manifest changed")
@@ -147,6 +161,8 @@ def main(args):
     if len(members) != 5 or any(m["status"] != "valid" for m in members):
         raise ValueError("Expected all five original fixed-seed members")
     device = torch.device(args.device)
+    # Load the prescribed coordinate-model checkpoints. Other model types cannot be substituted into
+    # this particular experiment.
     torch.set_num_threads(max(1, min(8, int(os.environ.get("SLURM_CPUS_PER_TASK", "2")))))
     models = []
     for member in members:
@@ -167,6 +183,8 @@ def main(args):
     data, geometry_hash = condition_data(table, ids, Path(args.dft_dir), Path(args.geometry_root) / "xyz", args.condition, args.replicate)
     preprocessing_seconds = time.monotonic() - start
     if device.type == "cuda":
+        # Time the member predictions and examine the numerical outputs before calculating the
+        # comparison metrics.
         torch.cuda.synchronize()
     start = time.monotonic()
     arrays = predict(models, data, args.batch_size, device)
@@ -179,12 +197,16 @@ def main(args):
             raise ValueError(f"Nonfinite {key}")
     if not np.allclose(arrays["ct_probability"].sum(-1), 1.0, atol=1e-6):
         raise ValueError("CT probabilities do not sum to one")
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if arrays["molecule_ids"].tolist() != ids:
         raise ValueError("Prediction ID ordering changed")
     reproduction = []
     if args.condition in ("dft", *protocol["negative_controls"]):
         for i, member in enumerate(members):
             path = root / member["validation_predictions"]
+            # Align the stored predictions by molecule ID to check the reference condition and write
+            # the resulting metrics.
             if sha256_file(path) != member["validation_predictions_sha256"]:
                 raise ValueError("Stored validation output changed")
             with np.load(path, allow_pickle=False) as saved:
@@ -199,6 +221,8 @@ def main(args):
     np.savez_compressed(out / "predictions.npz", **arrays)
     metrics = evaluate_arrays(arrays, entry["validation_calibration"]["epistemic_variance_scale"])
     (out / "metrics.json").write_text(json.dumps(metrics, indent=2, allow_nan=False) + "\n")
+    # Save the configuration, geometry fingerprints and timing scope. The inference time here
+    # excludes the cost of preparing the coordinates.
     record = {"status": "complete", "scope": "validation_only", "test_information_used": False,
               "created_utc": datetime.now(timezone.utc).isoformat(), "model": args.model,
               "condition": args.condition, "replicate": args.replicate, "smoke_limit": args.limit,
@@ -218,6 +242,7 @@ def main(args):
 
 
 if __name__ == "__main__":
+    # Read the paths, condition and replicate for the requested run.
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline-root", type=Path, required=True)
     parser.add_argument("--geometry-root", type=Path, required=True)

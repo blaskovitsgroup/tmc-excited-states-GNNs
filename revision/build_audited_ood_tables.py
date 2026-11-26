@@ -12,6 +12,7 @@ STUDIES = {'metal_Fe': 'Fe holdout', 'metal_Ru': 'Ru holdout', 'metal_Ir': 'Ir h
            'triphenylphosphine': 'Triphenylphosphine holdout', '2_2_bipyridine': "2,2'-Bipyridine holdout"}
 
 
+# Read the evaluation and audit records, checking file identity before using their values.
 def main():
     hashes = {}
     def read(name, expected=None):
@@ -29,10 +30,13 @@ def main():
     covered = {r['task_id']: r for r in coverage['results']}
     tasks = [t for t in plan['tasks'] if t['study'] in STUDIES]
     assert len(tasks) == 48
+    # Walk through the planned tasks. Preserve the two documented failures separately and read
+    # metrics for the successful evaluations.
     rows, failures, runs = [], [], {}
     for task in tasks:
         tid = task['task_id']
         base = f'revision/results/generalization_evaluation/task_{tid:03d}/'
+        # Read the two failure records where a valid evaluation was unavailable.
         if tid in (15, 30):
             failure = read(base+'failure.json')
             assert failure['task_id'] == tid
@@ -43,6 +47,8 @@ def main():
         for name, digest in covered[tid]['audits'].items():
             read(base+name, digest)
         assert all(run[k] == task[k] for k in ('study', 'condition', 'cohort'))
+        # Check the scored cohort and extract the energy measurements and available-case counts for
+        # each solvent.
         metrics = read(base+'metrics.json', run['output_sha256']['metrics.json'])
         for solvent in ('gasphase', 'acetone'):
             energy = metrics['continuous']['energy']['solvents'][solvent]
@@ -55,6 +61,8 @@ def main():
             assert all(math.isfinite(row[k]) and row[k]>=0 for k in ('all30','s1','visible'))
             rows.append(row)
     by_task = {(r['task_id'],r['solvent']):r for r in rows}
+    # Match each paired comparison to the relevant held-domain tasks. The two sides need to describe
+    # the same experimental question.
     selected = []
     for pair in pairs['results']:
         spec = pair['specification']
@@ -68,6 +76,8 @@ def main():
                 check_contrast(pair['scores'][name][solvent], by_task[left,solvent], by_task[right,solvent], field)
         selected.append(pair)
     assert len(rows)==92 and len(selected)==57 and len(pairs['unavailable'])==7
+    # Export the machine-readable measurements and format the publication tables, including the
+    # records of unavailable results.
     output=ROOT/'revision/tables/audited_ood_20261021'
     output.mkdir(exist_ok=False)
     evidence=dict(status='exported_audited_ood_metrics',rows=rows,paired_comparisons=selected,

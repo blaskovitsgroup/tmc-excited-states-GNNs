@@ -32,6 +32,8 @@ def collect(folder):
     summaries = sorted(folder.glob("summary*.json"))
     if not tables:
         raise ValueError(f"No relaxation table in {folder}")
+    # Join the pieces in their existing order. The resulting row or column positions follow that
+    # order.
     frame = pd.concat([pd.read_csv(p) for p in tables], ignore_index=True)
     if frame.id.duplicated().any():
         raise ValueError("Duplicate molecule across relaxation shards")
@@ -52,6 +54,7 @@ def main(args):
         summary = json.loads(path.read_text())
         if summary["test_data_used"] or summary["excited_state_targets_read"]:
             raise ValueError(f"Invalid relaxation scope: {path}")
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if summary["protocol_sha256"] != sha256_file(protocol_path):
             raise ValueError(f"Relaxation used a different protocol: {path}")
         table = folder / path.name.replace("summary", "relaxation").replace(".json", ".csv")

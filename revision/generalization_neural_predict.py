@@ -22,17 +22,22 @@ KINDS = {"generalization_neural", "architecture_neural", "original_neural"}
 
 def scoped_path(root, relative):
     path = (root / relative).resolve()
+    # Check where the resolved path points before using it. A relative path can still lead outside
+    # the expected directory.
     if Path(relative).is_absolute() or not path.is_relative_to(root.resolve()):
         raise ValueError("Neural artifact is outside the isolated revision")
     return path
 
 
 def frozen_task(root, task):
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or sha256_file(root / PLAN) != PLAN_SHA:
         raise ValueError("Wrong root or changed evaluation design")
     plan = json.loads((root / PLAN).read_text())
     if task not in plan["tasks"] or task["kind"] not in KINDS:
         raise ValueError("Neural task differs from the frozen selection")
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(scoped_path(root, task["manifest"])) != task["manifest_sha256"]:
         raise ValueError("Ensemble manifest changed")
     members = task["selection"]["members"]
@@ -120,6 +125,8 @@ def prediction_graph(graph, regime):
 
 @torch.inference_mode()
 def predict_member(model, cfg, data, ids, support, device, batch_size=None):
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if not ids or len(set(ids)) != len(ids) or len(data) != len(ids):
         raise ValueError("Nonempty unique ordered input IDs are required")
     if any(module.training for module in model.modules()):
@@ -148,6 +155,8 @@ def predict_member(model, cfg, data, ids, support, device, batch_size=None):
         raise ValueError("Prediction loader changed molecule order")
     if any(not torch.equal(before[k], value) for k, value in model.state_dict().items()):
         raise ValueError("Inference mutated model parameters or buffers")
+    # Join the pieces in their existing order. The resulting row or column positions follow that
+    # order.
     arrays = {key: np.concatenate(values, axis=0)[None] for key, values in chunks.items()}
     families = neural_families(arrays)
     if set(support) != set(families):

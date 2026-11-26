@@ -55,6 +55,7 @@ def audit_task(root, protocol, selection, parent_path, source_hash, index, nativ
     task = json.loads(task_path.read_text())
     selection_hash, protocol_hash = sha256_file(root / SELECTION), sha256_file(root / PROTOCOL)
     check_task(task, identity, choices, protocol, index, selection_hash, source_hash, protocol_hash, native)
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if task["script_sha256"] != sha256_file(C.REPO_ROOT / "revision/richer_final.py"):
         raise ValueError("Final task script changed")
     native_receipt = None
@@ -98,6 +99,8 @@ def audit_task(root, protocol, selection, parent_path, source_hash, index, nativ
         y, mask = target_arrays(data.loc[split["val"]], family)
         with np.load(prediction_path, allow_pickle=False) as saved:
             score = verify_prediction(saved, split["val"], y, mask, family)
+            # Compare the recomputed numbers with their reference values, allowing the stated
+            # numerical tolerance.
             np.testing.assert_allclose(score, report["selection_score"], rtol=1e-12, atol=1e-12)
             row = {"tier": tier, "solvent_mode": mode, "seed": seed, "family": family,
                    "setting": choice["setting"], "parameters": choice["parameters"], "score": score,

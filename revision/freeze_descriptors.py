@@ -38,6 +38,7 @@ def main(args):
         audit = json.loads(path.read_text())
         if audit["status"] != "passed" or audit["scope"] != "training_validation_only" or audit["stage"] != stage:
             raise ValueError("Invalid descriptor audit")
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if not audit["model_hashes_verified"] or audit["protocol_sha256"] != sha256_file(protocol_path):
             raise ValueError("Missing model-integrity proof or changed protocol")
         expected = 48 if stage == "initial" else 144
@@ -60,11 +61,15 @@ def main(args):
         if report["seed"] != protocol["tuning_seed"] or report["test_data_used"]:
             raise ValueError("Invalid tuning seed or scope")
         y, mask = target_arrays(data.loc[split["val"]], row["family"])
+        # Read the saved predictions for this calculation. The model need not be trained again to
+        # check its scores.
         with np.load(folder / "validation_predictions.npz", allow_pickle=False) as saved:
             if saved["molecule_ids"].tolist() != split["val"]:
                 raise ValueError("Wrong validation IDs")
             np.testing.assert_array_equal(saved["mask"], mask)
             if row["family"] in ("peak_logf", "peak_logwidth"):
+                # Compare the recomputed numbers with their reference values, allowing the stated
+                # numerical tolerance.
                 np.testing.assert_allclose(saved["target"], y, rtol=1e-14, atol=1e-14, equal_nan=True)
             else:
                 np.testing.assert_equal(saved["target"], y)

@@ -17,6 +17,8 @@ READINESS = "revision/results/generalization_training_readiness.json"
 TRAIN_EXECUTION = "generalization_training_20261014"
 
 
+# Decode the cluster array index into a study, a model condition and a seed. The seed changes fastest
+# in the job ordering.
 def task_spec(protocol, index):
     studies = [s for s, v in protocol["studies"].items() if v["new_training_required"]]
     conditions, seeds = list(protocol["neural_models"]), protocol["seeds"]
@@ -28,6 +30,7 @@ def task_spec(protocol, index):
     return studies[index // per_study], conditions[(index % per_study) // len(seeds)], seeds[index % len(seeds)]
 
 
+# Check the readiness report against the required studies, expected fits and data-access rules.
 def check_gate_record(record, protocol, source_hash):
     studies = [s for s, v in protocol["studies"].items() if v["new_training_required"]]
     expected = {"status": "passed", "scope": "generalization_training_readiness_only",
@@ -41,6 +44,8 @@ def check_gate_record(record, protocol, source_hash):
                 "planned_neural_fits": 220, "seeds": protocol["seeds"]}
     if any(record.get(k) != v for k, v in expected.items()):
         raise ValueError("Complete independent generalization training release is required")
+    # Require supporting audits for the inner inputs and the preliminary optimizer and descriptor
+    # runs.
     required = set()
     for study in studies:
         required.add(f"revision/data/generalization/{study}/audit.json")
@@ -51,6 +56,8 @@ def check_gate_record(record, protocol, source_hash):
         raise ValueError("Release receipt omits an independently audited study/condition")
 
 
+# Verify the released code and the fingerprints of the evidence files. A changed input invalidates
+# the previous readiness check.
 def training_gate(root, require_current_execution=True):
     protocol = protocol_config(root)
     path = root / READINESS
@@ -64,6 +71,8 @@ def training_gate(root, require_current_execution=True):
     # Check that the files used to approve training still have their recorded contents.
     for relative, expected in record["verified_files_sha256"].items():
         path = (root / relative).resolve()
+        # Check where the resolved path points before using it. A relative path can still lead
+        # outside the expected directory.
         if not path.is_relative_to(root.resolve()) or sha256_file(path) != expected:
             raise ValueError("Readiness evidence changed: " + relative)
     if require_current_execution and (C.REPO_ROOT != execution or git_is_dirty(C.REPO_ROOT)):
@@ -71,6 +80,8 @@ def training_gate(root, require_current_execution=True):
     return record
 
 
+# Load the requested configuration, refuse to reuse an existing output directory and open the
+# isolated inner dataset.
 def main(args):
     root = args.project_root.resolve()
     # This runner expects the original cluster workspace and coordinate directory.
@@ -83,6 +94,7 @@ def main(args):
     out = Path(cfg.out_dir)
     if out.exists():
         raise RuntimeError("Refusing to overwrite/restart an existing generalization run")
+    # Verify the cache, available GPU environment and model size before spending time on training.
     table, split, fingerprint, _ = load_inner(root, args.study)
     checked = cache_gate(root, args.study, cfg, table, split, fingerprint)
     runtime = runtime_manifest(C.REPO_ROOT)
@@ -94,6 +106,8 @@ def main(args):
     counts = capacity(model)
     if counts["trainable_parameters"] != protocol["neural_models"][args.condition]["parameters"]:
         raise ValueError("Frozen architecture capacity changed")
+    # Record the initialization and its provenance, then hand the verified configuration to the
+    # shared trainer for the actual fit.
     out.mkdir(parents=True)
     write_json(out / "revision_initialization.json", {
         "study": args.study, "condition": args.condition, "seed": args.seed,

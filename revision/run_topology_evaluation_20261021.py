@@ -92,6 +92,8 @@ def main(condition,smoke,authorization):
                     assert raw['molecule_ids'][:32].tolist()==ids
                     expected=neural_families(raw)
                     for family,value in values.items():
+                        # Compare the recomputed numbers with their reference values, allowing the
+                        # stated numerical tolerance.
                         np.testing.assert_allclose(value,expected[family][0,:32],rtol=1e-5,atol=1e-5)
                         differences[family]=float(np.max(abs(value-expected[family][0,:32])))
             records.append(dict(seed=member['seed'],selected_epoch=member['selected_epoch'],

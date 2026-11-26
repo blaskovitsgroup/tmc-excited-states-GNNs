@@ -41,6 +41,8 @@ def check_receipts(native, local, model, seed, ids_hash, native_hash, prediction
 
 def main(args):
     root = args.project_root.resolve()
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or args.model not in MODELS:
         raise ValueError("Unexpected project or model")
     destination = root / f"revision/protocol_original_ensemble_{args.model}.json"
@@ -52,6 +54,7 @@ def main(args):
     source_sha = sha256_file(snapshot / "source_manifest.json")
     verify_snapshot(root, snapshot.name, source_sha)
     verify_snapshot(root, EXPORT, EXPORT_SHA)
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(root / PROTOCOL) != PROTOCOL_SHA or sha256_file(snapshot / PROTOCOL) != PROTOCOL_SHA:
         raise ValueError("Export protocol changed")
     protocol = json.loads((root / PROTOCOL).read_text())

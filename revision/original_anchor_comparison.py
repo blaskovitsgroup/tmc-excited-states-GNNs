@@ -20,6 +20,8 @@ PROTOCOL = "revision/protocol_original_anchor_comparison.json"
 OUTPUT = "revision/results/original_anchor_comparison_validation"
 ORIGINALS = [*MODELS, "schnet_3d", "painn_3d"]
 CONDITIONS = [*("original_" + m for m in ORIGINALS), *CONTROLS]
+# List the pairs of conditions to compare. Each pair fixes the order of the two models when the
+# difference is reported.
 CONTRAST_GROUPS = {
     "graph_readout_and_capacity_vs_original": [
         [f"graph_{g}_{mode}", f"original_graph_{g}"]
@@ -33,6 +35,7 @@ CONTRAST_GROUPS = {
     "matched_graph_vs_original_painn": [[f"graph_{g}_matched_capacity", "original_painn_3d"]
                                          for g in ("baseline", "unatq", "dnatq")],
 }
+# Pass the pairs to the comparison routine in the order defined above.
 CONTRASTS = [pair for group in CONTRAST_GROUPS.values() for pair in group]
 
 
@@ -59,6 +62,7 @@ def load_condition(root, name, parent, table, split):
                 or record["ids_sha256"] != {k: object_sha256(split[k]) for k in ("train", "val")}):
             raise ValueError("Original ensemble scope/content changed")
         verify_snapshot(root, record["execution"], record["source_manifest_sha256"])
+        # Verify that the inputs are the same files used to define this calculation.
         for relative, digest in record["input_sha256"].items():
             if sha256_file(root / relative) != digest:
                 raise ValueError("Original ensemble evidence changed")
@@ -81,6 +85,7 @@ def load_condition(root, name, parent, table, split):
     histories = []
     for member in members:
         path = root / member["run_dir"] / "report.json"
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(path) != member["report_sha256"]:
             raise ValueError("Original history report changed")
         report = json.loads(path.read_text())

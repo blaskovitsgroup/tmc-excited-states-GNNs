@@ -12,6 +12,8 @@ from tmqmg_es.provenance import sha256_file
 def main(root):
     root = root.resolve()
     out = root / PROTOCOL
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or out.exists():
         raise ValueError("Isolated project and new protocol required")
     parent_path = root / "revision/protocol_original_anchor_comparison.json"
@@ -23,6 +25,7 @@ def main(root):
                  "revision/results/richer_ensembles_native_audit.json"]:
         bound[name] = sha256_file(root / name)
     for name, digest in bound.items():
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(root / name) != digest:
             raise ValueError("Changed inherited evidence: " + name)
     result = {"status": "frozen_before_richer_paired_analysis",

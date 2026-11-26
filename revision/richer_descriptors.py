@@ -26,17 +26,22 @@ EXTRA_SCALARS = tuple(n for n in GROUND_SCALARS if n not in
 PROTOCOL = "revision/protocol_richer_descriptors.json"
 
 
+# Check that the two protocol definitions agree with the development-only experiment and combine
+# their settings.
 def load_protocol(root):
     rich = json.loads((root / PROTOCOL).read_text())
     if rich["test_inference_authorized"] or rich["scope"] != "original_training_and_validation_only":
         raise ValueError("Invalid richer descriptor scope")
     base_path = root / rich["base_protocol"]
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(base_path) != rich["base_protocol_sha256"]:
         raise ValueError("Base descriptor protocol changed")
     base = json.loads(base_path.read_text())
     return {**base, **rich}
 
 
+# Expand a descriptor tier into ordered columns. Append ground-state scalars when requested and
+# verify the final feature count.
 def assemble_features(structural, blocks, parent, tier):
     # Expand the descriptor blocks in this tier into individual XGBoost columns.
     names = [n for block in tier["blocks"] for n in blocks[block]]
@@ -51,6 +56,8 @@ def assemble_features(structural, blocks, parent, tier):
     return features
 
 
+# Mark which molecules have the blocks required by this tier so performance can also be examined by
+# feature availability.
 def availability(preparation, parent, tier, all_blocks):
     # Track which descriptor blocks are available for each molecule.
     all_available = pd.DataFrame({block: preparation[f"{block}_status"].eq("available") for block in all_blocks})
@@ -64,6 +71,8 @@ def availability(preparation, parent, tier, all_blocks):
                          "common_complete": all_available.all(1) & gs_finite})
 
 
+# Verify the preparation records and feature files before aligning their rows with the development
+# molecules.
 def load_features(root, parent_path, parent, ids, tier_name, protocol):
     for relative, expected in protocol["input_files"].items():
         if sha256_file(root / relative) != expected:
@@ -79,9 +88,12 @@ def load_features(root, parent_path, parent, ids, tier_name, protocol):
     summary = json.loads((base / "summary.json").read_text())
     structural = pd.read_parquet(base / "features.parquet")
     preparation = pd.read_csv(base / "preparation.csv").set_index("id", verify_integrity=True)
+    # Check that the table has one unambiguous row per key before looking up or combining records.
     if (not structural.index.is_unique or set(structural.index) != set(ids)
             or set(preparation.index) != set(ids) or set(parent.index) != set(ids)):
         raise ValueError("Features contain missing, duplicate or nondevelopment IDs")
+    # Construct the requested tier and retain evidence of its column definitions, row identity and
+    # feature availability.
     structural, preparation, parent = structural.loc[ids], preparation.loc[ids], parent.loc[ids]
     if structural.columns.tolist() != [n for names in summary["blocks"].values() for n in names]:
         raise ValueError("Full feature schema changed")
@@ -97,6 +109,8 @@ def load_features(root, parent_path, parent, ids, tier_name, protocol):
     return features, provenance, groups
 
 
+# Enumerate tier, solvent mode and setting combinations. The scoring helper then measures validation
+# performance on specified subsets.
 def task_map(protocol, smoke=False):
     tiers = [protocol["tiers"][-1]["name"]] if smoke else [t["name"] for t in protocol["tiers"]]
     settings = ["original_fixed"] if smoke else [s["name"] for s in protocol["settings"]]
@@ -114,6 +128,8 @@ def subset_scores(y, mask, prediction, family, groups):
     return scores
 
 
+# Compare the running code with the released execution snapshot before using it to produce study
+# results.
 def check_execution(root):
     manifest_path = C.REPO_ROOT / "source_manifest.json"
     if not manifest_path.exists():
@@ -127,6 +143,8 @@ def check_execution(root):
     return sha256_file(manifest_path)
 
 
+# Check the identity and completeness of a saved search task. A short smoke run has a deliberately
+# smaller budget than a full candidate fit.
 def audit_task(root, folder, parent_path, protocol, expected_task, smoke):
     task = json.loads((folder / "task.json").read_text())
     tier, mode, setting_name = expected_task
@@ -150,6 +168,8 @@ def audit_task(root, folder, parent_path, protocol, expected_task, smoke):
     for family in protocol["families"]:
         path = folder / family
         report = json.loads((path / "report.json").read_text())
+        # Reconstruct the target and feature context for each saved family. Stored predictions must
+        # line up with the expected validation rows.
         expected = {"status": "complete", "scope": "development_only", "test_data_used": False, "smoke": smoke,
                     "tier": tier, "solvent_mode": mode, "family": family, "seed": protocol["tuning_seed"],
                     "setting": setting_name, "parameters": setting, "source_parent_sha256": sha256_file(parent_path),
@@ -164,6 +184,8 @@ def audit_task(root, folder, parent_path, protocol, expected_task, smoke):
         yt, mt = target_arrays(data.loc[splits["train"]], family)
         y, mask = target_arrays(data.loc[splits["val"]], family)
         with np.load(path / "validation_predictions.npz", allow_pickle=False) as saved:
+            # Compare predictions and scores with the saved audit evidence and collect one checked
+            # record per candidate family.
             score = verify_prediction(saved, splits["val"], y, mask, family)
             np.testing.assert_allclose(score, report["selection_score"], rtol=1e-12, atol=1e-12)
             ntrees, hashes = audit_fits(path, report, yt, mt, y, mask, mode, family, setting)
@@ -188,6 +210,8 @@ def audit_task(root, folder, parent_path, protocol, expected_task, smoke):
             "xgboost_version": xgb.__version__, "rows": rows}
 
 
+# Read the selected task and verify the prerequisites for the requested search stage before creating
+# its output directory.
 def main(args):
     root = args.project_root.resolve()
     if root.name != "V3_After_Rev":
@@ -213,6 +237,8 @@ def main(args):
     out = revision_output(root / f"revision/results/richer_descriptor_{stage}" / f"{tier}_{mode}_{setting}", root=root)
     if out.exists():
         raise RuntimeError("Refusing to overwrite richer descriptor evidence")
+    # Fit the target families with the chosen tier and setting. Save progress and record a failure if
+    # a family cannot finish.
     out.mkdir(parents=True)
     record = {"status": "running", "scope": "training_validation_only", "test_data_used": False, "smoke": args.smoke,
               "tier": tier, "solvent_mode": mode, "setting": setting, "seed": protocol["tuning_seed"], "task": args.task,
@@ -239,6 +265,7 @@ def main(args):
         raise
     finally:
         record["elapsed_seconds"] = time.monotonic() - start
+        # Parse the cluster or command-line options and dispatch the selected task.
         task_path.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n")
 
 

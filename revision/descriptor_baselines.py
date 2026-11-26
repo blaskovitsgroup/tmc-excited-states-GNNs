@@ -57,6 +57,7 @@ def target_arrays(table, family):
             suffix = "_eV" if family == "peak_energy" else ""
             y = table[[f"{prefix}_{r}_{solvent}{suffix}" for r in C.REGIONS]].to_numpy(float)
             if family != "peak_energy":
+                # Work with log(1 + x), which maps a zero to zero and compresses large values.
                 y = np.log1p(y)
             mask = table[[f"mask_peak_{r}_{solvent}" for r in C.REGIONS]].to_numpy(bool) & np.isfinite(y)
         elif family == "ct":
@@ -94,6 +95,8 @@ def selection_score(y, mask, prediction, family):
 
 def main(args):
     root = Path(getattr(args, "project_root", C.REPO_ROOT)).resolve()
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev":
         raise ValueError("Descriptor experiment root must be V3_After_Rev")
     out = revision_output(args.out, root=root)

@@ -26,11 +26,14 @@ READINESS_HASH = "1455b617926bc64087603d6aa58cd4fd2cc935e25476002290f0637a82495e
 
 
 def load_protocol(root):
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or sha256_file(root / PROTOCOL) != PROTOCOL_HASH:
         raise ValueError("Wrong project or changed generalization protocol")
     protocol = json.loads((root / PROTOCOL).read_text())
     if protocol["test_inference_authorized"] or protocol["held_domain_inference_authorized"]:
         raise ValueError("Preparation requires the original training-only protocol")
+    # Verify that the inputs are the same files used to define this calculation.
     for name, digest in protocol["input_sha256"].items():
         if sha256_file(root / name) != digest:
             raise ValueError("Frozen generalization source changed: " + name)
@@ -40,6 +43,7 @@ def load_protocol(root):
         raise ValueError("Generalization design differs from frozen study records")
     snapshot = C.REPO_ROOT / "source_manifest.json"
     if snapshot.exists():
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(C.REPO_ROOT / PROTOCOL) != PROTOCOL_HASH:
             raise ValueError("Execution and project protocol differ")
         for row in json.loads(snapshot.read_text())["files"]:
@@ -53,6 +57,8 @@ def inner_split(protocol, designs, original, name):
     if not record["new_training_required"]:
         raise ValueError("Full-data anchor must be reused, not prepared/refitted")
     design = designs[record["design"]]
+    # For a holdout, use the preassigned training and validation IDs. Related molecules excluded with
+    # the held-out group must stay out of both.
     if record["kind"] == "held_domain":
         parts = design["domains"][record["design_key"]]["partitions"]
         result = {p: list(parts[p]) for p in ("train", "val")}
@@ -61,6 +67,8 @@ def inner_split(protocol, designs, original, name):
         result = {"train": list(design["learning_subsets"][record["design_key"]]["train"]),
                   "val": list(original["val"])}
         forbidden = set(original["train"]) - set(result["train"])
+    # Check each inner partition against its original IDs, exclusions and recorded order before
+    # exposing it to the trainer.
     for part, ids in result.items():
         if (not ids or len(ids) != len(set(ids)) or not set(ids) <= set(original[part])
                 or set(ids) & forbidden or len(ids) != record["counts"][part]
@@ -72,6 +80,8 @@ def inner_split(protocol, designs, original, name):
 
 
 def selected_frame(frame, ids):
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if not frame.index.is_unique or not set(ids) <= set(frame.index) or len(ids) != len(set(ids)):
         raise ValueError("Missing/duplicate requested source row")
     result = frame.loc[ids].copy()
@@ -184,6 +194,8 @@ def load_inner(root, name, require_audit=True):
             or record["test_data_used"] or record["held_domain_targets_used"]):
         raise ValueError("Wrong inner table provenance")
     for relative, digest in record["files_sha256"].items():
+        # Check where the resolved path points before using it. A relative path can still lead
+        # outside the expected directory.
         if not (root / relative).resolve().is_relative_to(folder.resolve()) or sha256_file(root / relative) != digest:
             raise ValueError("Changed or foreign inner input file")
     split = json.loads((folder / "split.json").read_text())

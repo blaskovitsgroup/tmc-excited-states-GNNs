@@ -56,6 +56,7 @@ def audit_run(root, condition, seed):
         raise ValueError("Unfinished/invalid run or initialization record")
     checkpoint_path = folder / "best.pt"
     prediction_path = folder / "validation_energy_predictions.npz"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if (sha256_file(checkpoint_path) != report["checkpoint_sha256"]
             or sha256_file(checkpoint_path) != run["checkpoint_sha256"]
             or sha256_file(prediction_path) != report["validation_predictions_sha256"]):
@@ -114,6 +115,8 @@ def audit_run(root, condition, seed):
                     raise ValueError("Selected validation output outside frozen validity bounds")
                 mae = float(np.abs(observed.astype(float) - target.astype(float)).mean())
                 key = f"{solvent}_mae_eV" if family == "energy" else f"{solvent}_logf_mae"
+                # Compare the recomputed numbers with their reference values, allowing the stated
+                # numerical tolerance.
                 np.testing.assert_allclose(mae, report["final_validation"][key], atol=1e-12, rtol=1e-12)
                 metrics[key] = mae
                 predictions[f"{solvent}{suffix}"] = observed.copy()
@@ -161,6 +164,8 @@ def main(args):
         raise RuntimeError("Refusing to overwrite a training audit")
     record, model, cfg, table, split, fingerprint, saved = audit_run(root, args.condition, args.seed)
     if args.predict:
+        # This entry point expects the historical study directory name, even when the same files are
+        # available elsewhere.
         if root.name != "V3_After_Rev" or C.XYZ_DIR.resolve() != root / "revision/data/tmQM_2024/xyz":
             raise ValueError("Native inference requires the isolated xTB coordinates")
         manifest = C.REPO_ROOT / "source_manifest.json"

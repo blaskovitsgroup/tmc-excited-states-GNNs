@@ -49,6 +49,7 @@ def main(args):
              "test_eligibility": root / "protocol_test_eligibility.json"}
     audit = json.loads(paths["native_audit"].read_text())
     diagnostic = json.loads(paths["cache_diagnostic"].read_text())
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if diagnostic["audit_sha256"] != sha256_file(paths["native_audit"]):
         raise ValueError("Cache diagnostic audited different inputs")
     summary = json.loads(paths["optimization_summary"].read_text())

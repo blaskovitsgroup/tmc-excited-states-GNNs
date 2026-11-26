@@ -15,10 +15,12 @@ def main():
     coverage=read('revision/results/topology_outer_coverage_20261021/audit.json')
     sources=read('revision/data/generalization_evaluation_sources/task_066_outer.json')
     eligibility=read('revision/protocol_test_eligibility.json')
+    # Check that preparing the molecular inputs did not run a model or inspect the reference excitations.
     assert native['status']=='passed_native_target_free_paired_topology_inputs'
     assert not native['model_inference'] and not native['excited_state_targets_read']
     assert native['inventory_sha256']==hashes['revision/results/topology_outer_coverage_20261021/audit.json']
     assert native['source_manifest_sha256']==hashes['revision/data/generalization_evaluation_sources/task_066_outer.json']
+    # Account for the eligible test molecules in two groups: structures available for paired evaluation and structures missing from it.
     ids=coverage['available_ids']
     assert len(ids)==len(set(ids))==native['checked_count']==7136
     assert set(native['gml_sha256'])==set(ids)

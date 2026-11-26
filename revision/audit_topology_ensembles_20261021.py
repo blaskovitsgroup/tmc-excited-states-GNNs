@@ -21,6 +21,8 @@ def compare(a,b):
     elif isinstance(a,list):
         assert len(a)==len(b)
         for x,y in zip(a,b): compare(x,y)
+    # Compare the recomputed numbers with their reference values, allowing the stated numerical
+    # tolerance.
     elif isinstance(a,float): np.testing.assert_allclose(a,b,rtol=1e-11,atol=1e-12)
     else: assert a==b
 
@@ -63,6 +65,8 @@ def main():
             assert audit['seed']==local['seed']==member['seed'] and audit['condition']==condition
             assert audit['artifact_sha256']==member['artifact_sha256']
             assert sha256_file(folder/'predictions.npz')==member['prediction_sha256']==local['prediction_sha256']
+            # Read the saved predictions for this calculation. The model need not be trained again to
+            # check its scores.
             with np.load(folder/'predictions.npz',allow_pickle=False) as raw: arrays.append({k:raw[k].copy() for k in raw.files})
         aggregate={}
         for key,values in arrays[0].items():
@@ -74,6 +78,8 @@ def main():
         assert aggregate['molecule_ids'].tolist()==split['val']
         families=check_inner_arrays(aggregate,table,split)
         compare(families,frozen['family_metrics'])
+        # Join the pieces in their existing order. The resulting row or column positions follow that
+        # order.
         energies=np.concatenate([a['energy_prediction'].astype(np.float64) for a in arrays],axis=0)
         mean=np.average(energies,axis=0)
         variance=np.average((energies-mean)**2,axis=0)

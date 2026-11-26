@@ -15,6 +15,7 @@ def sha(path):
 
 
 def check_pair(score, left, right, count):
+    # Recompute the signed difference between the two errors and verify the number of molecules behind it.
     if abs(score['delta_mae'] - (left - right)) > 1e-10 or score['n_molecules'] != count:
         raise ValueError('Paired score or common-cohort denominator differs')
     if not score['ci95'][0] <= score['delta_mae'] <= score['ci95'][1]:
@@ -63,6 +64,7 @@ def build(root):
             rows.append(dict(task_id=task_id, label=label, solvent=solvent,
                 all30_mae_eV=energy['molecule_weighted_mae'], S1_mae_eV=energy['by_output'][0]['mae'],
                 visible_mae_eV=visible['mae'], all30_molecules=7424, visible_molecules=visible['n']))
+    # Look up each score by both experiment and solvent so the paired difference compares like with like.
     by_key = {(r['task_id'], r['solvent']): r for r in rows}
     comparisons = []
     for index in (86, 87):

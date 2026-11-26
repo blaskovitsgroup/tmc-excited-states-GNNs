@@ -6,6 +6,8 @@ from revision.descriptor_comparison_adapter import SHAPES
 
 
 def validate_ids_seeds(ids, seeds):
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if (not ids or len(ids) != len(set(ids)) or len(seeds) != 5
             or len(set(seeds)) != 5):
         raise ValueError("Nonempty unique IDs and exactly five unique seeds required")
@@ -20,6 +22,8 @@ def support_from_counts(counts, shared_solvents=False):
         if (values.shape != (2, shape[0]) or values.dtype.kind not in "iu"
                 or (values < 0).any()):
             raise ValueError("Invalid training-support counts")
+        # Reuse the same values across the requested dimensions so they line up with the entries
+        # being compared.
         result[family] = (np.broadcast_to(values.any(0), values.shape).copy()
                           if shared_solvents else values > 0)
     return result

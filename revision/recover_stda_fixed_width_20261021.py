@@ -14,6 +14,7 @@ def printed_rows(log):
         raise ValueError('Unexpected printed state table')
     block = log.split('state    eV', 1)[1].split('alpha tensor', 1)[0]
     rows = []
+    # Read the state table from the printed log using the original column positions.
     for line in block.splitlines()[1:]:
         if not line.strip():
             continue
@@ -32,6 +33,7 @@ def printed_rows(log):
 
 def main(native=False):
     root = Path(__file__).resolve().parents[1]
+    # Limit recovery to the archived SALTMO calculation so its output can be checked against the original receipt.
     case = root/'revision/results/stda_validation_20261020/case_025_SALTMO'
     original = case/'receipt.json'
     receipt = json.loads(original.read_text())

@@ -13,6 +13,8 @@ from tmqmg_es.provenance import object_sha256
 
 
 def check_saved(saved, table, ids, report):
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if saved["molecule_ids"].tolist() != ids:
         raise ValueError("Saved validation IDs/order differ")
     metrics = {}
@@ -30,6 +32,8 @@ def check_saved(saved, table, ids, report):
             raise ValueError("Unexpected missing original validation energy labels")
         error = np.abs(pred.astype(np.float64) - expected.astype(np.float64))
         mae = float(error.mean())
+        # Compare the recomputed numbers with their reference values, allowing the stated numerical
+        # tolerance.
         np.testing.assert_allclose(mae, report["final_validation"][f"{solvent}_mae_eV"], atol=1e-12, rtol=1e-12)
         metrics[solvent] = {"mae_eV": mae, "per_state_mae_eV": error.mean(0).tolist(),
                             "valid_labels_per_state": mask.sum(0).tolist()}

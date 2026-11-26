@@ -21,10 +21,13 @@ def load_run(folder, expected_ids):
         raise ValueError(f"Invalid run scope: {folder}")
     if record["smoke_limit"] is not None:
         raise ValueError("A smoke run is not a full evaluation")
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(folder / "predictions.npz") != record["predictions_sha256"]:
         raise ValueError(f"Prediction hash mismatch: {folder}")
     if sha256_file(C.REPO_ROOT / "manifests/final_ensemble_manifest.json") != record["ensemble_sha256"]:
         raise ValueError("Original ensemble changed")
+    # Read the saved predictions for this calculation. The model need not be trained again to check
+    # its scores.
     with np.load(folder / "predictions.npz", allow_pickle=False) as loaded:
         arrays = {key: loaded[key] for key in loaded.files}
     if arrays["molecule_ids"].tolist() != expected_ids:
@@ -40,9 +43,12 @@ def load_run(folder, expected_ids):
 
 
 def paired_group_interval(delta, groups, seed=20261013, resamples=2000):
+    # Assign each distinct value an integer index. Repeated values share an index and can be
+    # accumulated together.
     unique, inverse = np.unique(groups, return_inverse=True)
     sums = np.bincount(inverse, weights=delta, minlength=len(unique))
     counts = np.bincount(inverse, minlength=len(unique))
+    # Start the random draws from the recorded seed so the same calculation can be repeated.
     rng = np.random.default_rng(seed)
     draws = np.empty(resamples)
     for i in range(resamples):
@@ -105,6 +111,8 @@ def main(args):
         result = compare(arrays, baseline[model], identities.loc[ids, "identity_group"].to_numpy())
         stored = json.loads((args.results / name / "metrics.json").read_text())
         for s in C.SOLVENTS:
+            # Compare the recomputed numbers with their reference values, allowing the stated
+            # numerical tolerance.
             np.testing.assert_allclose(result["solvents"][s]["energy_mae_eV"], stored["solvents"][s]["energy_mae_eV"], atol=1e-7, rtol=1e-6)
         if condition in ("rigid", "permuted"):
             maximum = {}

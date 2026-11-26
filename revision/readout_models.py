@@ -11,6 +11,7 @@ from tmqmg_es.models.excitonnet import TMCExcitonNet
 
 
 def metal_indices(atomic_numbers, batch, n_graphs):
+    # Locate the metal atom in each molecule. Batching puts all atoms in one array, so each molecule needs its own index.
     metals = atomic_numbers.new_tensor([symbol_to_z(m) for m in C.TRANSITION_METALS])
     selected = torch.isin(atomic_numbers, metals)
     counts = scatter(selected.long(), batch, dim=0, dim_size=n_graphs, reduce="sum")
@@ -41,6 +42,7 @@ class MolecularReadout(nn.Module):
         if bool((counts == 0).any()):
             raise ValueError("Empty molecular graph")
         summed = h.new_zeros((n_graphs, h.shape[1]))
+        # Sum the atom vectors within each molecule, then divide by its atom count to obtain the molecular mean.
         summed.index_add_(0, batch, h)
         mean = summed / counts
         if self.kind == "mean":
@@ -50,6 +52,7 @@ class MolecularReadout(nn.Module):
         if metal_global is None or metal_global.shape != (n_graphs,):
             raise ValueError("Missing metal indices")
         metal = h[metal_global]
+        # Use the metal vector to weight the atoms in its own complex. The readout retains the mean, the metal, and this weighted summary.
         query = self.q(metal)[batch]
         alpha = softmax((query * self.k(h)).sum(-1) / h.shape[1]**0.5, batch)
         pooled = h.new_zeros((n_graphs, h.shape[1]))

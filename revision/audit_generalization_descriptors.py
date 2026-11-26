@@ -18,6 +18,8 @@ from tmqmg_es.provenance import git_commit, git_is_dirty, object_sha256, sha256_
 
 
 def independent_metrics(y, mask, prediction, family, support):
+    # Reuse the same values across the requested dimensions so they line up with the entries being
+    # compared.
     valid = mask & np.broadcast_to(support, mask.shape)
     metrics = []
     for k in range(y.shape[-1]):
@@ -71,6 +73,7 @@ def check_targets(actual, expected, family, raw=None, native=False):
         return record
     if native or family not in ("peak_logf", "peak_logwidth") or raw is None:
         raise ValueError("Untransformed/native targets must match exactly")
+    # Work with log(1 + x), which maps a zero to zero and compresses large values.
     np.testing.assert_allclose(np.log1p(raw), expected, atol=0, rtol=0, equal_nan=True)
     # libm/SIMD log1p can differ between arm64 and x86_64. Resolve only the
     # mismatches against a separate 100-digit reference; never relax replay.
@@ -143,6 +146,7 @@ def audit(root, study, tier, execution, source_hash, native_replay=False, stage=
     files = {r["path"]: r["sha256"] for r in manifest["files"]}
     for name in ("revision/generalization_descriptors.py",
                  "revision/descriptor_baselines.py", "revision/generalization_inputs.py"):
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(C.REPO_ROOT / name) != files[name]:
             raise ValueError("Audit implementation differs from frozen execution")
     protocol, _, _ = load_protocol(root)
@@ -261,6 +265,8 @@ def audit(root, study, tier, execution, source_hash, native_replay=False, stage=
                     if fit["effective_early_stopping_rounds"] and int(booster.attr("best_iteration")) != fit["best_iteration"]:
                         raise ValueError("Saved estimator selected iteration changed")
                 replay = postprocess(raw, family).reshape(v.shape)
+                # Compare the recomputed numbers with their reference values, allowing the stated
+                # numerical tolerance.
                 np.testing.assert_allclose(replay, v, rtol=0, atol=0, equal_nan=True)
                 compare_optional(fit["unclipped_min"], float(raw.min()) if supported else None)
                 compare_optional(fit["unclipped_max"], float(raw.max()) if supported else None)
@@ -268,6 +274,8 @@ def audit(root, study, tier, execution, source_hash, native_replay=False, stage=
                     raise ValueError("Clipping count differs")
         score, metrics, nvalid = independent_metrics(yp, mp, prediction, family, expected_support)
         compare_optional(report["selection_score"], score)
+        # Walk the inputs together. Strict pairing catches different lengths instead of silently
+        # dropping trailing entries.
         for a, b in zip(report["per_output_metric"], metrics, strict=True):
             compare_optional(a, b)
         if (report["eligible_validation_labels"] != int(mp.sum()) or report["scored_validation_labels"] != nvalid

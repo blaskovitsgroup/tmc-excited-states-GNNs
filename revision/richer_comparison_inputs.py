@@ -31,6 +31,8 @@ def member_summary(arrays, validation, seeds, manifest):
 
 def load_condition(root, name, parent, table, split):
     path = root / OUTPUT
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or sha256_file(path) != MANIFEST_SHA:
         raise ValueError("Isolated root and frozen richer manifest required")
     record = json.loads(path.read_text())
@@ -56,6 +58,7 @@ def load_condition(root, name, parent, table, split):
         receipts.append({k: v for k, v in receipt.items() if k != "runtime"})
     close(*receipts)
     for relative, digest in record["verified_files_sha256"].items():
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(root / relative) != digest:
             raise ValueError("Changed bound descriptor evidence: " + relative)
     model = record["models"][name]

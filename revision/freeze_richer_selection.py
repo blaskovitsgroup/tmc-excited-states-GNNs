@@ -25,15 +25,20 @@ AUDIT_EXECUTION = "richer_final_preparation_20261014"
 AUDIT_SOURCE_SHA = "421a4cd6bb78717e7357b220319bc10dfde775d905a795180df8a98e9c613992"
 
 
+# Verify that the independent audit came from the expected code before using its results to select
+# models.
 def verify_auditor_source(root, local):
     # The independent auditor was written after the training snapshot froze.
     verify_snapshot(root, AUDIT_EXECUTION, AUDIT_SOURCE_SHA)
     path = root / "revision/executions" / AUDIT_EXECUTION / "revision/audit_richer_predictions.py"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if local.get("script_sha256") != sha256_file(path):
         raise ValueError("Independent audit source differs from frozen preparation")
     return sha256_file(path)
 
 
+# Check that the selection covers the prescribed candidates and groups. Each tier, solvent mode and
+# target family needs a traceable choice.
 def check_selection(selection, protocol):
     if (selection["status"] != "frozen_validation_selection" or selection["scope"] != "richer_training_validation_only"
             or selection["test_data_used"] or selection["test_inference_authorized"]
@@ -50,6 +55,8 @@ def check_selection(selection, protocol):
         raise ValueError("All 320 unique audited candidates required")
     selected = selection["selected"]
     if [(r["tier"], r["solvent_mode"], r["family"]) for r in selected] != expected:
+        # For each candidate, check its settings, seed, tree counts and scores against the protocol.
+        # Check the recorded winner against the candidate group.
         raise ValueError("All 80 ordered task-family choices required")
     for row in rows:
         params = next(s for s in protocol["settings"] if s["name"] == row["setting"])
@@ -68,6 +75,8 @@ def check_selection(selection, protocol):
             raise ValueError("Frozen winner violates validation score/complexity tie rule")
 
 
+# Check the fingerprints of the supporting files so a selection cannot silently point to changed
+# predictions or estimators.
 def verify_selection_files(root, selection):
     protocol = load_protocol(root)
     required = {PROTOCOL, protocol["base_protocol"], "outputs/phase1/splits/development.json",
@@ -81,13 +90,19 @@ def verify_selection_files(root, selection):
         raise ValueError("Incomplete selection evidence bindings")
     for relative, digest in selection["verified_files_sha256"].items():
         path = (root / relative).resolve()
+        # Check where the resolved path points before using it. A relative path can still lead
+        # outside the expected directory.
         if not path.is_relative_to(root.resolve()) or sha256_file(path) != digest:
             raise ValueError("Selected evidence changed: " + relative)
 
 
+# Open the frozen search evidence and require a complete development-only audit. Existing output
+# cannot be overwritten by another selection.
 def main(args):
     root = args.project_root.resolve()
     out = root / SELECTION
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or out.exists():
         raise ValueError("Isolated project and new selection required")
     verify_snapshot(root, C.REPO_ROOT.name, sha256_file(C.REPO_ROOT / "source_manifest.json"))
@@ -98,12 +113,14 @@ def main(args):
     protocol_hash = sha256_file(root / PROTOCOL)
     local_path = root / "revision/results/richer_descriptor_search_local_audit.json"
     local = json.loads(local_path.read_text())
+    # Require the validation search record to say that it did not use the test set.
     expected = {"status": "passed", "stage": "search", "scope": "training_validation_only", "test_data_used": False,
                 "test_inference_authorized": False, "n_task_families": 320, "protocol_sha256": protocol_hash,
                 "source_manifest_sha256": SEARCH_SHA,
                 "script_sha256": verify_auditor_source(root, local)}
     if any(local.get(k) != v for k, v in expected.items()) or len(local["rows"]) != 320:
         raise ValueError("Complete independent richer-search audit required before selection")
+    # Match the observed candidate keys with all expected combinations before comparing their scores.
     keys = [(r["tier"], r["mode"], r["setting"], r["family"]) for r in local["rows"]]
     expected_keys = {(*task, f) for task in task_map(protocol) for f in protocol["families"]}
     if len(set(keys)) != 320 or set(keys) != expected_keys:
@@ -112,6 +129,8 @@ def main(args):
     data, split = load_development(root)
     files, rows = {}, []
 
+    # Record each evidence file's fingerprint as it is opened. The resulting selection can then
+    # identify exactly which artifacts it used.
     def bind(path, expected_hash=None):
         digest = sha256_file(path)
         if expected_hash is not None and digest != expected_hash:
@@ -122,6 +141,7 @@ def main(args):
     bind(local_path)
     for tier, mode, setting in task_map(protocol):
         folder = root / "revision/results/richer_descriptor_search" / f"{tier}_{mode}_{setting}"
+        # Reconcile candidate reports and model files with their independent audit records.
         task = bind(folder / "task.json")
         audit_path = folder / "audit.json"
         native = bind(audit_path, local["native_receipts_sha256"][str(audit_path.relative_to(root))])
@@ -141,9 +161,13 @@ def main(args):
                 raise ValueError("Native Booster binding differs from report")
             if report["seed"] != protocol["tuning_seed"] or report["test_data_used"]:
                 raise ValueError("Wrong seed or selection scope")
+            # Recompute the score from saved validation predictions and choose a setting within each
+            # tier, solvent treatment and target family.
             y, mask = target_arrays(data.loc[split["val"]], family)
             with np.load(prediction, allow_pickle=False) as saved:
                 score = verify_prediction(saved, split["val"], y, mask, family)
+                # Compare the recomputed numbers with their reference values, allowing the stated
+                # numerical tolerance.
                 np.testing.assert_allclose([score] * 3, [independent["score"], row["score"], report["selection_score"]], rtol=1e-12, atol=1e-12)
             rows.append(row)
     selected = [choose([r for r in rows if (r["tier"], r["solvent_mode"], r["family"]) == key],
@@ -151,6 +175,8 @@ def main(args):
                 for key in product([t["name"] for t in protocol["tiers"]], protocol["solvent_modes"], protocol["families"])]
     for relative in (PROTOCOL, protocol["base_protocol"], "outputs/phase1/splits/development.json",
                      "outputs/phase1/data_fingerprint.json", *protocol["input_files"]):
+        # Write the frozen choices, their provenance and the remaining seeds to fit. The tuning-seed
+        # member is reused.
         bind(root / relative)
     result = {"status": "frozen_validation_selection", "scope": "richer_training_validation_only",
               "created_utc": datetime.now(timezone.utc).isoformat(), "test_data_used": False,

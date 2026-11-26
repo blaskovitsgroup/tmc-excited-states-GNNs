@@ -23,6 +23,8 @@ def check_score(y, prediction, record):
     if len(y) >= 2 and total > 0:
         values["r2"] = 1 - np.square(residual).sum() / total
     for key, value in values.items():
+        # Compare the recomputed numbers with their reference values, allowing the stated numerical
+        # tolerance.
         np.testing.assert_allclose(record[key], value, rtol=1e-9, atol=1e-10)
 
 
@@ -31,6 +33,7 @@ def audit(root, task_id):
     transfer = json.loads((directory / "local_transfer_audit.json").read_text())
     assert transfer["run_sha256"] == sha256_file(directory / "run.json")
     record = json.loads((directory / "run.json").read_text())
+    # Verify the saved outputs against the run record before interpreting their values.
     for name, digest in record["output_sha256"].items():
         assert sha256_file(directory / name) == digest
     table, task, cohort, receipt = load_outer_table(
@@ -38,6 +41,8 @@ def audit(root, task_id):
         record["source_manifest_sha256"])
     metrics = json.loads((directory / "metrics.json").read_text())
     families = json.loads((root / "revision/protocol_generalization_evaluation.json").read_text())["families"]
+    # Read the saved predictions for this calculation. The model need not be trained again to check
+    # its scores.
     with np.load(directory / "predictions.npz", allow_pickle=False) as data:
         assert data["molecule_ids"].tolist() == cohort["ids"]
         for family in families:

@@ -12,6 +12,7 @@ STUDIES = ('learning_0.01', 'learning_0.1', 'learning_0.5', 'learning_1.0')
 SOLVENTS = ('gasphase', 'acetone')
 
 
+# Validate the expected counts and numeric ranges of each reported row.
 def check_row(row):
     if row['n'] != 7424 or row['visible_n'] != {'gasphase': 3097, 'acetone': 3046}[row['solvent']]:
         raise ValueError('Changed cohort or visible support')
@@ -21,6 +22,7 @@ def check_row(row):
         raise ValueError('Invalid saved error')
 
 
+# Check that every paired comparison has a finite estimate and a properly ordered interval.
 def check_contrast(score, left, right, field):
     if left['ids_sha256'] != right['ids_sha256']:
         raise ValueError('Contrasts need identical ordered cohorts')
@@ -32,6 +34,8 @@ def check_contrast(score, left, right, field):
         raise ValueError('Invalid saved interval')
 
 
+# Load the plan and verified files through a helper that checks their fingerprints before reading
+# them.
 def build(root):
     hashes = {}
     def read(name, expected=None):
@@ -45,8 +49,10 @@ def build(root):
     assert pair_audit['status'] == 'passed_available_contrast_crosscheck'
     pairs = read('revision/results/available_final_contrasts_20261020_2220.json', pair_audit['result_sha256'])
     plan = read('revision/protocol_generalization_evaluation.json', pairs['protocol_sha256'])
+    # Select the learning-size tasks, then retrieve each completed run and its independent audit.
     coverage = read('revision/results/final_evaluation_audit_coverage_20261020_2222.json')
     covered = {r['task_id']: r for r in coverage['results']}
+    # Select the planned studies by identifier and read their saved scores.
     tasks = [t for t in plan['tasks'] if t['study'] in STUDIES]
     assert len(tasks) == 23
     rows, run_hashes = [], {}
@@ -58,6 +64,7 @@ def build(root):
         for name, digest in covered[tid]['audits'].items():
             read(base+name, digest)
         assert all(run[k] == task[k] for k in ('study', 'condition', 'cohort'))
+        # Extract the energy and other reported measurements for the correct cohort and solvent.
         assert run['cohort'] == 'eligible_original_test'
         metrics = read(base+'metrics.json', run['output_sha256']['metrics.json'])
         for solvent in SOLVENTS:
@@ -72,6 +79,7 @@ def build(root):
             rows.append(row)
     assert len({r['ids_sha256'] for r in rows}) == 1
     by_task = {(r['task_id'],r['solvent']): r for r in rows}
+    # Match the paired comparisons to the audited task results before arranging them for publication.
     selected_pairs = []
     for pair in pairs['results']:
         spec = pair['specification']
@@ -87,6 +95,7 @@ def build(root):
     unavailable = plan['unavailable_conditions']
     assert len(unavailable) == 1 and unavailable[0]['study'] == 'learning_0.1' and unavailable[0]['condition'] == 'painn_3d'
     assert unavailable[0]['failed_seeds'] == [1409281222, 2696188251]
+    # Write the machine-readable results and format the table for each solvent.
     output = root/'revision/tables/audited_learning_20261021'
     output.mkdir(exist_ok=False)
     result = dict(status='exported_from_audited_metrics', rows=rows, paired_comparisons=selected_pairs,
@@ -104,6 +113,8 @@ def build(root):
             r'. Counts are actual training molecules, not nominal subset percentages. Graph models are capacity-matched. The unavailable PaiNN condition retains both failed fixed seeds; no reduced ensemble or imputation is used.}}',
             r'\label{tab:learning_'+solvent+'}',r'\begin{tabular}{llrrr}',r'\toprule',
             r'Training $n$ & Model & All30 & S$_1$ & Visible peak \\',r'\midrule']
+        # Fill in the training-size and model combinations. An unavailable PaiNN result is
+        # represented explicitly instead of inventing a score.
         for study in STUDIES:
             for condition,label in LABELS.items():
                 row = by_key.get((study,condition,solvent))

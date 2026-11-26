@@ -38,6 +38,7 @@ class PrecisionReadout(MetalAttentionReadout):
 @torch.inference_mode()
 def main(args):
     table, split = load_development(C.REPO_ROOT)
+    # Draw the diagnostic molecules from validation. The final test molecules play no part in this numerical check.
     ids = args.ids or split["val"][:32]
     if not set(ids) <= set(split["val"]):
         raise ValueError("Precision controls must use validation IDs")
@@ -48,6 +49,7 @@ def main(args):
     ensemble = json.loads((C.REPO_ROOT / "manifests/final_ensemble_manifest.json").read_text())
     report = {"inputs": {"ids": ids, "device": str(device), "script_sha256": sha256_file(Path(__file__))}}
     angle = .731
+    # Rotate the same coordinates around the z axis to test how stable the model outputs are under a change of orientation.
     rotation = torch.tensor([[np.cos(angle), -np.sin(angle), 0], [np.sin(angle), np.cos(angle), 0], [0, 0, 1]], dtype=torch.float64, device=device)
     for name in ("schnet_3d", "painn_3d"):
         members = []

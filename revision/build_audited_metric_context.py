@@ -14,6 +14,7 @@ SHORT = {65: 'PaiNN', 66: 'Conn.', 67: 'u-NatQ', 68: 'd-NatQ',
 
 
 def validate_energy(report):
+    # Each of the 7,424 complexes contributes 30 state energies to the pooled score.
     if len(report['by_output']) != 30 or report['pooled']['n'] != 7424 * 30:
         raise ValueError('Incomplete energy state inventory')
     for state in report['by_output']:
@@ -24,6 +25,7 @@ def validate_energy(report):
 
 
 def validate_spectra(report):
+    # Spectrum scores depend on the energy grid and peak broadening. Verify those settings before comparing the reported values.
     if report['grid_eV'] != [0.5, 8.0] or report['grid_points'] != 256 or report['sigma_eV'] != 0.2:
         raise ValueError('Spectral convention changed')
     for solvent in SOLVENTS:

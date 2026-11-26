@@ -18,6 +18,7 @@ from tmqmg_es.provenance import object_sha256, sha256_file
 INVENTORY_SHA = "a3005d4bacaefce7a36b06f500b4c70b5266011389db945aa3d085b6bbb6a35b"
 AUDIT_SHA = "0df73696d3a7f6829724cb6ef3bc877b08c7d13e1d97330cc3c86b731c70f3de"
 AUDIT_SOURCE = "4803c85c4e31825a93fed277188e03a1e54022ef19587bb8bc71a58ee465cd0f"
+# Give each study an explicit ligand definition so the selection can be reproduced.
 LIGANDS = {
     "triphenylphosphine": {
         "unbound_identity_smiles": "P(c1ccccc1)(c1ccccc1)c1ccccc1",
@@ -30,16 +31,21 @@ LIGANDS = {
 }
 
 
+# Convert a ligand structure to a canonical molecular string. Different input atom orders should
+# produce the same lookup key.
 def identity_key(smiles):
     mol = Chem.AddHs(Chem.MolFromSmiles(smiles))
     for atom in mol.GetAtoms():
         atom.SetNoImplicit(True)
     mol.UpdatePropertyCache(strict=False)
     Chem.FastFindRings(mol)
+    # Canonical ordering keeps atom order from deciding ligand identity.
     return Chem.MolToSmiles(mol, canonical=True, isomericSmiles=False,
                            allHsExplicit=True, allBondsExplicit=True)
 
 
+# Identify development molecules whose ligands are known. Exclude entire related groups when some
+# ligand identities cannot be established.
 def known_identity_pool(split, groups, rows):
     pool = set(split["train"]) | set(split["val"])
     if len(rows) != len(pool) or {r["id"] for r in rows} != pool:
@@ -52,6 +58,7 @@ def known_identity_pool(split, groups, rows):
                    "unknown_identity_group_companions": sorted(blocked - unknown)}
 
 
+# Verify the ligand inventory and the evidence for its preparation before making a new split.
 def main(args):
     root = C.REPO_ROOT
     out = revision_output(args.out)
@@ -59,6 +66,7 @@ def main(args):
         raise RuntimeError("Refusing to overwrite ligand split design")
     inventory_path = root / "revision/results/development_ligand_inventory.json"
     audit_path = root / "revision/results/development_ligand_inventory_native_audit.json"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(inventory_path) != INVENTORY_SHA or sha256_file(audit_path) != AUDIT_SHA:
         raise ValueError("Unexpected ligand inventory or audit")
     audit = json.loads(audit_path.read_text())
@@ -75,9 +83,12 @@ def main(args):
     inventory = json.loads(inventory_path.read_text())
     base_path = root / "revision/results/development_domain_split_design.json"
     base = json.loads(base_path.read_text())
+    # Verify that the inputs are the same files used to define this calculation.
     for relative, digest in base["input_sha256"].items():
         if sha256_file(root / relative) != digest:
             raise ValueError("Development split source changed")
+    # Combine the original development assignments with identity and geometry groups to construct the
+    # eligible pool.
     split = json.loads((root / "outputs/phase1/splits/development.json").read_text())
     identity = pd.read_csv(root / "outputs/phase1/splits/identity_groups.csv", usecols=["id", "identity_group"])
     links = json.loads((root / "revision/results/all_geometry_overlap_components.json").read_text())["all_distinct_id_links"]
@@ -88,6 +99,8 @@ def main(args):
                               columns=["id", "metal_center", "charge", "n_atoms"]).set_index("id", verify_integrity=True)
     entries = {row["key_sha256"]: row for row in inventory["ligand_identities"]}
     domains = {}
+    # Find molecules containing the selected exact ligand and compare those IDs with the saved
+    # inventory. Then withhold the groups they touch.
     for name, definition in LIGANDS.items():
         key = identity_key(definition["unbound_identity_smiles"])
         if hashlib.sha256(key.encode()).hexdigest() != definition["key_sha256"]:
@@ -99,6 +112,8 @@ def main(args):
             raise ValueError("Inventory row and key-index ligand selectors disagree")
         parts = domain_split(known, groups, selected)
         held = metadata.loc[parts["held_out_domain"]]
+        # Save the partitions, coverage and selection rules so later workers can train and evaluate
+        # against the same definition.
         domains[name] = {"definition": {**definition, "key": key}, "partitions": parts,
                          "counts": {p: len(ids) for p, ids in parts.items()},
                          "ids_sha256": {p: object_sha256(ids) for p, ids in parts.items()},

@@ -20,6 +20,8 @@ FAMILIES = ("energy", "logf", "band", "peak_energy", "peak_logf", "peak_logwidth
 
 def check_arrays(arrays, table, ids):
     _validate_prediction_arrays(arrays, "painn_3d", 1, len(ids))
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if arrays["molecule_ids"].tolist() != ids:
         raise ValueError("Validation IDs/order differ")
     rows = {}
@@ -34,6 +36,8 @@ def check_arrays(arrays, table, ids):
         if family == "peak_logwidth":
             # Cache stores float32 widths, then native Torch applies log1p.
             tolerance = 8 * np.finfo(np.float32).eps
+            # Compare the recomputed numbers with their reference values, allowing the stated
+            # numerical tolerance.
             np.testing.assert_allclose(observed, expected, rtol=tolerance, atol=tolerance, equal_nan=True)
         else:
             np.testing.assert_equal(observed, expected)
@@ -42,6 +46,8 @@ def check_arrays(arrays, table, ids):
         elif family == "ct":
             observed_mask = arrays["ct_mask"][..., None].astype(bool)
         elif family == "nto":
+            # Reuse the same values across the requested dimensions so they line up with the entries
+            # being compared.
             observed_mask = np.broadcast_to(arrays["nto_mask"][..., None], y.shape).astype(bool) & np.isfinite(observed)
         elif family == "band":
             observed_mask = np.ones_like(mask)
@@ -89,6 +95,7 @@ def main(args):
         raise ValueError("Native receipt uses another trained checkpoint/protocol")
     verify_snapshot(root, "xtb_validation_20261014", receipt["audit_execution_sha256"])
     prediction_path = folder / "predictions.npz"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(prediction_path) != receipt["prediction_sha256"]:
         raise ValueError("Retrieved neural predictions changed")
     with np.load(prediction_path, allow_pickle=False) as saved:

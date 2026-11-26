@@ -38,6 +38,7 @@ def main(args):
     if eligibility["test_inference_authorized"] or eligibility["prediction_errors_used_for_selection"]:
         raise ValueError("Invalid MLIP eligibility scope")
     for relative, digest in eligibility["evidence_sha256"].items():
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(root / relative) != digest:
             raise ValueError(f"MLIP eligibility evidence changed: {relative}")
 
@@ -47,6 +48,8 @@ def main(args):
     digest_key = "paired_uff_cohort_sha256" if args.cohort == "paired_856" else "ids_sha256"
     if object_sha256(ids) != eligibility[digest_key]:
         raise ValueError("MLIP cohort hash mismatch")
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if ids != [m for m in splits["val"] if m in set(ids)]:
         raise ValueError("MLIP cohort is not the ordered validation subset")
     if args.limit:

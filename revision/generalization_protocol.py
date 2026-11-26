@@ -42,6 +42,8 @@ def study_records(covariate, ligand, split):
     previous = set()
     for fraction, subset in covariate["learning_subsets"].items():
         ids = subset["train"]
+        # Check the requested molecule IDs against the recorded IDs before using positions to match
+        # the rows.
         if (len(ids) != len(set(ids)) or not previous <= set(ids) <= set(split["train"])
                 or object_sha256(ids) != subset["ids_sha256"] or len(ids) != subset["molecules"]):
             raise ValueError("Invalid nested learning subset")
@@ -76,17 +78,21 @@ def compute_budget(studies):
 
 def freeze(root):
     output = root / "revision/protocol_generalization.json"
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or output.exists():
         raise ValueError("Wrong root or existing frozen generalization protocol")
     inputs, designs = {}, {}
     for kind, (design_file, audit_file) in DESIGNS.items():
         design = json.loads((root / design_file).read_text())
         audit = json.loads((root / audit_file).read_text())
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if (audit["status"] != "passed" or audit["design_sha256"] != sha256_file(root / design_file)
                 or design["original_test_ids_included"] or design["excited_state_target_columns_read"]
                 or design["models_trained"] or design["domain_predictions_performed"]
                 or audit["test_inference_authorized"]):
             raise ValueError("Unverified/outcome-informed split design")
+        # Verify that the inputs are the same files used to define this calculation.
         for relative, digest in design["input_sha256"].items():
             if sha256_file(root / relative) != digest:
                 raise ValueError(f"Split source changed: {relative}")

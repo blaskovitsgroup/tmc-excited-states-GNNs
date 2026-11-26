@@ -40,6 +40,7 @@ def paired(delta, groups, bootstrap):
 
 def ensemble(arrays):
     result = {key: arrays[key].astype(np.float64).mean(0) for key in PREDICTION_HEADS}
+    # Undo the log(1 + x) transform before working in the original units.
     result["raw_f_prediction"] = np.expm1(result["logf_prediction"])
     if not all(np.isfinite(v).all() for v in result.values()):
         raise ValueError("Nonfinite ensemble output; no clipping")
@@ -101,6 +102,7 @@ def evaluate(validation, prediction, fitted, groups, bootstrap):
 
 
 def context(root):
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(root / PROTOCOL) != sha256_file(C.REPO_ROOT / PROTOCOL):
         raise ValueError("Comparison protocol differs from frozen execution")
     protocol = json.loads((root / PROTOCOL).read_text())
@@ -109,6 +111,7 @@ def context(root):
             or protocol["states"] != 30 or protocol["solvents"] != list(C.SOLVENTS)
             or protocol["baseline_protocol_sha256"] != sha256_file(root / "revision/protocol_trivial_baselines.json")):
         raise ValueError("Wrong comparison scope")
+    # Verify that the inputs are the same files used to define this calculation.
     for name, digest in protocol["input_sha256"].items():
         if sha256_file(root / name) != digest:
             raise ValueError("Changed comparison input: " + name)
@@ -152,6 +155,8 @@ def load_run(root, name, protocol, table, ids):
             or record["ensemble_sha256"] != protocol["input_sha256"]["manifests/final_ensemble_manifest.json"]
             or f'{record["model"]}_{record["condition"]}_r{record["replicate"]}' != name):
         raise ValueError("Wrong prediction scope/ensemble/condition")
+    # Read the saved predictions for this calculation. The model need not be trained again to check
+    # its scores.
     with np.load(folder / "predictions.npz", allow_pickle=False) as saved:
         arrays = {k: saved[k] for k in saved.files}
     _validate_prediction_arrays(arrays, record["model"], len(protocol["seeds"]), len(ids))

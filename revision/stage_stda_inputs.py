@@ -25,11 +25,13 @@ def main():
     assert sha(match_path) == matching['matched_table_sha256']
     with match_path.open() as stream:
         expected = {row['id']: row['dft_sha256'] for row in csv.DictReader(stream)}
+    # Use the parameter inventory and validation split to determine which elements and molecules are eligible.
     allowed = set(json.loads((root / 'revision/results/stda_parameter_inventory_20261020.json').read_text())['common_explicit_atomic_numbers'])
     val = set(json.loads((root / 'outputs/phase1/splits/development.json').read_text())['val'])
     dest.mkdir()
     (dest / 'xyz').mkdir()
     rows = []
+    # Stage coordinates for the previously selected molecules in the order recorded by the protocol.
     for original in protocol['records']:
         row = dict(original)
         molecule_id = row['id']

@@ -20,6 +20,8 @@ class FeatureUnavailable(ValueError):
     pass
 
 
+# Read the specified atomic-property constants from the verified source so descriptor values use the
+# recorded definitions.
 def atomic_constants(vendor, protocol):
     for name, expected in protocol["molsimplify"]["files"].items():
         if sha256_file(vendor / name) != expected:
@@ -38,6 +40,8 @@ def atomic_constants(vendor, protocol):
     return values
 
 
+# Find the single transition metal. The helper below summarizes an array by its minimum, mean, spread
+# and maximum.
 def unique_metal(z):
     indices = np.flatnonzero(np.isin(z, METAL_Z))
     if len(indices) != 1:
@@ -51,6 +55,8 @@ def summaries(values, prefix):
             for stat, function in (("min", np.min), ("mean", np.mean), ("std", np.std), ("max", np.max))}
 
 
+# Check atom numbers and XYZ dimensions, then center the coordinates on the metal. Distances now
+# describe the metal's local environment.
 def geometry_features(z, pos, charge):
     z, pos = np.asarray(z), np.asarray(pos, float)
     if (z.ndim != 1 or pos.shape != (len(z), 3) or not np.isfinite(pos).all()
@@ -67,6 +73,8 @@ def geometry_features(z, pos, charge):
     radii = np.array([pt.GetRcovalent(int(number)) for number in z])
     # Estimate the first coordination shell from distances and covalent radii.
     shell = other & (distances <= 1.25 * (radii + radii[metal]))
+    # Build composition and distance summaries. Counting elements keeps two geometrically similar
+    # complexes with different compositions distinguishable.
     result = {"geom_charge": float(charge), "geom_n_atoms": float(len(z)),
               "geom_n_electrons": float(z.sum() - charge),
               "geom_standard_mass": float(sum(pt.GetAtomicWeight(int(number)) for number in z))}
@@ -87,6 +95,8 @@ def geometry_features(z, pos, charge):
     return result
 
 
+# Parse the supplied molecular structure and reconcile its atoms and charge with the expected complex
+# before using its connectivity.
 def supplied_molecule(smiles, expected_z, charge):
     if not isinstance(smiles, str) or not smiles.strip():
         raise FeatureUnavailable("missing_smiles")
@@ -121,6 +131,8 @@ def coordinating_fragments(adjacency, metal):
     return fragments
 
 
+# Assign numerical properties to atoms. These columns supply the factors used in the graph-distance
+# descriptors.
 def property_matrix(z, adjacency, constants):
     pt = Chem.GetPeriodicTable()
     symbols = [pt.GetElementSymbol(int(number)) for number in z]
@@ -132,6 +144,8 @@ def property_matrix(z, adjacency, constants):
     return np.column_stack([z, chi, adjacency.sum(1), np.ones(len(z)), radii]).astype(float)
 
 
+# Combine properties of atoms separated by a given number of bonds. This distinguishes immediate
+# neighbors from atoms farther away in a ligand.
 def rac_primitives(adjacency, properties):
     adjacency = np.asarray(adjacency, bool)
     properties = np.asarray(properties, float)
@@ -150,6 +164,8 @@ def rac_primitives(adjacency, properties):
     return np.stack(products, axis=-1), np.stack(differences, axis=-1)
 
 
+# Aggregate those correlations for the specified molecular regions and give each quantity a stable
+# feature name.
 def rac_features(z, adjacency, metal, constants):
     products, differences = rac_primitives(adjacency, property_matrix(z, adjacency, constants))
     fragments = coordinating_fragments(adjacency, metal)
@@ -171,12 +187,15 @@ def rac_features(z, adjacency, metal, constants):
     return result
 
 
+# Count molecular substructures for the whole-complex fingerprint.
 def whole_count_fingerprint(mol):
     generator = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=1024, includeChirality=True)
     whole = generator.GetCountFingerprintAsNumPy(mol).astype(float)
     return {f"smiles_morgan_{i}": float(v) for i, v in enumerate(whole)}
 
 
+# Cut the metal out and accumulate fingerprints for the resulting ligands. The ligand representation
+# captures information separately from the whole-complex count.
 def ligand_count_fingerprint(explicit, adjacency, metal):
     generator = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=1024, includeChirality=True)
     original_fragments = coordinating_fragments(adjacency, metal)
@@ -192,6 +211,8 @@ def ligand_count_fingerprint(explicit, adjacency, metal):
     # Sum counts from the coordinating ligands into one fingerprint for the complex.
     ligand_counts = np.zeros(1024, dtype=float)
     seen = set()
+    # Walk the inputs together. Strict pairing catches different lengths instead of silently dropping
+    # trailing entries.
     for fragment, indices in zip(fragments, atom_maps, strict=True):
         key = frozenset(indices)
         if key in wanted:
@@ -204,6 +225,8 @@ def ligand_count_fingerprint(explicit, adjacency, metal):
     return {f"ligand_morgan_{i}": float(v) for i, v in enumerate(ligand_counts)}
 
 
+# Read metal-local electronic attributes from the supplied graph. Verify molecular identity and
+# charge before adding the named NBO columns.
 def metal_nbo_features(gml_text, expected_id, expected_z, charge):
     graph = nx.parse_gml(gml_text.splitlines(), label=None)
     if graph.graph.get("meta_data", {}).get("id") != expected_id or graph.graph.get("feature_charge") != charge:

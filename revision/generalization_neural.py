@@ -26,6 +26,8 @@ HEAD_WIDTHS = {"E": 30, "logf": 30, "band_logits": 3, "peak_E": 3,
 
 def protocol_config(root):
     path = root / PROTOCOL
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or sha256_file(path) != PROTOCOL_HASH:
         raise ValueError("Wrong project or changed generalization protocol")
     return json.loads(path.read_text())
@@ -93,6 +95,7 @@ def cache_gate(root, study, cfg, table, split, fingerprint):
     if set(audit["receipt_sha256"]) != expected_receipts:
         raise ValueError("Incomplete independent cache receipt set")
     for relative, digest in audit["receipt_sha256"].items():
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(root / relative) != digest:
             raise ValueError("Native cache receipt changed after independent audit")
     kind = "xyz" if cfg.regime == "A" else cfg.natqg_type
@@ -112,6 +115,8 @@ def cache_gate(root, study, cfg, table, split, fingerprint):
     if any(receipt.get(k) != v for k, v in expected.items()):
         raise ValueError("Wrong inner-only cache or source provenance")
     paths = [root / rel for rel in receipt["cache_files_sha256"]]
+    # Check where the resolved path points before using it. A relative path can still lead outside
+    # the expected directory.
     if len(paths) != 3 or any(not p.resolve().is_relative_to((Path(cfg.cache_dir) / "processed").resolve()) for p in paths):
         raise ValueError("Cache file outside the physical inner cache")
     for relative, digest in receipt["cache_files_sha256"].items():
@@ -122,6 +127,8 @@ def cache_gate(root, study, cfg, table, split, fingerprint):
         raise ValueError("Expected exactly one audited tensor cache")
     ids = split["train"] + split["val"]
     meta = json.loads(cache[0].with_suffix(".metadata.json").read_text())
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if (json.loads(cache[0].with_suffix(".ids.json").read_text()) != ids
             or meta["source_fingerprint"] != object_sha256(fingerprint)):
         raise ValueError("Cache contains different/reordered IDs or a foreign fingerprint")
@@ -183,6 +190,7 @@ def smoke(root, study, condition, seed):
     losses, train_ids = [], []
     for batch in DataLoader(data["train"][:2 * cfg.batch_size], batch_size=cfg.batch_size, shuffle=False):
         train_ids.extend(batch.mol_id)
+        # Clear gradients left by the previous batch so that this update uses only the current batch.
         optimizer.zero_grad(set_to_none=True)
         batch = batch.to(device)
         outputs = model(batch)
@@ -190,10 +198,14 @@ def smoke(root, study, condition, seed):
         loss, _ = loss_fn(outputs, batch)
         if not torch.isfinite(loss):
             raise ValueError("Nonfinite inner optimizer loss")
+        # Differentiate the batch loss with respect to the trainable weights. The optimizer uses
+        # these gradients for the next update.
         loss.backward()
         grads = [p.grad for p in model.parameters() if p.grad is not None]
         if not grads or any(not torch.isfinite(g).all() for g in grads):
             raise ValueError("Missing or nonfinite inner optimizer gradients")
+        # Limit the size of the combined gradient before the optimizer step so a single batch cannot
+        # produce an arbitrarily large gradient.
         torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
         optimizer.step()
         if any(not torch.isfinite(p).all() for p in model.parameters()):
@@ -206,6 +218,8 @@ def smoke(root, study, condition, seed):
     val_ids = batch.mol_id
     if val_ids != split["val"][:32]:
         raise ValueError("Smoke validation rows differ")
+    # Produce predictions with gradient tracking switched off. This pass reads the fitted weights
+    # without updating them.
     with torch.inference_mode():
         check_outputs(model(batch.to(device)), 32)
     # Verify read-only cache identity again after the trainer's dataset loader.

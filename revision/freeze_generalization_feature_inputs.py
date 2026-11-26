@@ -14,6 +14,7 @@ def freeze(root):
     paths = {"native": "revision/results/generalization_features_native_replay.json",
              "local": "revision/results/generalization_features_local_frozen_replay.json"}
     records = {k: json.loads((root / p).read_text()) for k, p in paths.items()}
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(root / paths["native"]) != "26bb4183c4d98b764735a3acc5e704c66172dfc7039ba720a580167d10e0bc53":
         raise ValueError("Native receipt differs from retrieved native hash")
     for record in records.values():

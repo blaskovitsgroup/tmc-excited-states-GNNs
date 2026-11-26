@@ -18,6 +18,7 @@ def audit(root):
     folder = root / "revision/data/generalization_outer_features"
     report = json.loads((folder / "preparation.json").read_text())
     protocol_path = root / "revision/protocol_outer_input_preparation.json"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if report["protocol_sha256"] != sha256_file(protocol_path) or sha256_file(root / PLAN) != PLAN_SHA:
         raise ValueError("Preparation/design identity changed")
     protocol = json.loads(protocol_path.read_text())
@@ -33,6 +34,8 @@ def audit(root):
                  | {i for names in staging["inner_prefix_ids"].values() for i in names})
     frame = pd.read_parquet(folder / "structural.parquet")
     statuses = pd.read_csv(folder / "preparation.csv", keep_default_na=False).set_index("id", verify_integrity=True)
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if frame.index.tolist() != ids or statuses.index.tolist() != ids or object_sha256(ids) != report["ids_sha256"]:
         raise ValueError("Combined row identity/order changed")
     old = pd.read_parquet(root / "revision/data/structural_features/features.parquet")

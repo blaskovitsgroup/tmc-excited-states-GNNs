@@ -12,6 +12,7 @@ from tmqmg_es.provenance import sha256_file
 
 
 def nbo_data(path, molecule_id, charge, n_atoms, expected_sha256):
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(path) != expected_sha256:
         raise ValueError("Baseline source hash mismatch")
     source = nx.read_gml(path, label=None)

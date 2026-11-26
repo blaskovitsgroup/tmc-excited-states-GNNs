@@ -92,6 +92,8 @@ def main(index, native=False):
     assert counts['trainable_parameters'] == 957720
     smoke = json.loads((ROOT / f'revision/results/cheap_topology_optimizer_smoke/{condition}.json').read_text())
     assert smoke['status'] == 'passed' and smoke['gate'] == gate and smoke['capacity'] == counts
+    # Read the saved predictions for this calculation. The model need not be trained again to check
+    # its scores.
     with np.load(folder / 'validation_energy_predictions.npz', allow_pickle=False) as saved:
         metrics, predictions = check_saved_predictions(saved, table, split['val'], report)
         for solvent in C.SOLVENTS:

@@ -33,6 +33,7 @@ def validate(z, p):
 def proper_fit(reference, query):
     a = np.asarray(reference, dtype=float) - np.mean(reference, axis=0)
     b = np.asarray(query, dtype=float) - np.mean(query, axis=0)
+    # Decompose the coordinate matrix into directions and scales for the alignment calculation.
     u, _, vt = np.linalg.svd(b.T @ a)
     d = np.eye(3)
     d[2, 2] = 1 if np.linalg.det(u @ vt) > 0 else -1
@@ -44,6 +45,8 @@ def assign(z, a, w, b):
     mapping = np.empty(len(z), dtype=int)
     for element in np.unique(z):
         i, j = np.flatnonzero(z == element), np.flatnonzero(w == element)
+        # Choose the one-to-one pairing with the smallest total cost. Choosing the nearest match
+        # separately could reuse the same atom.
         rows, cols = linear_sum_assignment(np.sum((a[i, None] - b[j][None]) ** 2, axis=-1))
         mapping[i[rows]] = j[cols]
     return mapping
@@ -122,6 +125,7 @@ def radial_difference(z, p, w, q):
 
 def context(root):
     protocol = json.loads((root / PROTOCOL).read_text())
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(root / PROTOCOL) != sha256_file(C.REPO_ROOT / PROTOCOL):
         raise ValueError("Protocol differs from frozen source")
     for name, digest in protocol["evidence_sha256"].items():
@@ -129,6 +133,8 @@ def context(root):
             raise ValueError("Changed source evidence: " + name)
     split = json.loads((root / "outputs/phase1/splits/development.json").read_text())
     ids = split["val"]
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if "test" in split or set(ids) & set(split["train"]) or object_sha256(ids) != protocol["validation_ids_sha256"]:
         raise ValueError("Validation population changed")
     xtb = pd.read_csv(root / "revision/data/tmQM_2024/matched_geometries.csv").set_index("id", verify_integrity=True)

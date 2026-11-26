@@ -29,15 +29,21 @@ def combine_members(members, expected_seeds, ids):
     for member in members:
         arrays = member["arrays"]
         _validate_prediction_arrays(arrays, "painn_3d", 1, len(ids))
+        # Check the requested molecule IDs against the recorded IDs before using positions to match
+        # the rows.
         if arrays["molecule_ids"].tolist() != ids or set(arrays) != set(first):
             raise ValueError("Member IDs/order/schema differ")
         if any(not np.isfinite(arrays[key]).all() for key in PREDICTION_HEADS):
             raise ValueError("Nonfinite member output")
+        # Compare the recomputed numbers with their reference values, allowing the stated numerical
+        # tolerance.
         np.testing.assert_allclose(arrays["ct_probability"].sum(-1), 1., rtol=1e-6, atol=1e-6)
         for key in first:
             if key not in PREDICTION_HEADS:
                 np.testing.assert_equal(arrays[key], first[key])
     for key, values in first.items():
+        # Join the pieces in their existing order. The resulting row or column positions follow that
+        # order.
         combined[key] = (np.concatenate([m["arrays"][key].astype(np.float64) for m in members], axis=0)
                          if key in PREDICTION_HEADS else values.copy())
     _validate_prediction_arrays(combined, "painn_3d", 5, len(ids))
@@ -66,6 +72,8 @@ def check_receipts(native, local, run, condition, seed, native_hash, prediction_
 
 def main(args):
     root = args.project_root.resolve()
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or args.condition not in ("scratch", "fine_tune"):
         raise ValueError("Isolated project and frozen xTB condition required")
     out = root / f"revision/protocol_xtb_ensemble_{args.condition}.json"
@@ -79,12 +87,15 @@ def main(args):
     native_source = root / "revision/executions" / AUDIT_EXECUTION
     protocol_path = root / "revision/protocol_xtb_training.json"
     protocol = json.loads(protocol_path.read_text())
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(protocol_path) != sha256_file(C.REPO_ROOT / "revision/protocol_xtb_training.json"):
         raise ValueError("Training protocol changed")
     files, members, records = {}, [], []
 
     def bind(path):
         path = path.resolve()
+        # Check where the resolved path points before using it. A relative path can still lead
+        # outside the expected directory.
         if not path.is_relative_to(root):
             raise ValueError("Evidence outside isolated revision")
         files[str(path.relative_to(root))] = sha256_file(path)

@@ -59,6 +59,7 @@ def main(args):
         audit_path = folder / "audit.json"
         audit = json.loads(audit_path.read_text())
         check_receipt(task, audit, (tier, mode, setting_name), protocol, smoke, protocol_hash, source_hash)
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if task["audit_sha256"] != sha256_file(audit_path):
             raise ValueError("Native audit receipt changed")
         receipts[str(audit_path.relative_to(root))] = sha256_file(audit_path)
@@ -96,6 +97,8 @@ def main(args):
             y, mask = target_arrays(data.loc[splits["val"]], family)
             with np.load(prediction_path, allow_pickle=False) as saved:
                 score = verify_prediction(saved, splits["val"], y, mask, family)
+                # Compare the recomputed numbers with their reference values, allowing the stated
+                # numerical tolerance.
                 np.testing.assert_allclose(score, row["score"], atol=1e-12, rtol=1e-12)
                 np.testing.assert_allclose(score, report["selection_score"], atol=1e-12, rtol=1e-12)
                 if row["valid_labels_by_solvent_output"] != mask.sum(0).tolist():

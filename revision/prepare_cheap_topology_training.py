@@ -40,12 +40,15 @@ def validate_dataset(datasets, table, partitions):
 
 def main(args):
     root = args.project_root.resolve()
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev":
         raise ValueError("Wrong project root")
     snapshot = C.REPO_ROOT / "source_manifest.json"
     if not snapshot.exists():
         raise ValueError("Preparation requires an immutable execution snapshot")
     for item in json.loads(snapshot.read_text())["files"]:
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(C.REPO_ROOT / item["path"]) != item["sha256"]:
             raise ValueError("Execution snapshot changed")
     protocol_path = root / "revision/protocol_cheap_topology_design.json"

@@ -15,6 +15,7 @@ def load_outer_table(root, task_id, authorization_file, execution_source_sha256)
     root = root.resolve()
     plan = json.loads((root/PLAN).read_text())
     protocol_path = "revision/protocol_generalization.json"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(root/protocol_path) != plan["input_sha256"][protocol_path]:
         raise ValueError("Changed parent input protocol")
     protocol = json.loads((root/protocol_path).read_text())
@@ -33,6 +34,8 @@ def load_outer_table(root, task_id, authorization_file, execution_source_sha256)
     if before != fingerprint[key]:
         raise ValueError("Outer table source differs from inherited hash")
     ids = cohort["ids"]
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if len(ids) != cohort["n"] or len(set(ids)) != len(ids) or object_sha256(ids) != cohort["ids_sha256"]:
         raise ValueError("Invalid cohort IDs")
     table = pd.read_parquet(source, filters=[("id", "in", ids)])

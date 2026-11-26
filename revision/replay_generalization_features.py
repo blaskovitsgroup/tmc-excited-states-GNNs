@@ -47,6 +47,7 @@ def replay(root):
     for name in chosen_ids(root):
         files = [f"xyz/{name}.xyz", f"u-NatQ_graphs/{name}.gml"]
         for path in files:
+            # Compare the file contents with the recorded fingerprint before relying on this input.
             if sha256_file(staged / path) != staging["source_files_sha256"][path]:
                 raise ValueError("Changed replay source")
         record = (name, float(parent.loc[name, "charge"]), parent.loc[name, "smiles"],
@@ -87,6 +88,8 @@ if __name__ == "__main__":
         if git_is_dirty(C.REPO_ROOT):
             raise ValueError("Dirty native execution")
         verify_snapshot(args.root, C.REPO_ROOT.name, sha256_file(C.REPO_ROOT / "source_manifest.json"))
+    # Check where the resolved path points before using it. A relative path can still lead outside
+    # the expected directory.
     if args.out.exists() or not args.out.resolve().is_relative_to((args.root / "revision").resolve()):
         raise ValueError("Invalid or existing audit output")
     result = replay(args.root)

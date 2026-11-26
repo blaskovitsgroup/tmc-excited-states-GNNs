@@ -30,6 +30,7 @@ def cache_gate(root, cfg, protocol):
             or not receipt["all_cache_targets_and_masks_checked"] or not receipt["all_geometry_sources_verified"]
             or receipt["independent_networkx_replay"] != (kind != "xyz")):
         raise ValueError("Full architecture input audit has not passed")
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(path.with_suffix(".sources.json")) != receipt["source_records_sha256"]:
         raise ValueError("Input-source record changed after audit")
     for relative, digest in receipt["cache_files_sha256"].items():
@@ -96,20 +97,27 @@ def main(args):
     losses = []
     # Try optimizer steps on a small training slice. A nonfinite loss or gradient stops the run.
     for batch in DataLoader(datasets["train"][:512], batch_size=cfg.batch_size, shuffle=False):
+        # Clear gradients left by the previous batch so that this update uses only the current batch.
         optimizer.zero_grad(set_to_none=True)
         batch = batch.to(device)
         loss, _ = loss_fn(model(batch), batch)
         if not torch.isfinite(loss):
             raise ValueError("Nonfinite optimizer smoke loss")
+        # Differentiate the batch loss with respect to the trainable weights. The optimizer uses
+        # these gradients for the next update.
         loss.backward()
         if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in model.parameters()):
             raise ValueError("Nonfinite optimizer smoke gradient")
+        # Limit the size of the combined gradient before the optimizer step so a single batch cannot
+        # produce an arbitrarily large gradient.
         torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
         optimizer.step()
         losses.append(float(loss.detach()))
     model.eval()
     # Check every prediction head on validation molecules. This short run saves diagnostics and discards its weights.
     batch = next(iter(DataLoader(datasets["val"][:32], batch_size=32))).to(device)
+    # Produce predictions with gradient tracking switched off. This pass reads the fitted weights
+    # without updating them.
     with torch.inference_mode():
         outputs = model(batch)
     if any(not torch.isfinite(v).all() for heads in outputs.values() for v in heads.values()):

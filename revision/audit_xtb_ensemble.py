@@ -30,6 +30,8 @@ def close(actual, expected):
         for a, e in zip(actual, expected):
             close(a, e)
     elif isinstance(expected, (float, int)) and not isinstance(expected, bool):
+        # Compare the recomputed numbers with their reference values, allowing the stated numerical
+        # tolerance.
         np.testing.assert_allclose(actual, expected, atol=1e-12, rtol=1e-12)
     elif actual != expected:
         raise ValueError("Metric value differs")
@@ -50,6 +52,7 @@ def validate_raw_reference(log_target, raw_reference):
     unit = np.spacing(accurate.astype(np.float32)).astype(float)
     if not np.isfinite(raw_reference).all() or np.any(np.abs(raw_reference.astype(float) - accurate) > unit):
         raise ValueError("Transformed reference differs by more than one float32 ULP from scalar float64 expm1")
+    # Undo the log(1 + x) transform before working in the original units.
     current = np.expm1(log_target)
     if not np.isfinite(current).all():
         raise ValueError("Nonfinite native target transform")
@@ -132,6 +135,8 @@ def independent_checks(arrays, master_energy, saved, raw_reference=None):
 def main(args):
     root = args.project_root.resolve()
     out = args.out.resolve()
+    # Check where the resolved path points before using it. A relative path can still lead outside
+    # the expected directory.
     if root.name != "V3_After_Rev" or not out.is_relative_to(root / "revision/results") or out.exists():
         raise ValueError("New receipt inside isolated revision results required")
     if git_is_dirty(C.REPO_ROOT):
@@ -151,6 +156,7 @@ def main(args):
     verify_snapshot(root, saved["execution"], saved["source_manifest_sha256"])
     for relative, digest in saved["verified_files_sha256"].items():
         file = (root / relative).resolve()
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if not file.is_relative_to(root) or sha256_file(file) != digest:
             raise ValueError("Frozen evidence hash changed")
     table, split = load_development(root)

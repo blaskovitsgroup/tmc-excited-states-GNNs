@@ -46,10 +46,13 @@ def check_ensemble(record, condition, seeds, split, architecture):
 
 
 def context(root, *, protocol_path=PROTOCOL, conditions=CONDITIONS, contrast_pairs=CONTRASTS):
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev":
         raise ValueError("Isolated V3 project required")
     protocol = json.loads((root / protocol_path).read_text())
     parent, bp, table, split, groups = parent_context(root)
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if (sha256_file(root / protocol_path) != sha256_file(C.REPO_ROOT / protocol_path)
             or sha256_file(root / PARENT_PROTOCOL) != protocol["parent_protocol_sha256"]
             or protocol["conditions"] != conditions or protocol["contrasts"] != contrast_pairs
@@ -57,6 +60,7 @@ def context(root, *, protocol_path=PROTOCOL, conditions=CONDITIONS, contrast_pai
             or protocol["test_inference_authorized"] or protocol["held_domain_inference_authorized"]
             or sha256_file(root / "revision/protocol_architecture.json") != ARCHITECTURE_SHA):
         raise ValueError("Changed comparison protocol/scope")
+    # Verify that the inputs are the same files used to define this calculation.
     for relative, digest in protocol["input_sha256"].items():
         if sha256_file(root / relative) != digest:
             raise ValueError("Changed bound input: " + relative)

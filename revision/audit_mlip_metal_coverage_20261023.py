@@ -21,6 +21,7 @@ TRANSITION_METALS = set(
 
 def metal_counts(folder, ids):
     counts, missing = Counter(), []
+    # Read the elements in each coordinate file to count how many complexes represent each metal.
     for molecule in ids:
         path = Path(folder) / f"{molecule}.xyz"
         if not path.exists():
@@ -39,6 +40,7 @@ def metal_counts(folder, ids):
 def main(args):
     out = C.REPO_ROOT / args.out
     report = {"scope": "validation_geometry_only", "test_data_used": False, "cohorts": {}}
+    # Count each geometry cohort separately so losses in coverage are visible metal by metal.
     for name, eligibility, folder in (
         ("uff", "revision/protocol_uff_eligibility.json", "revision/data/uff_optimized_validation/xyz"),
         ("mlip", "revision/protocol_mlip_eligibility.json", "revision/data/mlip_relaxed_validation/xyz"),

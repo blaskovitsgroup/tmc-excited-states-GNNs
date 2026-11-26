@@ -29,6 +29,7 @@ def full_anchor_output(folder, fit, family, features):
     import xgboost as xgb
 
     model_path = folder / (fit["output"] + ".ubj")
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if model_path.parent != folder or sha256_file(model_path) != fit["model_sha256"]:
         raise ValueError("Full-data estimator hash/path changed")
     booster = xgb.Booster(params={"nthread": 1})
@@ -85,10 +86,14 @@ def predict_family(folder, report, features, names, member):
 def predict_member(root, task, family, member_index, features, ids):
     if task["kind"] != "descriptor" or family not in SHAPES or not 0 <= member_index < 5:
         raise ValueError("Unspecified descriptor member/family")
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if not ids or len(set(ids)) != len(ids) or features.index.tolist() != list(ids):
         raise ValueError("Input feature row order changed")
     member = task["selection"]["family_members"][family][member_index]
     folder = (root / member["folder"]).resolve()
+    # Check where the resolved path points before using it. A relative path can still lead outside
+    # the expected directory.
     if not folder.is_relative_to((root / "revision/results").resolve()):
         raise ValueError("Model folder outside revision results")
     path = folder / "report.json"

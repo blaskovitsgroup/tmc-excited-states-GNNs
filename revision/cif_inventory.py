@@ -21,6 +21,7 @@ def audit(source, table, out, xyz_dir):
     wanted = set(targets.id)
     matches = defaultdict(list)
     n_cif = 0
+    # Index the available crystal structures before matching them to molecules in the target table.
     for folder in sorted(source.iterdir()):
         if not folder.is_dir():
             continue
@@ -31,6 +32,7 @@ def audit(source, table, out, xyz_dir):
             if path.stem.upper() in wanted:
                 matches[path.stem.upper()].append(path)
     records = []
+    # Start from every target molecule so the inventory also records cases without a usable crystal structure.
     for i, row in enumerate(targets.itertuples(index=False)):
         paths = sorted(matches[row.id])
         record = {"id": row.id, "metal": row.metal_center, "formal_charge": row.charge,

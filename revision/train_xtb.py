@@ -17,6 +17,8 @@ from tmqmg_es.train.trainer import (TrainConfig, _ct_class_weights, build_model,
                                    make_datasets, pick_device, set_reproducible_seed, train)
 
 
+# The small optimizer trial builds a seeded model and checks that a training batch can produce a
+# usable loss and gradient update.
 def optimizer_smoke(root, table, split, fingerprint, cfg, condition):
     set_reproducible_seed(cfg.seed)
     device = pick_device()
@@ -30,17 +32,24 @@ def optimizer_smoke(root, table, split, fingerprint, cfg, condition):
     # Try optimizer updates on a small slice of training molecules before the full run.
     for batch in DataLoader(datasets["train"][:512], batch_size=cfg.batch_size, shuffle=False):
         batch = batch.to(device)
+        # Clear gradients left by the previous batch so that this update uses only the current batch.
         optimizer.zero_grad(set_to_none=True)
         loss, _ = loss_fn(model(batch), batch)
         if not torch.isfinite(loss):
             raise ValueError("Nonfinite smoke loss")
+        # Differentiate the batch loss with respect to the trainable weights. The optimizer uses
+        # these gradients for the next update.
         loss.backward()
         if any(p.grad is not None and not torch.isfinite(p.grad).all() for p in model.parameters()):
             raise ValueError("Nonfinite smoke gradient")
+        # Limit the size of the combined gradient before the optimizer step so a single batch cannot
+        # produce an arbitrarily large gradient.
         torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip)
         optimizer.step()
         losses.append(float(loss.detach()))
     model.eval()
+    # Record the trial's numerical results so the full fit can verify that this configuration worked
+    # on the compute system.
     batch = next(iter(DataLoader(datasets["val"][:32], batch_size=32))).to(device)
     with torch.inference_mode():
         outputs = model(batch)
@@ -55,6 +64,8 @@ def optimizer_smoke(root, table, split, fingerprint, cfg, condition):
     path.write_text(json.dumps(record, indent=2) + "\n")
 
 
+# Resolve the requested seed and training condition into a configuration with the prescribed xTB data
+# paths.
 def make_config(root, condition, seed, protocol):
     ensemble_path = root / "manifests/final_ensemble_manifest.json"
     entry = json.loads(ensemble_path.read_text())["models"]["painn_3d"]
@@ -63,6 +74,7 @@ def make_config(root, condition, seed, protocol):
     if len(members) != 1 or condition not in protocol["conditions"] or seed not in protocol["seeds"]:
         raise ValueError("Unspecified initialization or seed")
     member = members[0]
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if member["status"] != "valid" or sha256_file(root / member["artifact"]) != member["artifact_sha256"]:
         raise ValueError("Original checkpoint provenance mismatch")
     # Both conditions use xTB geometries. Fine-tuning uses a learning rate ten times smaller than training from scratch.
@@ -85,6 +97,7 @@ def make_config(root, condition, seed, protocol):
     return cfg
 
 
+# Verify the matched geometry records and prepare the development inputs expected by this experiment.
 def inputs(root, protocol):
     table, split = load_development(root)
     xyz = root / "revision/data/tmQM_2024/xyz"
@@ -104,6 +117,8 @@ def inputs(root, protocol):
     return table, split, fingerprint
 
 
+# Choose whether this invocation prepares the cache, checks the optimizer on a small trial or starts
+# a full training run.
 def main(args):
     root = args.project_root.resolve()
     if root.name != "V3_After_Rev":
@@ -121,6 +136,8 @@ def main(args):
         if fingerprint_path.exists():
             raise RuntimeError("Geometry training cache has already been prepared")
         fingerprint_path.write_text(json.dumps(fingerprint, indent=2) + "\n")
+        # Record the prepared dataset sizes and fingerprints, or run the requested short optimizer
+        # check.
         datasets = make_datasets(table.reset_index(drop=True), split, cfg, Path(cfg.cache_dir), object_sha256(fingerprint))
         if len(datasets["train"]) != 59417 or len(datasets["val"]) != 7431:
             raise ValueError("xTB cache lost development molecules")

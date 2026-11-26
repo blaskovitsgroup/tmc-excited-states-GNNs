@@ -10,6 +10,8 @@ SHAPES = {"energy": (30,), "logf": (30,), "band": (3, 2),
 
 def adapt_predictions(families, ids, seeds):
     """Require ordered per-family IDs/seeds; provenance and labels are checked upstream."""
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if len(seeds) != 5 or len(set(seeds)) != 5 or not ids or len(set(ids)) != len(ids):
         raise ValueError("Five unique seeds and nonempty unique molecule IDs required")
     if set(families) != set(SHAPES):

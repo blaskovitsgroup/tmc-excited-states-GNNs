@@ -42,6 +42,7 @@ def compute(root):
     verify_snapshot(root, SEARCH, SEARCH_SHA)
     verify_snapshot(root, EXECUTION, FINAL_SHA)
     final = root / "revision/executions" / EXECUTION
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(root / SELECTION) != sha256_file(final / SELECTION):
         raise ValueError("Selection differs from final execution")
     search_audit = json.loads((root / "revision/results/richer_descriptor_search_local_audit.json").read_text())
@@ -99,6 +100,8 @@ def compute(root):
                     if sha256_file(path) != row[key]:
                         raise ValueError("Changed member artifact")
                     bound[str(path.relative_to(root))] = row[key]
+                # Read the saved predictions for this calculation. The model need not be trained
+                # again to check its scores.
                 with np.load(folder / "validation_predictions.npz", allow_pickle=False) as saved:
                     close(verify_prediction(saved, split["val"], y, mask, family), row["score"])
                     predictions.append(saved["prediction"].astype(np.float64))
@@ -130,6 +133,8 @@ def main(args):
     out = root / OUTPUT
     source = sha256_file(C.REPO_ROOT / "source_manifest.json")
     verify_snapshot(root, C.REPO_ROOT.name, source)
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or out.exists() or git_is_dirty(C.REPO_ROOT):
         raise ValueError("New output and clean isolated execution required")
     result = compute(root)

@@ -23,6 +23,7 @@ def load(root, task, plan):
     assert run["seeds"] == plan["seeds"]
     audit = json.loads((directory / "local_target_regression_audit.json").read_text())
     assert audit["run_sha256"] == sha256_file(run_path)
+    # Verify the saved outputs against the run record before interpreting their values.
     for name, digest in run["output_sha256"].items():
         assert sha256_file(directory / name) == digest
     with np.load(directory / "predictions.npz", allow_pickle=False) as data:

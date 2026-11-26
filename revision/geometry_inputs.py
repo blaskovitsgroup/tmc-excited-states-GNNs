@@ -28,6 +28,8 @@ SOURCES = [
 def revision_output(path, root=None):
     path = Path(path).resolve()
     root = C.REPO_ROOT if root is None else Path(root).resolve()
+    # Check where the resolved path points before using it. A relative path can still lead outside
+    # the expected directory.
     if not path.is_relative_to((root / "revision").resolve()):
         raise ValueError(f"Output must remain inside this V3 revision directory: {path}")
     return path
@@ -69,6 +71,7 @@ def xyz_records(stream):
 
 def noise_positions(pos, molecule_id, sigma, replicate, seed=20261013):
     key = f"{seed}:{molecule_id}:{replicate}".encode("ascii")
+    # Start the random draws from the recorded seed so the same calculation can be repeated.
     rng = np.random.default_rng(int.from_bytes(hashlib.sha256(key).digest()[:8], "little"))
     noise = rng.normal(size=pos.shape)
     noise -= noise.mean(axis=0)

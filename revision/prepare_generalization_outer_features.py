@@ -25,9 +25,11 @@ OUTPUT = "revision/data/generalization_outer_features"
 
 def run(root, out):
     protocol_file = "revision/protocol_outer_input_preparation.json"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(root/protocol_file) != sha256_file(C.REPO_ROOT/protocol_file):
         raise ValueError("Input preparation protocol differs from execution")
     protocol = json.loads((root/protocol_file).read_text())
+    # Verify that the inputs are the same files used to define this calculation.
     for p, h in protocol["input_sha256"].items():
         if sha256_file(root/p) != h: raise ValueError("Changed input: " + p)
     if sha256_file(root/PLAN) != PLAN_SHA: raise ValueError("Changed evaluation plan")
@@ -73,6 +75,8 @@ def run(root, out):
     new = pd.DataFrame(np.stack(values),index=pd.Index(missing,name="id"),columns=structural.columns)
     new_status = pd.DataFrame(rows).set_index("id",verify_integrity=True)
     existing = [i for i in ids if i in structural.index]
+    # Join the pieces in their existing order. The resulting row or column positions follow that
+    # order.
     structural = pd.concat([structural.loc[existing],new]).loc[ids]
     statuses = pd.concat([statuses.loc[existing],new_status]).loc[ids]
     check_blocks(structural,statuses,schema)

@@ -52,6 +52,7 @@ def check_receipt(audit, tier, mode, protocol, protocol_hash, selection_hash):
 def verify_snapshot(root, name, expected_manifest_hash):
     execution = root / "revision/executions" / name
     manifest = execution / "source_manifest.json"
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(manifest) != expected_manifest_hash:
         raise ValueError("Unexpected execution source manifest")
     for item in json.loads(manifest.read_text())["files"]:
@@ -119,6 +120,8 @@ def main(args):
                             raise ValueError("Tuning-seed artifact changed after setting selection")
                 with np.load(prediction_path, allow_pickle=False) as saved:
                     score = verify_prediction(saved, split["val"], y, mask, family)
+                    # Compare the recomputed numbers with their reference values, allowing the stated
+                    # numerical tolerance.
                     np.testing.assert_allclose(score, row["score"], atol=1e-12, rtol=1e-12)
                     np.testing.assert_allclose(score, report["selection_score"], atol=1e-12, rtol=1e-12)
                     predictions.append(saved["prediction"].astype(np.float64))

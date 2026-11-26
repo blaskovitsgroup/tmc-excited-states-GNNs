@@ -29,6 +29,8 @@ def member_average(predictions, seeds, fixed_seeds, support):
     if len(fixed_seeds) != 5 or len(set(fixed_seeds)) != 5 or seeds != fixed_seeds:
         raise ValueError('All five ordered fixed seeds required')
     values = np.stack(predictions).astype(np.float64)
+    # Reuse the same values across the requested dimensions so they line up with the entries being
+    # compared.
     supported = np.broadcast_to(np.asarray(support, bool), values.shape[1:])
     if not np.isfinite(values[:, supported]).all() or not np.isnan(values[:, ~supported]).all():
         raise ValueError('Finite supported outputs and NaN unsupported outputs required')
@@ -70,6 +72,8 @@ def compute(root):
 
     def bind(path, expected=None):
         path = path.resolve()
+        # Check where the resolved path points before using it. A relative path can still lead
+        # outside the expected directory.
         if not path.is_relative_to(root):
             raise ValueError('Evidence outside V3')
         value = sha256_file(path)
@@ -83,6 +87,7 @@ def compute(root):
     bind(root / 'revision/results/generalization_training_readiness.json', selected['readiness_sha256'])
     for name, value in readiness['verified_files_sha256'].items():
         bind(root / name, value)
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(root / 'revision/executions' / SOURCES['final'][0] / SELECTION) != selection_hash:
         raise ValueError('Selection differs from final training snapshot')
     for name, value in selected['verified_files_sha256'].items():
@@ -172,6 +177,8 @@ def main(args):
     out = root / OUTPUT
     source = sha256_file(C.REPO_ROOT / 'source_manifest.json')
     verify_snapshot(root, C.REPO_ROOT.name, source)
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != 'V3_After_Rev' or out.exists() or git_is_dirty(C.REPO_ROOT):
         raise ValueError('New output and clean isolated execution required')
     result = compute(root)

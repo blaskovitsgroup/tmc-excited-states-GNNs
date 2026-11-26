@@ -29,6 +29,8 @@ ARTIFACTS = ("best.pt", "report.json", "run_manifest.json", "revision_initializa
 
 
 def load_context(root, condition):
+    # This entry point expects the historical study directory name, even when the same files are
+    # available elsewhere.
     if root.name != "V3_After_Rev" or sha256_file(root / PROTOCOL) != PROTOCOL_SHA:
         raise ValueError("Isolated project and unchanged architecture protocol required")
     protocol = json.loads((root / PROTOCOL).read_text())
@@ -37,6 +39,7 @@ def load_context(root, condition):
         raise ValueError("Unknown condition or wrong scope")
     for name, source in ((TRAIN_EXECUTION, TRAIN_SOURCE), (AUDIT_EXECUTION, AUDIT_SOURCE)):
         verify_snapshot(root, name, source)
+    # Verify that the inputs are the same files used to define this calculation.
     for relative, digest in protocol["input_sha256"].items():
         if sha256_file(root / relative) != digest:
             raise ValueError("Frozen architecture input changed")
@@ -88,6 +91,7 @@ def ensemble_metrics(arrays, scale, raw_reference):
         block = metrics["solvents"][solvent]
         uncertainty = block["uncertainty"]
         uncertainty["own_validation_scaled"] = uncertainty.pop("original_validation_scaled")
+        # Undo the log(1 + x) transform before working in the original units.
         f_pred = np.expm1(arrays["logf_prediction"].mean(0)[:, s])
         block["raw_f_by_state"] = state_metrics(raw_reference[:, s], f_pred)
         metrics["secondary_legacy_definitions"]["solvents"][solvent]["spectrum"] = spectrum_metrics(
@@ -139,12 +143,15 @@ def main(args):
         raise ValueError("Refusing to replace ensemble or transformed-target evidence")
     source = C.REPO_ROOT / "source_manifest.json"
     verify_snapshot(root, C.REPO_ROOT.name, sha256_file(source))
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if git_is_dirty(C.REPO_ROOT) or sha256_file(C.REPO_ROOT / PROTOCOL) != PROTOCOL_SHA:
         raise ValueError("Clean frozen ensemble execution required")
     files = {}
 
     def bind(path):
         path = path.resolve()
+        # Check where the resolved path points before using it. A relative path can still lead
+        # outside the expected directory.
         if not path.is_relative_to(root):
             raise ValueError("Evidence outside V3")
         digest = sha256_file(path)

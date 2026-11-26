@@ -15,12 +15,16 @@ def check_matrix(actual, prediction, mask, report):
     assert len(report["by_output"]) == actual.shape[1]
     for j, row in enumerate(report["by_output"]):
         check_score(actual[:, j][mask[:, j]], prediction[:, j][mask[:, j]], row)
+    # Average the available errors within each molecule first, so a molecule with more reported
+    # outputs does not get more votes.
     molecule_errors = [
         np.abs(prediction[i, selected] - actual[i, selected]).mean()
         for i, selected in enumerate(mask) if selected.any()
     ]
     assert report["n_molecules"] == len(molecule_errors)
     if molecule_errors:
+        # Compare the recomputed numbers with their reference values, allowing the stated numerical
+        # tolerance.
         np.testing.assert_allclose(report["molecule_weighted_mae"], np.mean(molecule_errors), atol=1e-12)
     else:
         assert report["molecule_weighted_mae"] is None
@@ -35,19 +39,26 @@ def audit(root, directory):
     plan = json.loads(plan_path.read_text())
     task = next(t for t in plan["tasks"] if t["task_id"] == run["task_id"])
     fitted = load_constants(root, task)
+    # Verify the saved outputs against the run record before interpreting their values.
     for name, digest in run["output_sha256"].items():
         assert sha256_file(directory / name) == digest
     report = json.loads((directory / "metrics.json").read_text())["baselines"]["state_index_solvent_shift"]
+    # Read the saved predictions for this calculation. The model need not be trained again to check
+    # its scores.
     with np.load(directory / "predictions.npz", allow_pickle=False) as data:
         target = data["energy_target"].astype(float)
         prediction = data["energy_prediction"].mean(0).astype(float)
         mask, support = data["energy_mask"], data["energy_support"]
         assert target.shape[1:] == (2, 30)
+        # Subtract gas-phase energy from acetone energy for each molecule and state rank. A negative
+        # shift means the state is lower in acetone.
         actual = target[:, 1] - target[:, 0]
         estimated = prediction[:, 1] - prediction[:, 0]
         reference = mask[:, 0] & mask[:, 1]
         valid = reference & support[0] & support[1]
         bs = np.asarray(fitted["shift_counts"]) > 0
+        # Reuse the same values across the requested dimensions so they line up with the entries
+        # being compared.
         baseline = np.broadcast_to(np.asarray(fitted["shift_mean"], dtype=float), actual.shape)
         common = valid & bs
         np.testing.assert_array_equal(report["reference_counts"], reference.sum(0))

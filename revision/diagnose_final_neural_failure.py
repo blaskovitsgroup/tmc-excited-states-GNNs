@@ -28,6 +28,7 @@ def main(task_id):
     from tmqmg_es.provenance import git_is_dirty, runtime_manifest, sha256_file
     from tmqmg_es.train.trainer import TrainConfig, set_reproducible_seed
 
+    # Load the failure observer separately so the replay can inspect outputs from the frozen training code.
     spec = importlib.util.spec_from_file_location('failure_observer', root / 'revision/neural_failure_diagnostics.py')
     observer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(observer)
@@ -42,6 +43,7 @@ def main(task_id):
         raise ValueError('Unexpected task kind')
     original = root / f'revision/results/generalization_evaluation/task_{task_id:03d}/failure.json'
     failure = json.loads(original.read_text())
+    # Check which constraint failed in the recorded run before diagnosing this task.
     expected = {15: 'Neural energy validity/order bound violated', 30: 'Neural output constraint violated'}[task_id]
     if failure['task_id'] != task_id or expected not in failure['traceback']:
         raise ValueError('Original failure evidence differs')

@@ -42,6 +42,7 @@ def reference_files(root, task, plan):
     frozen_task(root, task)
     if task["kind"] == "original_neural":
         path = "revision/results/model_baseline_comparison_validation/manifest.json"
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(root / path) != plan["input_sha256"][path]:
             raise ValueError("Original comparison provenance changed")
         comparison = json.loads((root / path).read_text())
@@ -121,6 +122,8 @@ def smoke(root, task, plan, output):
             for family in plan["families"]:
                 expected = converted[family][member_index, :32]
                 observed = result["families"][family]["members"][i]
+                # Compare the recomputed numbers with their reference values, allowing the stated
+                # numerical tolerance.
                 np.testing.assert_allclose(observed, expected, rtol=REPLAY_RTOL, atol=REPLAY_ATOL)
                 maxima[family].append(float(np.abs(observed - expected).max()))
     for family in plan["families"]:
@@ -156,6 +159,7 @@ def main():
     if sha256_file(root / PLAN) != PLAN_SHA:
         raise ValueError("Evaluation design changed")
     plan = json.loads((root / PLAN).read_text())
+    # Verify that the inputs are the same files used to define this calculation.
     for relative, digest in plan["input_sha256"].items():
         if sha256_file(root / relative) != digest:
             raise ValueError("Evaluation metadata changed: " + relative)

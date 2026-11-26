@@ -40,6 +40,8 @@ def energy_replay(arrays, saved):
     for i, solvent in enumerate(C.SOLVENTS):
         expected = saved[f"{solvent}_prediction"]
         observed = arrays["energy_prediction"][0, :, i]
+        # Compare the recomputed numbers with their reference values, allowing the stated numerical
+        # tolerance.
         np.testing.assert_allclose(observed, expected, atol=1e-5, rtol=1e-5)
         maxima[solvent] = float(np.abs(observed - expected).max())
     return maxima
@@ -57,6 +59,7 @@ def main(args):
     snapshot = root / "revision/executions" / EXECUTION
     source_hash = sha256_file(snapshot / "source_manifest.json")
     verify_snapshot(root, EXECUTION, source_hash)
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(snapshot / PROTOCOL) != sha256_file(protocol_path):
         raise ValueError("Live protocol differs from immutable snapshot")
     if C.REPO_ROOT.resolve() != snapshot.resolve():
@@ -134,6 +137,8 @@ def main(args):
                           "cache_files_sha256": cached["cache_files_sha256"]}
         if receipt["cache_audit"] != expected_cache:
             raise ValueError("Native cache receipt differs from frozen input audit")
+        # Read the saved predictions for this calculation. The model need not be trained again to
+        # check its scores.
         with np.load(folder / "predictions.npz", allow_pickle=False) as file:
             arrays = {k: file[k].copy() for k in file.files}
         families = check_arrays(arrays, table, split["val"])

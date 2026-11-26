@@ -64,6 +64,8 @@ def check_records(report, run, checkpoint, initialization, candidate, seed,
 
 
 def check_saved_predictions(saved, table, ids, report):
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if saved["molecule_ids"].tolist() != ids:
         raise ValueError("Selected validation IDs/order changed")
     metrics, predictions = {}, {}
@@ -81,6 +83,8 @@ def check_saved_predictions(saved, table, ids, report):
                 raise ValueError("Selected output range violates validity rule")
             key = f"{solvent}{suffix}_mae" + ("_eV" if family == "energy" else "")
             metrics[key] = float(np.abs(p.astype(np.float64) - target.astype(np.float64)).mean())
+            # Compare the recomputed numbers with their reference values, allowing the stated
+            # numerical tolerance.
             np.testing.assert_allclose(metrics[key], report["final_validation"][key], atol=1e-12, rtol=1e-12)
             predictions[f"{solvent}{suffix}"] = p.copy()
     metrics["joint_molecule_mae_eV"] = float(np.mean([metrics[f"{s}_mae_eV"] for s in C.SOLVENTS]))
@@ -117,6 +121,7 @@ def audit_run(root, condition, seed):
         if item["path"].startswith("tmqmg_es/") or item["path"] in (
             "revision/readout_models.py", "revision/architecture_controls.py",
         ):
+            # Compare the file contents with the recorded fingerprint before relying on this input.
             if sha256_file(C.REPO_ROOT / item["path"]) != item["sha256"]:
                 raise ValueError("Audit model implementation differs from frozen training source")
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=snapshot, text=True).strip()
@@ -150,6 +155,8 @@ def audit_run(root, condition, seed):
         raise ValueError("Model parameter/buffer counts differ from frozen architecture")
     if any(torch.is_floating_point(v) and not torch.isfinite(v).all() for v in checkpoint["model"].values()):
         raise ValueError("Nonfinite model parameter/buffer")
+    # Read the saved predictions for this calculation. The model need not be trained again to check
+    # its scores.
     with np.load(folder / "validation_energy_predictions.npz", allow_pickle=False) as saved:
         metrics, predictions = check_saved_predictions(saved, table, split["val"], report)
     record = {"status": "passed_saved_energy_logf_audit", "scope": "validation_only",

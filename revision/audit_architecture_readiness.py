@@ -27,6 +27,8 @@ FAMILIES = ("energy", "logf", "band", "peak_energy", "peak_logf", "peak_logwidth
 
 def check_source_records(records, kind, split, matching):
     expected_ids = split["train"] + split["val"]
+    # Check the requested molecule IDs against the recorded IDs before using positions to match the
+    # rows.
     if [r["id"] for r in records] != expected_ids or len(set(expected_ids)) != len(expected_ids):
         raise ValueError("Source record molecule IDs/order differ from development split")
     for i, record in enumerate(records):
@@ -94,6 +96,7 @@ def main(args):
         if any(receipt.get(k) != v for k, v in expected.items()):
             raise ValueError(f"Incomplete/mismatched full input receipt: {kind}")
         sources = path.with_suffix(".sources.json")
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(sources) != receipt["source_records_sha256"]:
             raise ValueError("Source record changed after native audit")
         if receipt["script_sha256"] != sha256_file(root / "revision/executions" / CACHE_EXECUTION / "revision/prepare_architecture.py"):

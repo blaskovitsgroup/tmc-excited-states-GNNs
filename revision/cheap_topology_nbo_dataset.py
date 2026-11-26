@@ -36,6 +36,7 @@ def build_nbo_datasets(root, graph_dir, *, smoke_per_partition=None):
     protocol = json.loads(protocol_path.read_text())
     if protocol["status"] != "design_frozen_before_training_implementation":
         raise ValueError("Unexpected topology design")
+    # Verify that the inputs are the same files used to define this calculation.
     for relative, digest in protocol["input_sha256"].items():
         if sha256_file(root / relative) != digest:
             raise ValueError(f"Changed topology design input: {relative}")
@@ -50,6 +51,7 @@ def build_nbo_datasets(root, graph_dir, *, smoke_per_partition=None):
             or audit["protocol_sha256"] != sha256_file(root / "revision/protocol_architecture.json")):
         raise ValueError("Original baseline source audit not valid")
     source_path = audit_path.with_suffix(".sources.json")
+    # Compare the file contents with the recorded fingerprint before relying on this input.
     if sha256_file(source_path) != audit["source_records_sha256"]:
         raise ValueError("Source records changed")
     table, original = load_development(root)

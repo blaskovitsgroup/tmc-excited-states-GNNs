@@ -32,6 +32,8 @@ def independent_checks(training, validation, fitted, metrics, scores):
                 values = y[:, s, k][mask[:, s, k]]
                 if len(values):
                     expected[s, k] = math.fsum(map(float, values)) / len(values)
+        # Compare the recomputed numbers with their reference values, allowing the stated numerical
+        # tolerance.
         np.testing.assert_allclose(fitted["continuous"][name]["mean"], expected, atol=1e-12, rtol=1e-12, equal_nan=True)
         np.testing.assert_array_equal(fitted["continuous"][name]["counts"], mask.sum(0))
         for s, solvent in enumerate(C.SOLVENTS):
@@ -102,6 +104,7 @@ def main(args):
     if set(record["outputs_sha256"]) != {"metrics.json", "fitted_constants.json", "per_complex_spectrum_scores.npz"}:
         raise ValueError("Unexpected baseline artifact set")
     for name, digest in record["outputs_sha256"].items():
+        # Compare the file contents with the recorded fingerprint before relying on this input.
         if sha256_file(folder / name) != digest:
             raise ValueError("Changed baseline artifact")
     if not args.native:
@@ -115,6 +118,8 @@ def main(args):
     close(json.loads((folder / "fitted_constants.json").read_text()), finite_json(fitted))
     close(json.loads((folder / "metrics.json").read_text()), metrics)
     with np.load(folder / "per_complex_spectrum_scores.npz", allow_pickle=False) as saved:
+        # Check the requested molecule IDs against the recorded IDs before using positions to match
+        # the rows.
         if saved["molecule_ids"].tolist() != split["val"] or set(saved.files) != {*arrays, "molecule_ids"}:
             raise ValueError("Wrong saved score labels or molecules")
         for name, values in arrays.items():

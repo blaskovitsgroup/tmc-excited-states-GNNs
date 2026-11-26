@@ -45,6 +45,8 @@ def read_structure(path, expected_id):
     op_ids = list(block.find_values("_symmetry_equiv_pos_site_id")) or list(block.find_values("_space_group_symop_id"))
     if not ops or len(ops) != len(op_ids):
         raise ValueError("Missing explicit symmetry-operation IDs")
+    # Walk the inputs together. Strict pairing catches different lengths instead of silently dropping
+    # trailing entries.
     operations = {key: gemmi.Op(gemmi.cif.as_string(op)) for key, op in zip(op_ids, ops, strict=True)}
     for end in (1, 2):
         codes = list(block.find_values(f"_geom_bond_site_symmetry_{end}"))
@@ -102,6 +104,8 @@ def prepare(inventory, table, dft_dir, out):
             paths, hashes = json.loads(row.paths), json.loads(row.sha256)
             graphs, fingerprints = [], []
             for path, expected_sha in zip(paths, hashes, strict=True):
+                # Compare the file contents with the recorded fingerprint before relying on this
+                # input.
                 if sha256_file(Path(path)) != expected_sha:
                     raise ValueError("CIF changed since inventory")
                 g, fingerprint = read_structure(Path(path), row.id)
