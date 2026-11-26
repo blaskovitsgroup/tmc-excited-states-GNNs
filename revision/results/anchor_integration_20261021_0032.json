@@ -1,0 +1,73 @@
+{
+  "heartbeat_utc": "2026-10-21T00:32:36.573Z",
+  "status": "audited_saved_energy_results_integrated_not_submission_ready",
+  "scope": "Six anchor tasks65-70; no new inference, resampling, model selection or repeated closed computational audits.",
+  "checks": {
+    "exporter_tests_passed": 4,
+    "table_rows_checked_against_saved_evidence": 12,
+    "paired_interval_statements_checked": 5,
+    "main_text_values_checked": 9,
+    "feature_counts_checked_against_frozen_protocol": {
+      "geometry": 295,
+      "structure_nbo_gs": 2487
+    },
+    "cohort": 7424,
+    "visible_counts": {
+      "gasphase": 3097,
+      "acetone": 3046
+    },
+    "paired_contrasts": [
+      86,
+      87
+    ],
+    "unchanged_audit_and_metric_bindings_checked": true
+  },
+  "documents": {
+    "main": {
+      "pages": 16,
+      "section": "4.1.1",
+      "visually_checked_pages": [
+        9,
+        10
+      ]
+    },
+    "SI": {
+      "pages": 20,
+      "section": "S7",
+      "table": "S6",
+      "visually_checked_pages": [
+        18,
+        19,
+        20
+      ]
+    },
+    "latexmk_exit_codes": [
+      0,
+      0
+    ],
+    "warnings": "SI no overfull or unresolved references; existing main template/box warnings remain. Full-document cleanup still open."
+  },
+  "limitations": [
+    "Historically examined test data are not a fresh confirmatory holdout.",
+    "Paired bootstrap intervals condition on frozen ensembles, not training-seed uncertainty; no multiplicity adjustment.",
+    "Richer descriptors require quantum-chemical/NBO inputs. Geometry descriptors retain DFT geometry costs.",
+    "Energy table does not close auxiliary-family comparisons or the complete reviewer response."
+  ],
+  "ssh": "One bounded query failed authentication; no retry or inferred job failure. Last verified scheduler state retained.",
+  "new_jobs_submitted": false,
+  "native_sync_pending": true,
+  "failures_preserved": true,
+  "sha256": {
+    "revision/build_audited_anchor_tables.py": "d3d00d37ec0dbb037201b508e18a6d6de494af43c0b79df12488baf4533e2fc2",
+    "tests/test_audited_anchor_tables.py": "4c7ef1678096bdcc7b7386ab0b6041ef649cdb04511d58da3342df2bf1b7b93a",
+    "revision/tables/audited_anchors_20261021/evidence.json": "3c31143078dfba7cab8e6a20ed6dc570c8658be03e54b10485f73e5e46fcbcd9",
+    "revision/tables/audited_anchors_20261021/energy_table.tex": "ab5b5e46e032ae61ced959b03bfd0ebbad881671715b43c363f24bf507c1aeda",
+    "revision/protocol_richer_descriptors.json": "427e4d55b0412d8bf865c93b5c74e9057f0147a4ea73af3cdf0904f2ad6986ce",
+    "manuscript/RSC_DD/Manuscript.tex": "a286b2a4fc84d04f50b186d96952f244aa93ba3d963f1422c596d3053e580e32",
+    "manuscript/RSC_DD/SI.tex": "a159a3950f00c49bc65078e36934ab4389e84937ee10d3919f57ebcd59197d09",
+    "revision/build/anchors_20261021_0032/Manuscript.pdf": "af8f1f1e11a65f2e58b1c7f6e5b7da379d1cfb9990e7cbe346f33a7215e338e9",
+    "revision/build/anchors_20261021_0032/SI.pdf": "49c5514ff22f160b5eaece511f607487cb295f930be7a405e038e04f2170a2d1",
+    "revision/anchors_main_build_20261021_0032.log": "ee9996e5a1b341b337a74c8d8eefd404748df7c8daeb6d2dced31bf74d7bed3e",
+    "revision/anchors_SI_build_20261021_0032.log": "bc54be49a45d543097c554c6d99a55c3b37735c7b039369979f9f4c72d96d966"
+  }
+}

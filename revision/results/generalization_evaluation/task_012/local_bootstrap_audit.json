@@ -1,0 +1,7 @@
+{
+  "status": "passed_independent_continuous_baseline_bootstrap",
+  "task_id": 12,
+  "run_sha256": "5548c9fae0d511f89dc9e8799426726866bde446904df9a8e11a76fe48a9df71",
+  "grouping": "Hash-checked production cohort closure reused; resampling and aggregation independently implemented.",
+  "remaining": "Other contrasts, controls and checkpoint audit remain separate."
+}

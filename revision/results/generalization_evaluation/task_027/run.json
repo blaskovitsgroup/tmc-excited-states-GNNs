@@ -1,0 +1,121 @@
+{
+  "status": "complete_pending_independent_audit",
+  "task_id": 27,
+  "study": "charge_+1",
+  "condition": "graph_dnatq_matched_capacity",
+  "cohort": "charge_+1",
+  "n": 9947,
+  "ids_sha256": "a5d4610526ae8a7547903019c2cf4b6e888d6a684c5a08bdded5ad3de7bdba22",
+  "seeds": [
+    2737188456,
+    1409281222,
+    2696188251,
+    3663425383,
+    451851728
+  ],
+  "protocol_sha256": "dedf2afdcaf38b76444fb0ae970de2740cd20e4329118682513c1c32e1795193",
+  "source_manifest_sha256": "1d00f4f9cf03003719bed0c5639e665e330e0a19541c9d439c9326c64cf4902c",
+  "authorization_sha256": "42354382117757607ea39ce0343283ddc7762f5698e8300f6d544f5d2421735e",
+  "readiness_sha256": "6952de5a2023c840c9b8b58bd2ad93b5f532629b9a8e72929e43ecee0baa6094",
+  "input_manifest_sha256": "d65e695c1654ca5b68b86986f25af8275efda7b22e6889bb96f10f10ae5ebcb6",
+  "output_sha256": {
+    "started.json": "7fc78d61e6c65b483154440f45e338d41c2ec598bd8b783792b2ffe81354b711",
+    "input_receipt.json": "d34bb82010c9bbb541cda19f43257d791ea30caf0fa6922434ef0455b0659bc3",
+    "metrics.json": "27238cd1d6592187441e2e86fb34f521f6c2ee7c4da146190c36b302f0fb87f9",
+    "predictions.npz": "a0d2aff8542ee55c41224d0f0b9f10d1688083a1563cf3e36e6b69c3225ab39c"
+  },
+  "members": [
+    {
+      "seed": 2737188456,
+      "best_epoch": 156,
+      "config_sha256": "1c8b60ee8cdf42ae8f15185a45904daf43d19746179e5f963d7565c176ac1f42",
+      "artifact_sha256": {
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed2737188456/best.pt": "8cc07b473b736c4ada8beaf4106142ffd181c1410b0705c08049f1e39106374f",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed2737188456/report.json": "833e958df576c1bb385bf32a4dc7e974792d60cb916be42a80cf3ac4afc595a4",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed2737188456/run_manifest.json": "f145a6c70914244aeac403a22f298eff91d2e23a8f5be3f2ca2ac3e96327dc30",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed2737188456/revision_initialization.json": "aa4b828602d39f685269bd5575e35424673338bbea0634ddad1d02d46d46d049",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed2737188456/validation_energy_predictions.npz": "7996b464ac9dc49ec2620864d21ec4ceaf922016bbc2a327be8476d1189f57e7"
+      }
+    },
+    {
+      "seed": 1409281222,
+      "best_epoch": 142,
+      "config_sha256": "f331085558bf6ba5a3b243c88342d5bd8d3ed9bcb07e9a86e8cfae49ad706481",
+      "artifact_sha256": {
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed1409281222/best.pt": "fdaab24ffc71d9d7a23bb5b2f7845f59f8f67da9e65af76455751a4c872f1157",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed1409281222/report.json": "87f7c21f95bc0b6b41f450f1eea15b4fa8f6f3b877a573accaa89afa50c5706d",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed1409281222/run_manifest.json": "acd9ef4a4deed3d9f70eb68a193a10f2994be78d9e222fde1c4994f0ad05e35a",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed1409281222/revision_initialization.json": "7814a6e56ede18d69fd096ab6029b9a23363c5104cfb9d71d8fac5c3fc0f0012",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed1409281222/validation_energy_predictions.npz": "ba0a2ee137d2cd0cf70bc339422ef69a48d2e8f0e5ce0b69c5657d390c1949d3"
+      }
+    },
+    {
+      "seed": 2696188251,
+      "best_epoch": 181,
+      "config_sha256": "c473e5b629e1b1147c5b756dea21186bf20cf3a54ec1c0bdd1fb70f1a979cefb",
+      "artifact_sha256": {
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed2696188251/best.pt": "6fdd396dbb4a6f4061545881dd9d0c95967a1e457c58f64c14be724fd754ad96",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed2696188251/report.json": "185342de9bbee36e7fd380d5daae0c4441729bc9da41542cb2b1ae8098138615",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed2696188251/run_manifest.json": "f26ff3de7771a172625706c32e8d28aa2fb2956c37736ec02ce7e170392e335b",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed2696188251/revision_initialization.json": "28455f55af4ef47bfb3953ac7fbb69a4f6cb1084d210b9de08cc4c390c1df920",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed2696188251/validation_energy_predictions.npz": "f2f082498975f1f8ff392fc71b73d37df0573bd759394111a76226066d72e653"
+      }
+    },
+    {
+      "seed": 3663425383,
+      "best_epoch": 132,
+      "config_sha256": "06793462f74bcf8765102330392f37f6b4b5baf64a8905a217cdbf1226117dc1",
+      "artifact_sha256": {
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed3663425383/best.pt": "7917f2fb01d137a71fb1fd063a342daba8d9605b0bbb9804d140fb14e1b3286f",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed3663425383/report.json": "4085c87da4d2f86ca5525f04d2ef11e4c7ec607907e2d22c34f85e36226d3a36",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed3663425383/run_manifest.json": "5bcadf995d7ac92500c2f5d8383408c4140f0c19b6bbed663b926e9c39b1d945",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed3663425383/revision_initialization.json": "fbbb47f04fe0711b0b84821e71115a44e816b9a937c9c85d6db384e13adc191e",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed3663425383/validation_energy_predictions.npz": "0df3489e9bc61eb856d4952734120d0fe90b712aa140ec984d89373031033b37"
+      }
+    },
+    {
+      "seed": 451851728,
+      "best_epoch": 196,
+      "config_sha256": "7d6970a4289e48ef7c883ea01e55961e417ea8e69da0c73ae04409ce9ccbe94e",
+      "artifact_sha256": {
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed451851728/best.pt": "a2ce8b0bd64b96f0eb4353594383921f90029e704673974546bb332a12e328d0",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed451851728/report.json": "a9ef2c39902459e405329752cdb99ea47081df5b7d8b311bf6696359c9877795",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed451851728/run_manifest.json": "24ea5ea2b1fc754f026a98a0eee414414b7292c29853b9e8367e26d1eda72e09",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed451851728/revision_initialization.json": "4c6c9f7938a4af369a06c9ebf89a9f7c897269a5b345726cd8bfd864ffd8020c",
+        "revision/results/generalization_training/charge_+1/graph_dnatq_matched_capacity_seed451851728/validation_energy_predictions.npz": "2a5f171f0c2fc9956afb973a2c81c325ee46fde0eaf1ee6ec988d877e3d57e09"
+      }
+    }
+  ],
+  "runtime": {
+    "created_utc": "2026-10-20T13:46:03.789627+00:00",
+    "hostname": "rack10-12",
+    "platform": "Linux-6.8.0-138-generic-x86_64-Intel-R-_Xeon-R-_Gold_6448Y-with-glibc2.37",
+    "python": "3.11.5 (main, Sep 19 2023, 16:07:22) [GCC 12.3.1 20230526]",
+    "executable": "/home/ismael/tmqmg_es_v2/.venv/bin/python",
+    "git_commit": "a56eeecd49a46ff6c87d9eb7aeb68bdcc878c515",
+    "git_dirty": false,
+    "slurm_job_id": "1863072",
+    "torch": {
+      "version": "2.12.1",
+      "cuda_version": "13.2",
+      "cuda_available": true,
+      "gpu": "NVIDIA L40S"
+    },
+    "packages": {
+      "numpy": "2.2.2+computecanada",
+      "pandas": "2.2.3+computecanada",
+      "pyarrow": "19.0.1",
+      "scikit-learn": "1.6.1+computecanada",
+      "scipy": "1.15.1+computecanada",
+      "rdkit": "2024.09.6",
+      "torch-geometric": "2.7.0+computecanada",
+      "mace-torch": "0.3.16",
+      "e3nn": "0.4.4+computecanada",
+      "xgboost": "3.2.0+computecanada",
+      "PyYAML": "6.0.3+computecanada"
+    }
+  },
+  "new_fitting": false,
+  "new_calibration": false,
+  "historical_exposure": "Not a fresh confirmatory holdout"
+}

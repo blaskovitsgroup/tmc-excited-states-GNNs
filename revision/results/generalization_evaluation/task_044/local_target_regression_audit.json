@@ -1,0 +1,20 @@
+{
+  "status": "passed_original_target_mask_and_regression_replay",
+  "task_id": 44,
+  "run_sha256": "b3b77fbb090dfee6130594d59bef4086639c2c9d6a0330b419f4793f6da4be72",
+  "source_receipt": {
+    "task_id": 44,
+    "cohort": "2_2_bipyridine",
+    "n": 1164,
+    "ids_sha256": "0e2a1e406d21d25e59c41c35483123cf6352254d4020db5cdde4ba8288ae47c9",
+    "source": "outputs/phase1/development_cleaned.parquet",
+    "source_sha256": "afce9d3cb538594c7e2f37d0c7a80ae085512f37cc5a71ae1493da4ef9dc1700",
+    "protocol_sha256": "dedf2afdcaf38b76444fb0ae970de2740cd20e4329118682513c1c32e1795193",
+    "authorization_file": "revision/generalization_evaluation_authorization_20261020.json",
+    "authorization_sha256": "42354382117757607ea39ce0343283ddc7762f5698e8300f6d544f5d2421735e",
+    "execution_source_sha256": "1d00f4f9cf03003719bed0c5639e665e330e0a19541c9d439c9326c64cf4902c",
+    "outer_targets_read": true,
+    "model_inference_performed": false
+  },
+  "limitations": "Original-label replay reuses target_arrays; regression formulas are independently computed. Checkpoint, classification, baseline, bootstrap and calibration audits remain pending."
+}

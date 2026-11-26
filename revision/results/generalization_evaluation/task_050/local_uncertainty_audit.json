@@ -1,0 +1,7 @@
+{
+  "status": "passed_independent_uncertainty_replay",
+  "task_id": 50,
+  "run_sha256": "8bee873baa60ea99604501577faedbcba54633d2647ae2887424d499e0f41ef5",
+  "refitting": false,
+  "remaining": "Checkpoint, baseline and bootstrap audits remain separate."
+}

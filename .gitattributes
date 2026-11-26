@@ -3,3 +3,6 @@
 *.parquet filter=lfs diff=lfs merge=lfs -text
 *.joblib filter=lfs diff=lfs merge=lfs -text
 *.pdf filter=lfs diff=lfs merge=lfs -text
+# The table builders verify the original bytes of these evaluation records.
+revision/results/**/*.json -text
+revision/protocol_generalization_evaluation.json text eol=lf

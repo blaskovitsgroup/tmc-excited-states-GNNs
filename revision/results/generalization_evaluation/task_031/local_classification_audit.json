@@ -1,0 +1,6 @@
+{
+  "status": "passed_independent_classification_replay",
+  "task_id": 31,
+  "run_sha256": "f24e2510a2ed6e46c883bda422c9f34613653005fb2842bebe920037262df894",
+  "remaining": "Checkpoint, baseline, bootstrap and calibration audits remain separate."
+}

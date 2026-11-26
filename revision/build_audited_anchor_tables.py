@@ -89,7 +89,7 @@ def build(root):
     result = dict(status='exported_from_audited_metrics', rows=rows, paired_comparisons=comparisons,
         input_sha256=hashes, cohort_ids_sha256=cohort_hash, new_inference=False, new_scoring=False,
         limitation='Historically examined original-test cohort, not fresh confirmatory data; comparisons do not equalize input-generation costs.')
-    with (output / 'evidence.json').open('x') as stream:
+    with (output / 'evidence.json').open('x', encoding='utf-8', newline='\n') as stream:
         json.dump(result, stream, indent=2)
         stream.write('\n')
     lines = [r'\begin{table}[htbp]', r'\centering', r'\color{red}', r'\small',
@@ -99,7 +99,7 @@ def build(root):
     for r in rows:
         lines.append(f"{r['label']} & {'Gas phase' if r['solvent']=='gasphase' else 'Acetone'} & {r['all30_mae_eV']:.3f} & {r['S1_mae_eV']:.3f} & {r['visible_mae_eV']:.3f} " + r'\\')
     lines += [r'\bottomrule', r'\end{tabular}', r'\end{table}', '']
-    with (output / 'energy_table.tex').open('x') as stream:
+    with (output / 'energy_table.tex').open('x', encoding='utf-8', newline='\n') as stream:
         stream.write('\n'.join(lines))
     print(json.dumps({'rows': len(rows), 'paired_comparisons_bound': len(comparisons), 'output': str(output)}))
 

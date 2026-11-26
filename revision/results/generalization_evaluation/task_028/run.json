@@ -1,0 +1,61 @@
+{
+  "status": "complete_pending_independent_audit",
+  "task_id": 28,
+  "study": "charge_+1",
+  "condition": "descriptor_geometry",
+  "cohort": "charge_+1",
+  "n": 9947,
+  "ids_sha256": "a5d4610526ae8a7547903019c2cf4b6e888d6a684c5a08bdded5ad3de7bdba22",
+  "seeds": [
+    2737188456,
+    1409281222,
+    2696188251,
+    3663425383,
+    451851728
+  ],
+  "protocol_sha256": "dedf2afdcaf38b76444fb0ae970de2740cd20e4329118682513c1c32e1795193",
+  "source_manifest_sha256": "1d00f4f9cf03003719bed0c5639e665e330e0a19541c9d439c9326c64cf4902c",
+  "authorization_sha256": "42354382117757607ea39ce0343283ddc7762f5698e8300f6d544f5d2421735e",
+  "readiness_sha256": "6952de5a2023c840c9b8b58bd2ad93b5f532629b9a8e72929e43ecee0baa6094",
+  "input_manifest_sha256": "1c5cd86374684caef72f1f2dd072e91a1535b6630adcd236d3cc1df0d8451904",
+  "output_sha256": {
+    "started.json": "289e7802b4c569fcdbe22d765127b2f60f1c25f2fd2de5fc9cc5091860be7356",
+    "input_receipt.json": "104170136b382fc9db8594ad65ec58f4aa7f4a0acf704e4c5ad87ef136236fc2",
+    "metrics.json": "4ff8d75dc1a189b0d277fd734a80da9837004edb99567cc81e640debb917c589",
+    "predictions.npz": "b10c407651138fae48d5c8b34ec3335626a57161dffe6802910171bad4cd6e15",
+    "input_availability.parquet": "afb7e01111b2482a0c8dc30f2114f1d7b699b4502268cbb913966bd698aa4613"
+  },
+  "members": {},
+  "runtime": {
+    "created_utc": "2026-10-20T13:52:33.392924+00:00",
+    "hostname": "rack01-16",
+    "platform": "Linux-6.8.0-138-generic-x86_64-Intel-R-_Xeon-R-_Gold_6448Y-with-glibc2.37",
+    "python": "3.11.5 (main, Sep 19 2023, 16:07:22) [GCC 12.3.1 20230526]",
+    "executable": "/home/ismael/tmqmg_es_v2/.venv/bin/python",
+    "git_commit": "a56eeecd49a46ff6c87d9eb7aeb68bdcc878c515",
+    "git_dirty": false,
+    "slurm_job_id": "1863219",
+    "torch": {
+      "version": "2.12.1",
+      "cuda_version": "13.2",
+      "cuda_available": false,
+      "gpu": null
+    },
+    "packages": {
+      "numpy": "2.2.2+computecanada",
+      "pandas": "2.2.3+computecanada",
+      "pyarrow": "19.0.1",
+      "scikit-learn": "1.6.1+computecanada",
+      "scipy": "1.15.1+computecanada",
+      "rdkit": "2024.09.6",
+      "torch-geometric": "2.7.0+computecanada",
+      "mace-torch": "0.3.16",
+      "e3nn": "0.4.4+computecanada",
+      "xgboost": "3.2.0+computecanada",
+      "PyYAML": "6.0.3+computecanada"
+    }
+  },
+  "new_fitting": false,
+  "new_calibration": false,
+  "historical_exposure": "Not a fresh confirmatory holdout"
+}

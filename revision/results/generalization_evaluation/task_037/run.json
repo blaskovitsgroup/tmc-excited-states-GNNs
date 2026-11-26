@@ -1,0 +1,121 @@
+{
+  "status": "complete_pending_independent_audit",
+  "task_id": 37,
+  "study": "triphenylphosphine",
+  "condition": "graph_baseline_matched_capacity",
+  "cohort": "triphenylphosphine",
+  "n": 3480,
+  "ids_sha256": "23473988171a0bb799014b87c58a04a96aa2a2260a291a615452e751cc485fce",
+  "seeds": [
+    2737188456,
+    1409281222,
+    2696188251,
+    3663425383,
+    451851728
+  ],
+  "protocol_sha256": "dedf2afdcaf38b76444fb0ae970de2740cd20e4329118682513c1c32e1795193",
+  "source_manifest_sha256": "1d00f4f9cf03003719bed0c5639e665e330e0a19541c9d439c9326c64cf4902c",
+  "authorization_sha256": "42354382117757607ea39ce0343283ddc7762f5698e8300f6d544f5d2421735e",
+  "readiness_sha256": "6952de5a2023c840c9b8b58bd2ad93b5f532629b9a8e72929e43ecee0baa6094",
+  "input_manifest_sha256": "56cd02ed2bc8c5222065783868f3b33c72234e5ed2e0b34342ad11b04756fff1",
+  "output_sha256": {
+    "started.json": "fe533da4011093475a0cd96edd32acd5c7417bcfe14d727d1ee292616420709c",
+    "input_receipt.json": "5e2c7abf58177cd90cd5e6814bf961a0ecbf913101b9ac1273fedf74fd493144",
+    "metrics.json": "04a420fedbb011d209d12ba6c862e3c8aef34456922550fce2d4a7b59032cbea",
+    "predictions.npz": "84d0c1ef207df0171a75f0fe3174865213442186f2f11c7ce94c5dc4ba9de0a7"
+  },
+  "members": [
+    {
+      "seed": 2737188456,
+      "best_epoch": 123,
+      "config_sha256": "ea4e7ab3428d86adff1d4c67d7c5aec0ec7efe5336af657f88fbe9107d3833a1",
+      "artifact_sha256": {
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed2737188456/best.pt": "3d404cd8d164b4f34fda8f2d5be112a44a2ceb868964ba8a052d6ac5eaaf75dd",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed2737188456/report.json": "dcea66cbf8ed006d0e240692533b3c87d26d0cd6109b054b7217b0353679505e",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed2737188456/run_manifest.json": "33c50ef0c70454e8e49c982fbddf955dffd5a820a3fa182ebab744ea1c1b9b19",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed2737188456/revision_initialization.json": "c4ca3573b36d997d4754f516c044e60ff2b8d013f679ba39b522389ee9ca6995",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed2737188456/validation_energy_predictions.npz": "146d52c4e10c99c8c7e588f32281dfb96cbff351df6cf9078286bd03dafab3c5"
+      }
+    },
+    {
+      "seed": 1409281222,
+      "best_epoch": 194,
+      "config_sha256": "6e9a728b263f00efc197518c3ef57a796141e243578b66ab53565ad873a580d0",
+      "artifact_sha256": {
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed1409281222/best.pt": "2839bb97c65eab0c43167164be0705e578e795435990bf3f6567ad4dfcee22ca",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed1409281222/report.json": "c6bacaaa2c9f881b94dfd0ecab32c7ef234e767360d3a60bfadeb3d52084f4e2",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed1409281222/run_manifest.json": "d6ab9268c34b9a82e2db8d69cecce340779038860a85ed509911fc35da2f819a",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed1409281222/revision_initialization.json": "93da9ed0ebc622359bd8422a5182121a42e05061f5247dfcdaed694a47f13af6",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed1409281222/validation_energy_predictions.npz": "7d1aa8664dab9f033e03e421f8d8255de6c9176fb73341301e3b291953d5850f"
+      }
+    },
+    {
+      "seed": 2696188251,
+      "best_epoch": 187,
+      "config_sha256": "9f8afe1ebd00ac77181ae9445472eac1945dfae4cd9f0c179c88fc55017bf69d",
+      "artifact_sha256": {
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed2696188251/best.pt": "a9dbff980ec5c81e444652e67d33db6b2ae62457c7bea196b0e0790ce9a12853",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed2696188251/report.json": "3a789b13aefb3bc9ad6038c9b9cb1d3f856e80e5d41e6e3ce9de3deb5fdde5d6",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed2696188251/run_manifest.json": "3b1d063ac55e94e2e446ee0e86bbae4316d78e54fcbfe983dc687a602d598891",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed2696188251/revision_initialization.json": "ba5ce71e36a9c91cb6cafea11b1167e8a711da27606173618948d7325d2741aa",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed2696188251/validation_energy_predictions.npz": "8a3793549060ef21ed050e7888bac522c2be9fb6957f4b7b402a7313b21609ec"
+      }
+    },
+    {
+      "seed": 3663425383,
+      "best_epoch": 166,
+      "config_sha256": "36d57c102e51852294586687cf167c123e7a5a70ef58195b086e5bde41dd544a",
+      "artifact_sha256": {
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed3663425383/best.pt": "e1032b47c4aab9e2fe0f284984a95ebb8df0b4659951c995e25eb1c920d286ad",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed3663425383/report.json": "e68552be31179fc7eea747c4b164301ecc333b7e9b56437634327d9dbbff312e",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed3663425383/run_manifest.json": "d2914c162f5361366a3c0d75fad0d8f83c56bb2f63fb4a47420402c7232bc049",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed3663425383/revision_initialization.json": "6f487e72496e414702f094d30d8baf6d956d75de579739540b11c6981227fe0b",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed3663425383/validation_energy_predictions.npz": "2f04385d4ade5b54a00e4d89156a2a83aa2604f441f2e3fde96707374e5cd1b9"
+      }
+    },
+    {
+      "seed": 451851728,
+      "best_epoch": 181,
+      "config_sha256": "e46bc03f0406da8f60f20b852a2f52afb853d667f194ebfa68b77df645808e2b",
+      "artifact_sha256": {
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed451851728/best.pt": "cbe4c35d5d786eead5003691ed4312feb59e392fa8feedfc35a2a437edb913b6",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed451851728/report.json": "4807190324a044b13a8fa41edb14c02b096e19f4a25257c7c8e9fa71c20e95ef",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed451851728/run_manifest.json": "945c6ee7dd1dcacb9987e44fed7cec3f078db0b7d8cfd241b04316bf69d6e815",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed451851728/revision_initialization.json": "ea776bcaa42594b84047af09ac7d07fec384e614f4b1afab79d4544ec1121108",
+        "revision/results/generalization_training/triphenylphosphine/graph_baseline_matched_capacity_seed451851728/validation_energy_predictions.npz": "d76979e1e5210c862e67d1059b18d4d0f2e4dd31f7720a74e65cce957d6f1c64"
+      }
+    }
+  ],
+  "runtime": {
+    "created_utc": "2026-10-20T13:47:28.435746+00:00",
+    "hostname": "rack15-14",
+    "platform": "Linux-6.8.0-138-generic-x86_64-Intel-R-_Xeon-R-_Gold_6448Y-with-glibc2.37",
+    "python": "3.11.5 (main, Sep 19 2023, 16:07:22) [GCC 12.3.1 20230526]",
+    "executable": "/home/ismael/tmqmg_es_v2/.venv/bin/python",
+    "git_commit": "a56eeecd49a46ff6c87d9eb7aeb68bdcc878c515",
+    "git_dirty": false,
+    "slurm_job_id": "1863207",
+    "torch": {
+      "version": "2.12.1",
+      "cuda_version": "13.2",
+      "cuda_available": true,
+      "gpu": "NVIDIA L40S"
+    },
+    "packages": {
+      "numpy": "2.2.2+computecanada",
+      "pandas": "2.2.3+computecanada",
+      "pyarrow": "19.0.1",
+      "scikit-learn": "1.6.1+computecanada",
+      "scipy": "1.15.1+computecanada",
+      "rdkit": "2024.09.6",
+      "torch-geometric": "2.7.0+computecanada",
+      "mace-torch": "0.3.16",
+      "e3nn": "0.4.4+computecanada",
+      "xgboost": "3.2.0+computecanada",
+      "PyYAML": "6.0.3+computecanada"
+    }
+  },
+  "new_fitting": false,
+  "new_calibration": false,
+  "historical_exposure": "Not a fresh confirmatory holdout"
+}

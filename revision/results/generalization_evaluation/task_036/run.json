@@ -1,0 +1,121 @@
+{
+  "status": "complete_pending_independent_audit",
+  "task_id": 36,
+  "study": "triphenylphosphine",
+  "condition": "painn_3d",
+  "cohort": "triphenylphosphine",
+  "n": 3480,
+  "ids_sha256": "23473988171a0bb799014b87c58a04a96aa2a2260a291a615452e751cc485fce",
+  "seeds": [
+    2737188456,
+    1409281222,
+    2696188251,
+    3663425383,
+    451851728
+  ],
+  "protocol_sha256": "dedf2afdcaf38b76444fb0ae970de2740cd20e4329118682513c1c32e1795193",
+  "source_manifest_sha256": "1d00f4f9cf03003719bed0c5639e665e330e0a19541c9d439c9326c64cf4902c",
+  "authorization_sha256": "42354382117757607ea39ce0343283ddc7762f5698e8300f6d544f5d2421735e",
+  "readiness_sha256": "6952de5a2023c840c9b8b58bd2ad93b5f532629b9a8e72929e43ecee0baa6094",
+  "input_manifest_sha256": "8263f3b3fce9019c5f8d77a8b5ccebcc99b3f40498f414233ac8958126e59dfc",
+  "output_sha256": {
+    "started.json": "a38cfaf0827d64308d70be881408153260a0119dfa5b9c69fea289690d8c9c32",
+    "input_receipt.json": "c9e178591c79f017e4f733cb2ca76391122957e07435d469e9a7739e27f4eeba",
+    "metrics.json": "70d3f24311af0e4c26a086e24562c8c3b700e08af5ea196562b5071ad612a4c2",
+    "predictions.npz": "a2aa3519c1d0eaf30af5c180c479eafd579ab3390351172acf57a3f7ef841aa1"
+  },
+  "members": [
+    {
+      "seed": 2737188456,
+      "best_epoch": 105,
+      "config_sha256": "f3702305c25a5a2a10f8b184222efa7f7ef22b2d2b741f653c3c7ce425fdb4ea",
+      "artifact_sha256": {
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed2737188456/best.pt": "e2b7541cc7954fb1a43010d5eb250c99794057c1170e9e514ac36876ec3bd7ef",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed2737188456/report.json": "ac0522c33de4343ed565c615b7a7986ee142ae93c7294be04952abd23ca48104",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed2737188456/run_manifest.json": "87b6e270f2dd0a9a59ac738f481132139b7816c2d22bf346c614854d016c9ef4",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed2737188456/revision_initialization.json": "310b3f0932cb6dd172489dfa2f6366bddda8adc047d3abe409b676f6a5d902f3",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed2737188456/validation_energy_predictions.npz": "9b664b409141dcb7fd77b929afa1b93816e461cd5864acab4a3293009454a88a"
+      }
+    },
+    {
+      "seed": 1409281222,
+      "best_epoch": 96,
+      "config_sha256": "c16a1544689fdcd54798b8dd2472db82caa379a883157e7da3e148d00db84544",
+      "artifact_sha256": {
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed1409281222/best.pt": "061c41b221fbcab098827a7331da80a25f4072038ca2096441489a562e615dc8",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed1409281222/report.json": "60ae7766be0760b2a744073e9f3040f0093d717b8bffcf8454d873c22c20ca55",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed1409281222/run_manifest.json": "2f71c2f0060ebaf61260fb834fff14921544b86721ad6a91f1e5bb0dd8b2d62a",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed1409281222/revision_initialization.json": "c4a2125ca3fe23e5a6365798c7adf502b28bdddc4964d57a4b8f409c619bbe3c",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed1409281222/validation_energy_predictions.npz": "799e61babd124944e58b6d8b8786ee4cedc3a8062a29d42cd20446d08a765c5a"
+      }
+    },
+    {
+      "seed": 2696188251,
+      "best_epoch": 103,
+      "config_sha256": "3a61796313dbb5c982acf7c5a87fcdd1d80c15615cc67faeb41392d29efa3933",
+      "artifact_sha256": {
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed2696188251/best.pt": "beb285d1b2fef3633de68857d5f41c3affc199e2a883ecd7fa9724cf01dbe573",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed2696188251/report.json": "0b18fbc3f7f298b6892e569cf5be7e677030cdd2dc10ce1a9494430213791c2b",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed2696188251/run_manifest.json": "7dda40aa598bcdcdf260690579779c689864ff1d7f1552f135ce61b1a01ea538",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed2696188251/revision_initialization.json": "59f69d8022f53693c57e4a9643d0be6ee90159425ea37a675e9cb96c31f470f4",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed2696188251/validation_energy_predictions.npz": "2ffee1e12f3d0cf0b4b9853e02a7195fa228424403200cd60af47ef7909c4bde"
+      }
+    },
+    {
+      "seed": 3663425383,
+      "best_epoch": 88,
+      "config_sha256": "b00c48dbf7ae9a354adc08c6bbbda0fc36bc0f6f2f906053932644194c8a12ec",
+      "artifact_sha256": {
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed3663425383/best.pt": "ef83336f29f73be6902f1a5ae25cad5bb4ba0c3f40a8d2de5cfcc8612be66fa4",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed3663425383/report.json": "dd5176389621df4ddf91831ac87aa3a232dda5c377d37de69fc7624ad5b9f620",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed3663425383/run_manifest.json": "5ca84fc62faeb91a8fb9e3322a2be9c1b052464d416f12c7b7f928ab3353ecb5",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed3663425383/revision_initialization.json": "973215ab1d4696251e6ca876fc525e8ecee1682bc63dafbca06a751ce3ad6875",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed3663425383/validation_energy_predictions.npz": "05036cc792165d2244f615bce49a5227579949f29d88d2059755084b0aa82056"
+      }
+    },
+    {
+      "seed": 451851728,
+      "best_epoch": 123,
+      "config_sha256": "0084862f2f7b321d08de3f1244a07d2cce48177a50041612934e34da0fab4f6f",
+      "artifact_sha256": {
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed451851728/best.pt": "45abf1bd0a179272ff29327bba6cf6a83f206ad5b0e1d1de6028777a745ec3cf",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed451851728/report.json": "3a0fbee865cceb231f4ef9aef1a9316646816ab6be77187ec90e30087ae3a9e9",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed451851728/run_manifest.json": "cd917e5bbffb7925bee2a455e236e74b4b01e76e136f038ffa96c7d3f14a15e9",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed451851728/revision_initialization.json": "2c93b74dc5e1a993a056562b728897c9de25a5495c2b7f9877d86f7ccdcc1bc4",
+        "revision/results/generalization_training/triphenylphosphine/painn_3d_seed451851728/validation_energy_predictions.npz": "5092019a9fbeca474bd04cfe8adcdd50e16cd008e14e2aed449c46686ca5195f"
+      }
+    }
+  ],
+  "runtime": {
+    "created_utc": "2026-10-20T13:46:50.714094+00:00",
+    "hostname": "rack15-14",
+    "platform": "Linux-6.8.0-138-generic-x86_64-Intel-R-_Xeon-R-_Gold_6448Y-with-glibc2.37",
+    "python": "3.11.5 (main, Sep 19 2023, 16:07:22) [GCC 12.3.1 20230526]",
+    "executable": "/home/ismael/tmqmg_es_v2/.venv/bin/python",
+    "git_commit": "a56eeecd49a46ff6c87d9eb7aeb68bdcc878c515",
+    "git_dirty": false,
+    "slurm_job_id": "1863200",
+    "torch": {
+      "version": "2.12.1",
+      "cuda_version": "13.2",
+      "cuda_available": true,
+      "gpu": "NVIDIA L40S"
+    },
+    "packages": {
+      "numpy": "2.2.2+computecanada",
+      "pandas": "2.2.3+computecanada",
+      "pyarrow": "19.0.1",
+      "scikit-learn": "1.6.1+computecanada",
+      "scipy": "1.15.1+computecanada",
+      "rdkit": "2024.09.6",
+      "torch-geometric": "2.7.0+computecanada",
+      "mace-torch": "0.3.16",
+      "e3nn": "0.4.4+computecanada",
+      "xgboost": "3.2.0+computecanada",
+      "PyYAML": "6.0.3+computecanada"
+    }
+  },
+  "new_fitting": false,
+  "new_calibration": false,
+  "historical_exposure": "Not a fresh confirmatory holdout"
+}

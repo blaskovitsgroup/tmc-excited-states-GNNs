@@ -1,0 +1,7 @@
+{
+  "status": "passed_independent_continuous_baseline_points",
+  "task_id": 40,
+  "run_sha256": "e535c7f05772f4b2c0a70d90fa58c34643b5c933e3bd67bc988bc7ebcd5bddc4",
+  "remaining": "Bootstrap intervals, classification/spectral/shift controls and checkpoint replay remain separate.",
+  "constants_refitted": false
+}

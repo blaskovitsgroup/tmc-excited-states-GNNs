@@ -275,6 +275,10 @@ With the local prediction assets installed, run `python3.11 predictor_webapp/run
 
 ## Data and reproduction
 
+To reproduce the six-model energy table, learning curves and held-domain
+comparisons from the included scores, follow [Rebuild the manuscript tables](REPRODUCIBILITY.md#rebuild-the-manuscript-tables).
+These commands run without downloading the dataset or model weights.
+
 Prediction needs the implementation, frozen protocol and ten checkpoints in
 `manifests/web_models.json`, not the training dataset. The DFT disagreement
 diagnostic additionally uses `outputs/locked_predictions/painn_3d.npz` when

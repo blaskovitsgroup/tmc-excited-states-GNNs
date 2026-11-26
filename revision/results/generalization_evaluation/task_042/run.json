@@ -1,0 +1,121 @@
+{
+  "status": "complete_pending_independent_audit",
+  "task_id": 42,
+  "study": "2_2_bipyridine",
+  "condition": "painn_3d",
+  "cohort": "2_2_bipyridine",
+  "n": 1164,
+  "ids_sha256": "0e2a1e406d21d25e59c41c35483123cf6352254d4020db5cdde4ba8288ae47c9",
+  "seeds": [
+    2737188456,
+    1409281222,
+    2696188251,
+    3663425383,
+    451851728
+  ],
+  "protocol_sha256": "dedf2afdcaf38b76444fb0ae970de2740cd20e4329118682513c1c32e1795193",
+  "source_manifest_sha256": "1d00f4f9cf03003719bed0c5639e665e330e0a19541c9d439c9326c64cf4902c",
+  "authorization_sha256": "42354382117757607ea39ce0343283ddc7762f5698e8300f6d544f5d2421735e",
+  "readiness_sha256": "6952de5a2023c840c9b8b58bd2ad93b5f532629b9a8e72929e43ecee0baa6094",
+  "input_manifest_sha256": "2c9b83f0e83784b6473402f2934f9dc80a0d0bb1730b72c2401a09d1eacbbca0",
+  "output_sha256": {
+    "started.json": "f99f891364040867eb4b7a278b5bcf0350e1f8ec16ec57f5de7195685e338751",
+    "input_receipt.json": "00a198ae834ba96273ee4b2be0537f33920565db9d2178d14023fb899d82b661",
+    "metrics.json": "785612761eee4055cfac907f81ce88ac3774d184bff822b11630f9ec45848c4f",
+    "predictions.npz": "25a92f0df950be4213af9f25e90dbef04da5cd61ec99083a4d40ed8a63f499b0"
+  },
+  "members": [
+    {
+      "seed": 2737188456,
+      "best_epoch": 96,
+      "config_sha256": "0e599c2849aa24aa1cdf42a9a895907b63588a50982dfd9d7331a6d21f291f9a",
+      "artifact_sha256": {
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed2737188456/best.pt": "51f1f8ade87c17bd57c7f3c449aa0e89856ded67555b14e5c0786a3f32753160",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed2737188456/report.json": "c80d8d1b03f441ae08a172779e71ceb7b3dbd740053caa4053f1a1752add673f",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed2737188456/run_manifest.json": "200ebc7a2bc548ee676193f9b46041a89698eb72816f28c853e36506e313af20",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed2737188456/revision_initialization.json": "8f8c727919595806dc4eb5bdd35abc18eb7437836eeb1d4127cb515ea4da9835",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed2737188456/validation_energy_predictions.npz": "dfe48806b59587239aa745cbe722d59b7a384a341f6c5dced188dba4ff2fd9b1"
+      }
+    },
+    {
+      "seed": 1409281222,
+      "best_epoch": 99,
+      "config_sha256": "e12448d7925a4a02a8de367695d27cd99d47748ab096c3616bedda721fa5a982",
+      "artifact_sha256": {
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed1409281222/best.pt": "473b82c28c1ad0b9b81b16b388ecbeb464816c76f301f25d0385a24bb4add9f4",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed1409281222/report.json": "3f095ad5165c2599d54a5bbe355e7eb9a7deb01f1162efa31d7120c88a909881",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed1409281222/run_manifest.json": "a89b5679882be2537a85befd0c1b5057def9c73986c8296825e2673442a17c4a",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed1409281222/revision_initialization.json": "3b90950cd1aace47e4d0e7bfa4119201958b1b967d73039db9b36701c791f84f",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed1409281222/validation_energy_predictions.npz": "ae27ca3d6856368b2bb71a1ae119624dbb1253a0aaf5b53e6d0795d6fed5e374"
+      }
+    },
+    {
+      "seed": 2696188251,
+      "best_epoch": 95,
+      "config_sha256": "03714ef2c87d6ed8e7556c13166dcd8c50b3b0b726ad025172627b04f14f7542",
+      "artifact_sha256": {
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed2696188251/best.pt": "f174261813547eab7e960c0071dcebc35c48c65fcc313f7cce8b347822e5f1a2",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed2696188251/report.json": "1a4ddf1d8a308bc834a302030419b3ffef7fa76f2bc6ce8192400bfa0387b5b0",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed2696188251/run_manifest.json": "8a1758ecc0e0dcf306bb4f89106202c3cdc188e52ea60e66d54fc5cd42734a3c",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed2696188251/revision_initialization.json": "438358885bedee1ec94c65cdcf1f5ff3af9c703e049edd147ba25773e9159068",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed2696188251/validation_energy_predictions.npz": "03b1ef19283b52aff0cf9dbb208ecbb5e32d6b43e777f472f7f2e416245ae6eb"
+      }
+    },
+    {
+      "seed": 3663425383,
+      "best_epoch": 64,
+      "config_sha256": "519c122e0662adfaa6cda245fc926abb8b578cbd97322bb67c93c720e460dded",
+      "artifact_sha256": {
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed3663425383/best.pt": "66694a07edd57576710f9e9239fde9e25b2ff758b104b4219d3f52deb1e5df34",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed3663425383/report.json": "b0c85eb0f31c6997ddaacafedfcff29c4000ed612c71b5b49e30444595599d37",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed3663425383/run_manifest.json": "ecdeea11274f22bd93bdd777c10b25834dae591bd2160ea4bf00904b2883052f",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed3663425383/revision_initialization.json": "703e73f97dadc2f11b10f95eb1fa00b8951149935dbc42fa7f014ce3bc9d64a2",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed3663425383/validation_energy_predictions.npz": "580e4de3f682ff5a7b1d522e34b50a22932330634ace192e662e1cf297c387cb"
+      }
+    },
+    {
+      "seed": 451851728,
+      "best_epoch": 99,
+      "config_sha256": "6456fa896902b832baf02b8c2e65d4dfa92dafd68b672263fb14592738047b4c",
+      "artifact_sha256": {
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed451851728/best.pt": "6f88fa2aa98760be9ad59df12bdefc905286a1d8f99987f48cc392d4deb3df1d",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed451851728/report.json": "0eb34d35b27b0577115ba7d90e7bf0a6a3f5b69f86e036de53c2f2c98edba349",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed451851728/run_manifest.json": "9d30971d3f02249e07b3e2db22d0e90ccbd05a549d3ccf6dfd19a35b66dbf3da",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed451851728/revision_initialization.json": "fbda93fbb20c174cf330d0fbf3ed04e5f05a59b6c5b2fb842af04c4165b367b4",
+        "revision/results/generalization_training/2_2_bipyridine/painn_3d_seed451851728/validation_energy_predictions.npz": "cc03e28cdce119690f13a6f4fa61c3f5479aea5ffa743a61aae4df19209eff6e"
+      }
+    }
+  ],
+  "runtime": {
+    "created_utc": "2026-10-20T13:47:54.339066+00:00",
+    "hostname": "rack16-02",
+    "platform": "Linux-6.8.0-138-generic-x86_64-Intel-R-_Xeon-R-_Gold_6448Y-with-glibc2.37",
+    "python": "3.11.5 (main, Sep 19 2023, 16:07:22) [GCC 12.3.1 20230526]",
+    "executable": "/home/ismael/tmqmg_es_v2/.venv/bin/python",
+    "git_commit": "a56eeecd49a46ff6c87d9eb7aeb68bdcc878c515",
+    "git_dirty": false,
+    "slurm_job_id": "1863215",
+    "torch": {
+      "version": "2.12.1",
+      "cuda_version": "13.2",
+      "cuda_available": true,
+      "gpu": "NVIDIA L40S"
+    },
+    "packages": {
+      "numpy": "2.2.2+computecanada",
+      "pandas": "2.2.3+computecanada",
+      "pyarrow": "19.0.1",
+      "scikit-learn": "1.6.1+computecanada",
+      "scipy": "1.15.1+computecanada",
+      "rdkit": "2024.09.6",
+      "torch-geometric": "2.7.0+computecanada",
+      "mace-torch": "0.3.16",
+      "e3nn": "0.4.4+computecanada",
+      "xgboost": "3.2.0+computecanada",
+      "PyYAML": "6.0.3+computecanada"
+    }
+  },
+  "new_fitting": false,
+  "new_calibration": false,
+  "historical_exposure": "Not a fresh confirmatory holdout"
+}

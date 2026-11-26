@@ -1,0 +1,7 @@
+{
+  "status": "passed_independent_state_index_shift_controls",
+  "task_id": 53,
+  "run_sha256": "3256da4255fe479dc413b4e1320f04b429eacc574c17ae015d5fe29d41636c38",
+  "definition": "Acetone minus gasphase; same ranked state index, not character-tracked.",
+  "constants_refitted": false
+}

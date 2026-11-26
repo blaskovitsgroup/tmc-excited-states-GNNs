@@ -1,0 +1,82 @@
+{
+  "status": "passed_transfer_schema_finite_checks",
+  "task_id": 18,
+  "run_sha256": "2c4aca7ed1893fd8f542d6aa731f9a605460441c3cb2b862417583288ffaa09c",
+  "families": {
+    "energy": {
+      "prediction_shape": [
+        5,
+        1534,
+        2,
+        30
+      ],
+      "valid_targets": 92040
+    },
+    "logf": {
+      "prediction_shape": [
+        5,
+        1534,
+        2,
+        30
+      ],
+      "valid_targets": 92040
+    },
+    "band": {
+      "prediction_shape": [
+        5,
+        1534,
+        2,
+        3,
+        2
+      ],
+      "valid_targets": 9204
+    },
+    "peak_energy": {
+      "prediction_shape": [
+        5,
+        1534,
+        2,
+        3
+      ],
+      "valid_targets": 4423
+    },
+    "peak_logf": {
+      "prediction_shape": [
+        5,
+        1534,
+        2,
+        3
+      ],
+      "valid_targets": 4423
+    },
+    "peak_logwidth": {
+      "prediction_shape": [
+        5,
+        1534,
+        2,
+        3
+      ],
+      "valid_targets": 4423
+    },
+    "ct": {
+      "prediction_shape": [
+        5,
+        1534,
+        2,
+        1,
+        4
+      ],
+      "valid_targets": 1325
+    },
+    "nto": {
+      "prediction_shape": [
+        5,
+        1534,
+        2,
+        2
+      ],
+      "valid_targets": 2650
+    }
+  },
+  "remaining": "Independent original-target/mask and checkpoint replay, numerical metric/bootstrap/calibration replay; not full scientific audit."
+}

@@ -1,0 +1,20 @@
+{
+  "status": "passed_original_target_mask_and_regression_replay",
+  "task_id": 54,
+  "run_sha256": "5c75a34e336c57db9bb4a3504fa24bdea714ca033391382ed41b186369e8bfee",
+  "source_receipt": {
+    "task_id": 54,
+    "cohort": "eligible_original_test",
+    "n": 7424,
+    "ids_sha256": "9cb4226ebcc45e46c34524eaf97afd3b06c99c7969bee5b78ac8bb4614bbd269",
+    "source": "outputs/phase1/cleaned_tmQMg_star.parquet",
+    "source_sha256": "c593d04edb186ea6aa38499ada09228a1213a04646ca182bb1683746f05e5150",
+    "protocol_sha256": "dedf2afdcaf38b76444fb0ae970de2740cd20e4329118682513c1c32e1795193",
+    "authorization_file": "revision/generalization_evaluation_authorization_20261020.json",
+    "authorization_sha256": "42354382117757607ea39ce0343283ddc7762f5698e8300f6d544f5d2421735e",
+    "execution_source_sha256": "1d00f4f9cf03003719bed0c5639e665e330e0a19541c9d439c9326c64cf4902c",
+    "outer_targets_read": true,
+    "model_inference_performed": false
+  },
+  "limitations": "Original-label replay reuses target_arrays; regression formulas are independently computed. Checkpoint, classification, baseline, bootstrap and calibration audits remain pending."
+}

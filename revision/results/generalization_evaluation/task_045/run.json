@@ -1,0 +1,121 @@
+{
+  "status": "complete_pending_independent_audit",
+  "task_id": 45,
+  "study": "2_2_bipyridine",
+  "condition": "graph_dnatq_matched_capacity",
+  "cohort": "2_2_bipyridine",
+  "n": 1164,
+  "ids_sha256": "0e2a1e406d21d25e59c41c35483123cf6352254d4020db5cdde4ba8288ae47c9",
+  "seeds": [
+    2737188456,
+    1409281222,
+    2696188251,
+    3663425383,
+    451851728
+  ],
+  "protocol_sha256": "dedf2afdcaf38b76444fb0ae970de2740cd20e4329118682513c1c32e1795193",
+  "source_manifest_sha256": "1d00f4f9cf03003719bed0c5639e665e330e0a19541c9d439c9326c64cf4902c",
+  "authorization_sha256": "42354382117757607ea39ce0343283ddc7762f5698e8300f6d544f5d2421735e",
+  "readiness_sha256": "6952de5a2023c840c9b8b58bd2ad93b5f532629b9a8e72929e43ecee0baa6094",
+  "input_manifest_sha256": "b5ef1e55cfa1a4d9d1441f7d5f84d686439aae14af5ebf0b176b17043e070e0a",
+  "output_sha256": {
+    "started.json": "98f18ebb7ef027b21fad5a93174622ffa1aaf7cc919c10e38e8e79798c3a5d1f",
+    "input_receipt.json": "8807e0dd95528b4e783c17a54306b6ce1795332c2c8a1108414b3b5496f99176",
+    "metrics.json": "5719e5d74ccfe18667bb30383f34f8f248fb34c03d7ff3676ae24e30b5ca55ff",
+    "predictions.npz": "b30c1005d59ea2efafa47b1c92d9859e45f212873609d4c41d787a5670523204"
+  },
+  "members": [
+    {
+      "seed": 2737188456,
+      "best_epoch": 149,
+      "config_sha256": "a3deadd9497aaaf94108e03e6a79053daef39ede9eee28678eb63040ff8a8ea1",
+      "artifact_sha256": {
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed2737188456/best.pt": "a3640ddbd68c7bd35c94c8552eda2e72c81108c1a1fc8bcc149bbd892411699a",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed2737188456/report.json": "67c313bdd5d9ef6a0fca0f5f544ef9647bbea2f54c5a0a0defb13230a9c74cf1",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed2737188456/run_manifest.json": "edb50b413a5a82d63cf9f10451947f3328c60e8b7cc83c0aa5b4083a66376d5f",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed2737188456/revision_initialization.json": "09426f674f619b75cd1ebde1bfe7ca2ed1bb3c39feb914b994a2cb0a49dd43aa",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed2737188456/validation_energy_predictions.npz": "69bc4dd3a1789887116f878d259f9135bd585670998db7474820f080ceecdcb8"
+      }
+    },
+    {
+      "seed": 1409281222,
+      "best_epoch": 135,
+      "config_sha256": "fb6b209cc2b1d73350594286937701342a1654e7cecd0c853824dd89f97a5264",
+      "artifact_sha256": {
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed1409281222/best.pt": "d9662ecc7c68f9485685d36de7576ff386c602f24a38cb1f8a2707f99806af0e",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed1409281222/report.json": "75a5b0e2bddec81a8d6a04659918158a8f9e7d6f12b147fd45bb7c15c790281e",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed1409281222/run_manifest.json": "9d7a69c6c866974a72d0b4f0902a14b20f739846ee1efeb9dad4944502dfaf51",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed1409281222/revision_initialization.json": "c42e88e2ab5eae000b98caa81d9559158bd307bfeaef499537ef612928fb4283",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed1409281222/validation_energy_predictions.npz": "e6ea39399ddf91191568e2a8bf92940e83d64d1f6f4f5322666108036d6df6cc"
+      }
+    },
+    {
+      "seed": 2696188251,
+      "best_epoch": 134,
+      "config_sha256": "d55e75b971e6b974b83770a5c811ea5fddb8796e3c76a91479680e3fa2407d34",
+      "artifact_sha256": {
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed2696188251/best.pt": "55d783020c622835c416dec4c0624d792b131b8eaccc14da5b2df6bffc45e9d1",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed2696188251/report.json": "7932209aba63bc70a3e18d2f6033d820ea57720eac5e2646a96b4e1f7bb44202",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed2696188251/run_manifest.json": "23ab50fcbae0034525faa1c3bdc81abe388a727dca7b400e3bb64edcbec440c7",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed2696188251/revision_initialization.json": "24c9103730bcbd06f28a338b5ce2ff324fb4d7b3cd420cd85aa8d08c39b6e097",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed2696188251/validation_energy_predictions.npz": "2302d6b6211873fd2ad068b7fadaedb65e9e249bf738a564908be948c39b22e2"
+      }
+    },
+    {
+      "seed": 3663425383,
+      "best_epoch": 165,
+      "config_sha256": "fa9ac79c7bb84a888c4bd84d6d21c9c6a9e441b52266af090a65e9ce674f6405",
+      "artifact_sha256": {
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed3663425383/best.pt": "26ecc8c4dc508ebb2726a33dcf3276891754850500391a4b62a43f69d7e08b4d",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed3663425383/report.json": "ad8cd7e4216753c7c145d7a572d9166c56e569fe77b33ab56c7e766991028938",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed3663425383/run_manifest.json": "2cb4690ed3ce30489cf4432079b3031da0f0bbb7277881741e2c7b3eaf75975d",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed3663425383/revision_initialization.json": "e849e59c3d0ce50bce1b8e22580dc0a031883359c9da69f99580f1881a6764e9",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed3663425383/validation_energy_predictions.npz": "4ef7133d4e128fab1b03c007dcec81b7b8228aaf6a5ff039b32c5eb65101c172"
+      }
+    },
+    {
+      "seed": 451851728,
+      "best_epoch": 152,
+      "config_sha256": "c0544417b372ea99f2f5c159bb1a07e6dab65bce8c9dc5e9a1252229fef79de4",
+      "artifact_sha256": {
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed451851728/best.pt": "e8afd0499acae9d69bbd13c3b3865c454e2fec444c9358164b854bb38efdbb71",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed451851728/report.json": "7285aacb8ebf0a38b06f49f666c210b445bbd98b0e39e40bdb2927446ef4ce14",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed451851728/run_manifest.json": "04233e2b9d4bba62df2ef6eadbc76c890548df1025fa2519527e69d0ab2bd3d1",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed451851728/revision_initialization.json": "f3adda0f350aaa366c53807ed65fd822db862b55078fc309008aacf8330e9eb9",
+        "revision/results/generalization_training/2_2_bipyridine/graph_dnatq_matched_capacity_seed451851728/validation_energy_predictions.npz": "2d21db09aa2c732e78c9c5f78e812bf779a6022377fff18e31922a2f50c87bf2"
+      }
+    }
+  ],
+  "runtime": {
+    "created_utc": "2026-10-20T13:48:23.725842+00:00",
+    "hostname": "rack05-01",
+    "platform": "Linux-6.8.0-138-generic-x86_64-Intel-R-_Xeon-R-_Gold_6448Y-with-glibc2.37",
+    "python": "3.11.5 (main, Sep 19 2023, 16:07:22) [GCC 12.3.1 20230526]",
+    "executable": "/home/ismael/tmqmg_es_v2/.venv/bin/python",
+    "git_commit": "a56eeecd49a46ff6c87d9eb7aeb68bdcc878c515",
+    "git_dirty": false,
+    "slurm_job_id": "1863221",
+    "torch": {
+      "version": "2.12.1",
+      "cuda_version": "13.2",
+      "cuda_available": true,
+      "gpu": "NVIDIA L40S"
+    },
+    "packages": {
+      "numpy": "2.2.2+computecanada",
+      "pandas": "2.2.3+computecanada",
+      "pyarrow": "19.0.1",
+      "scikit-learn": "1.6.1+computecanada",
+      "scipy": "1.15.1+computecanada",
+      "rdkit": "2024.09.6",
+      "torch-geometric": "2.7.0+computecanada",
+      "mace-torch": "0.3.16",
+      "e3nn": "0.4.4+computecanada",
+      "xgboost": "3.2.0+computecanada",
+      "PyYAML": "6.0.3+computecanada"
+    }
+  },
+  "new_fitting": false,
+  "new_calibration": false,
+  "historical_exposure": "Not a fresh confirmatory holdout"
+}

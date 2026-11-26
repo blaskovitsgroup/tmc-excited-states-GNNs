@@ -1,0 +1,121 @@
+{
+  "status": "complete_pending_independent_audit",
+  "task_id": 24,
+  "study": "charge_+1",
+  "condition": "painn_3d",
+  "cohort": "charge_+1",
+  "n": 9947,
+  "ids_sha256": "a5d4610526ae8a7547903019c2cf4b6e888d6a684c5a08bdded5ad3de7bdba22",
+  "seeds": [
+    2737188456,
+    1409281222,
+    2696188251,
+    3663425383,
+    451851728
+  ],
+  "protocol_sha256": "dedf2afdcaf38b76444fb0ae970de2740cd20e4329118682513c1c32e1795193",
+  "source_manifest_sha256": "1d00f4f9cf03003719bed0c5639e665e330e0a19541c9d439c9326c64cf4902c",
+  "authorization_sha256": "42354382117757607ea39ce0343283ddc7762f5698e8300f6d544f5d2421735e",
+  "readiness_sha256": "6952de5a2023c840c9b8b58bd2ad93b5f532629b9a8e72929e43ecee0baa6094",
+  "input_manifest_sha256": "a6e41bdf392707dd3f656dc06b198f5cd43fd3468773a85e1adf33383080934f",
+  "output_sha256": {
+    "started.json": "454cce4ed146d4996a531ed21d82b4f178c4751f0d30813b32d34e99fea6adb2",
+    "input_receipt.json": "e8955234bb08608e93bf9f7c33ffb05fa6691f27878cde2cf21bb53a9e2af512",
+    "metrics.json": "de294f3de81646a1c95224dcecf631fc307fcebc417009c1bb9dd8dd64c9bc36",
+    "predictions.npz": "3645b63154b466b2b4d11aa8ea395fca7e5038f9730e3056fd31d1795c8eff94"
+  },
+  "members": [
+    {
+      "seed": 2737188456,
+      "best_epoch": 96,
+      "config_sha256": "b5fcd0d10e6fc1da6d378444713de3832783b1b4c1bbda084394708487ca5bdf",
+      "artifact_sha256": {
+        "revision/results/generalization_training/charge_+1/painn_3d_seed2737188456/best.pt": "1bf4c402cbf792125e1d49a95e9bec216557ce7e5c713defb569e5791ee01c84",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed2737188456/report.json": "55332affcf7112823e2924260ed44e6f1ccd63136d5843b8783a88d3e5ddf122",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed2737188456/run_manifest.json": "98ce4b8014440ff862cad044b5553da637ed5e6fbff51be0c37af4a612f02c27",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed2737188456/revision_initialization.json": "2477da3b855b9a482727406cc3bd62c478dfa084710e86205b91a670c6159282",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed2737188456/validation_energy_predictions.npz": "0cb3e0474648f17176d862930e9faa08e93bf052dcbd4cce88a1a601c27d0f4a"
+      }
+    },
+    {
+      "seed": 1409281222,
+      "best_epoch": 119,
+      "config_sha256": "db1a23a560a8fda87a7717e45f9c7fe2f75254d0bb7541dc6087f706620c63f7",
+      "artifact_sha256": {
+        "revision/results/generalization_training/charge_+1/painn_3d_seed1409281222/best.pt": "2e2a880777600a31333626112ed231a7b7fc91a63ff6f135fc831f705d8dcf2a",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed1409281222/report.json": "ae4fda3b861775187957881ba56a26a13bc91b9f2daf4a13a92e578430c8a157",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed1409281222/run_manifest.json": "25fafe1ceb2b7d99085b8acf07b6ebfc43830e79035117765af4ead1835084cb",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed1409281222/revision_initialization.json": "3aa20f377853a770d5736f20df2653423bcbbd265baf13fd146a0c342311c7eb",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed1409281222/validation_energy_predictions.npz": "5ca338a0ae34d20fb87805e7c88ad9fc6fc255c7c62a41ef51413bd84cecebb8"
+      }
+    },
+    {
+      "seed": 2696188251,
+      "best_epoch": 74,
+      "config_sha256": "094a50eb8ab608cdd6faf837e1d76bf922be30c96a83560d4f6f3ceacdcd29e3",
+      "artifact_sha256": {
+        "revision/results/generalization_training/charge_+1/painn_3d_seed2696188251/best.pt": "76a8d4d146c6a41cda3b26ffb9c1540667aa3795b2a5e5c91b8637602c8f234e",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed2696188251/report.json": "e7c18eb11dba0ebe47b57d8204ba6ff2713ed79ca3d3f3225655669782c1dc2c",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed2696188251/run_manifest.json": "668e48bbc1223b8f45fc9e5dc2b80125998b1deafc34127fd35a0ed99985f6e7",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed2696188251/revision_initialization.json": "2aa5451be423d90bf815363ffedc7752cdfa46fa7fc5ab48ceb79264e1f841c6",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed2696188251/validation_energy_predictions.npz": "fe496ac0476e1a4728b581acd19d08212bb98c59f7ab4ae5af3649af847a894f"
+      }
+    },
+    {
+      "seed": 3663425383,
+      "best_epoch": 88,
+      "config_sha256": "120544e7a53e28057225031e77d54260b00a4717964b7952237ef83f771058c1",
+      "artifact_sha256": {
+        "revision/results/generalization_training/charge_+1/painn_3d_seed3663425383/best.pt": "aa416ff1a3ac9414a48d7a07f0d8a01e261c90873649dfdc943f10ac8374ade4",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed3663425383/report.json": "ff162cfa8b672e0a4678f0c5d8f493657a6caf21777eaa71522bca12b0541217",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed3663425383/run_manifest.json": "674a90ee05eb17493d18e44e1d188fc1dc63eaea0a3fbea0982ead781477613b",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed3663425383/revision_initialization.json": "484e51818395982544a20037ba5dd7b936d1fe6053a040cbb1966ee31211b923",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed3663425383/validation_energy_predictions.npz": "c46648a054dee716c5ce5d23d77d1fb21d4242d18d91286b636a5ba7378fa6ed"
+      }
+    },
+    {
+      "seed": 451851728,
+      "best_epoch": 77,
+      "config_sha256": "1770f18732b46fb9d52fa2df61f17ef2030fa84f6d2466c557ed6c2b9ac65094",
+      "artifact_sha256": {
+        "revision/results/generalization_training/charge_+1/painn_3d_seed451851728/best.pt": "f7ecdd12e16983fa6178f7f4716af58a02b6af8d6e918f33d8661184f4f5f83c",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed451851728/report.json": "1beba8b33e5c12baa1c432a5adb62ddd44215456136c839e64feba65842d8b62",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed451851728/run_manifest.json": "ca89331b8303fc9b49b0e9771ddaf410b9c876d749600fea9b571b71f4f4bdbe",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed451851728/revision_initialization.json": "97c6d680e80e2d2fc2544b578b824b34a5546890495147ee2acb4e69031d83f4",
+        "revision/results/generalization_training/charge_+1/painn_3d_seed451851728/validation_energy_predictions.npz": "35b74a07a83626ae1d9c0dce0cef4c9e8faba676e5628369bf4115631c355981"
+      }
+    }
+  ],
+  "runtime": {
+    "created_utc": "2026-10-20T13:44:37.961804+00:00",
+    "hostname": "rack08-11",
+    "platform": "Linux-6.8.0-138-generic-x86_64-Intel-R-_Xeon-R-_Gold_6448Y-with-glibc2.37",
+    "python": "3.11.5 (main, Sep 19 2023, 16:07:22) [GCC 12.3.1 20230526]",
+    "executable": "/home/ismael/tmqmg_es_v2/.venv/bin/python",
+    "git_commit": "a56eeecd49a46ff6c87d9eb7aeb68bdcc878c515",
+    "git_dirty": false,
+    "slurm_job_id": "1863064",
+    "torch": {
+      "version": "2.12.1",
+      "cuda_version": "13.2",
+      "cuda_available": true,
+      "gpu": "NVIDIA L40S"
+    },
+    "packages": {
+      "numpy": "2.2.2+computecanada",
+      "pandas": "2.2.3+computecanada",
+      "pyarrow": "19.0.1",
+      "scikit-learn": "1.6.1+computecanada",
+      "scipy": "1.15.1+computecanada",
+      "rdkit": "2024.09.6",
+      "torch-geometric": "2.7.0+computecanada",
+      "mace-torch": "0.3.16",
+      "e3nn": "0.4.4+computecanada",
+      "xgboost": "3.2.0+computecanada",
+      "PyYAML": "6.0.3+computecanada"
+    }
+  },
+  "new_fitting": false,
+  "new_calibration": false,
+  "historical_exposure": "Not a fresh confirmatory holdout"
+}

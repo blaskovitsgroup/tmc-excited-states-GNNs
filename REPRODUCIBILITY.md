@@ -39,14 +39,51 @@ fingerprint bits, 1,024 ligand fingerprint bits, 104 ligand autocorrelations,
 used, is additional to that molecular-feature count. Hyperparameter and
 checkpoint selection use validation data, not test errors.
 
-The review bundle stores saved evaluation results and audit records under
-`revision/results/` and source hashes under `provenance/execution_manifests/`.
-Both directories are omitted from this code-only checkout. For example,
-`revision/build_audited_anchor_tables.py` reads the archived scores for six
-ensembles on the same 7,424 test complexes to export the expanded energy
-comparison. Running that script requires the corresponding archived records.
-The matched energy plotting and scoring code is in
-`revision/build/matched_all_models_20261030/` and its adjacent scorer file.
+## Rebuild the manuscript tables
+
+From the root of a fresh clone, run the following with Python 3.11. These
+commands use the standard library and the saved results in `revision/results/`.
+
+```sh
+python revision/build_audited_anchor_tables.py
+```
+
+Open `revision/tables/audited_anchors_20261021/energy_table.tex`. It contains
+12 rows comparing six models in gas phase and acetone. The gas-phase PaiNN
+row reports MAEs of **0.130 eV** across 30 states, **0.194 eV** for the first
+state and **0.228 eV** for visible-peak energy. The first two values use 7,424
+complexes. The visible-peak value uses 3,097 with a reference visible peak.
+The exporter calls the manuscript's XGBoost (295) and XGBoost (2,487) rows
+“XGBoost, geometry” and “XGBoost, structure + NBO + GS”.
+
+The 75 inputs for this table comprise the evaluation index, two records of
+paired comparisons, and 12 files for each of tasks 065–070. Each task folder
+contains its run record, scores and ten audit records. The exporter checks
+the recorded file hashes, cohort and paired differences. It reads the scores
+already calculated from the predictions. No checkpoints are needed.
+
+After building the first table, run the other five exporters from the same
+directory. Each creates a separate folder under `revision/tables/`. The
+exporters preserve existing output directories; use a new checkout for a
+second run.
+
+```sh
+python revision/build_audited_auxiliary_tables.py
+python revision/build_audited_peak_tables.py
+python revision/build_audited_metric_context.py
+python -m revision.build_audited_learning_tables
+python -m revision.build_audited_ood_tables
+```
+
+**Recomputing scores from predictions** requires additional files. For example,
+`revision/build/matched_all_models_20261030.py` uses the original locked
+evaluation ledger, nine prediction arrays and their metadata under
+`outputs/locked_predictions/`, and the task 065 prediction array under
+`revision/results/generalization_evaluation/`. Those arrays are separate
+review-bundle assets. The adjacent `verify_and_plot.py` uses the scorer's
+`scores.json` and the prediction arrays to check the figures. Full training
+and execution audits also use archived inputs such as graph caches, member
+checkpoints and source hashes under `provenance/execution_manifests/`.
 
 ## Cohorts
 

@@ -1,0 +1,24 @@
+{
+  "status": "passed_final_neural_member_bindings",
+  "task_id": 65,
+  "run_sha256": "e53609ff4e33adba1ec698b9119a68d4aa779d9c5ad182838b6f41b1c371152b",
+  "verified_files": {
+    "outputs/runs/painn_3d_seed2737188456/best.pt": "b975225798e422a28ea97a02212663357f4c72332ff625b0d695ceccc1bd9e5f",
+    "outputs/runs/painn_3d_seed2737188456/report.json": "6ff4a54e3d7b70da63a7f12a5888ff8b7021fe3b7ae0f125f5a5689a6a17d23d",
+    "outputs/runs/painn_3d_seed2737188456/validation_energy_predictions.npz": "fa5367ab46fb408124e37eba0000ece6a043be566a5370eb6c18d9bed95316f2",
+    "outputs/runs/painn_3d_seed1409281222/best.pt": "3486a7852a239a62fef364479c6875a5f4e3902ec6b1c9bdba04bf4f469ae2bf",
+    "outputs/runs/painn_3d_seed1409281222/report.json": "7eec326e36d211c724be586544f88c60e7e96baa24a10c0e5ba505c9dcc3e748",
+    "outputs/runs/painn_3d_seed1409281222/validation_energy_predictions.npz": "42f939cf26ee11fd45d121ec077f22a15adbeff6f10d2ce248f9ea7751baabba",
+    "outputs/runs/painn_3d_seed2696188251/best.pt": "d40cb65b7e23ead0b297b34d24bccd6649508f6235cdbd7a5e17fb27d651dbad",
+    "outputs/runs/painn_3d_seed2696188251/report.json": "9543051eff8477b2e4d013ff07e919f4d39540a56c8e95d3051f0f465da11c82",
+    "outputs/runs/painn_3d_seed2696188251/validation_energy_predictions.npz": "3639532c1f027e539b271bfdaa31973c84cfb86c13a0e0b2d0a5b59b6525f79a",
+    "outputs/runs/painn_3d_seed3663425383/best.pt": "9bd41c7a93ddaee88ab0487636f2a475bffcda6333aaf8dcc31856e01823b538",
+    "outputs/runs/painn_3d_seed3663425383/report.json": "553666a7ca947fb8f1949d3af4e9cfa1f507773d06de8ce4033d795e3bfc52c8",
+    "outputs/runs/painn_3d_seed3663425383/validation_energy_predictions.npz": "8ad3df42d86a4ecab7dfa2b90fb52c78c92b232aabf2262bc3e8a1bb9f742e32",
+    "outputs/runs/painn_3d_seed451851728/best.pt": "75f4fb55a4e10be85abc2d428fb11db0c34609d4a47475c2fdb4c622a363e85c",
+    "outputs/runs/painn_3d_seed451851728/report.json": "08a692a1e5f0a39c24151b508540d6b492acdd30a9fea9160dfcf6ae5d37e90a",
+    "outputs/runs/painn_3d_seed451851728/validation_energy_predictions.npz": "2d37c224312c35667900547c460e8d8b55397dc4a69e6151d04ea5610a4d9569"
+  },
+  "scope": "Final receipt versus frozen selection and local artifact bytes; prior training audits not repeated.",
+  "model_reexecuted": false
+}

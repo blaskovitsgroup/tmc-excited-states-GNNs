@@ -1,0 +1,33 @@
+{
+  "traceback": "Traceback (most recent call last):\n  File \"/scratch/ismael/V3_After_Rev/revision/executions/generalization_final_evaluation_20261020/revision/run_generalization_evaluation.py\", line 86, in evaluate\n    result,member_records_out=predict_ensemble(root,task,graphs,ids,support,torch.device(device))\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/scratch/ismael/V3_After_Rev/revision/executions/generalization_final_evaluation_20261020/revision/generalization_neural_predict.py\", line 166, in predict_ensemble\n    values = predict_member(model, cfg, data, ids, support, device, batch_size)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ismael/tmqmg_es_v2/.venv/lib/python3.11/site-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/scratch/ismael/V3_After_Rev/revision/executions/generalization_final_evaluation_20261020/revision/generalization_neural_predict.py\", line 139, in predict_member\n    check_outputs(output, batch.num_graphs)\n  File \"/scratch/ismael/V3_After_Rev/revision/executions/generalization_final_evaluation_20261020/revision/generalization_neural.py\", line 147, in check_outputs\n    raise ValueError(\"Neural output constraint violated\")\nValueError: Neural output constraint violated\n",
+  "task_id": 30,
+  "runtime": {
+    "created_utc": "2026-10-20T13:45:25.352085+00:00",
+    "hostname": "rack08-11",
+    "platform": "Linux-6.8.0-138-generic-x86_64-Intel-R-_Xeon-R-_Gold_6448Y-with-glibc2.37",
+    "python": "3.11.5 (main, Sep 19 2023, 16:07:22) [GCC 12.3.1 20230526]",
+    "executable": "/home/ismael/tmqmg_es_v2/.venv/bin/python",
+    "git_commit": "a56eeecd49a46ff6c87d9eb7aeb68bdcc878c515",
+    "git_dirty": false,
+    "slurm_job_id": "1863118",
+    "torch": {
+      "version": "2.12.1",
+      "cuda_version": "13.2",
+      "cuda_available": true,
+      "gpu": "NVIDIA L40S"
+    },
+    "packages": {
+      "numpy": "2.2.2+computecanada",
+      "pandas": "2.2.3+computecanada",
+      "pyarrow": "19.0.1",
+      "scikit-learn": "1.6.1+computecanada",
+      "scipy": "1.15.1+computecanada",
+      "rdkit": "2024.09.6",
+      "torch-geometric": "2.7.0+computecanada",
+      "mace-torch": "0.3.16",
+      "e3nn": "0.4.4+computecanada",
+      "xgboost": "3.2.0+computecanada",
+      "PyYAML": "6.0.3+computecanada"
+    }
+  }
+}
