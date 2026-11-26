@@ -92,7 +92,9 @@ git clone --branch manuscript-revision https://github.com/blaskovitsgroup/tmc-ex
 cd tmc-excited-states-GNNs
 ```
 
-Local prediction also requires the checkpoints listed in `manifests/web_models.json` and the associated calibration and reference files from the study bundle. The browser predictor linked above can be used without downloading these files.
+The ten PaiNN checkpoints listed in `manifests/web_models.json` are pending release. In the meantime, you can [predict from an XYZ structure in your browser](https://blaskovits-lab.github.io/tmc-excited-state-predictor/). If you already have the reviewed checkpoints, place them at the paths listed in the manifest to use the local predictor.
+
+Once the checkpoints are released on this branch, update your clone and run `git lfs pull` to download them.
 
 ## Installation
 
@@ -259,7 +261,7 @@ With the local prediction assets installed, run `python3.11 predictor_webapp/run
 | --- | --- |
 | Python version rejected | Use Python 3.11 explicitly. |
 | Missing environment/import | Run setup from the complete repository and check its output and `pip check`. |
-| Missing checkpoint or hash mismatch | Restore the matching trained model files; after a Git download, run `git lfs pull`. Do not edit expected hashes or replace members. |
+| Missing checkpoint or hash mismatch | Check the file path and SHA-256 against `manifests/web_models.json`. See [Download](#download) for checkpoint availability. |
 | No compatible dependency wheel | Check Python and platform compatibility; the macOS environment is not a verified CUDA environment. |
 | Port occupied | Use another `--port` and open its address. |
 | CUDA/MPS unavailable | Use CPU or configure a compatible PyTorch/device installation separately. |
