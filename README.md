@@ -278,7 +278,7 @@ With the local prediction assets installed, run `python3.11 predictor_webapp/run
 
 ## Data and reproduction
 
-The [analysis protocol and peer-review clarification](protocol/ANALYSIS_PROTOCOL.md#clarification-added-during-peer-review) explain how the early random-split experiments informed model selection and how the grouped benchmark was evaluated.
+The [analysis protocol](protocol/ANALYSIS_PROTOCOL.md#1-purpose) explains how the early random-split experiments informed model selection and how the grouped benchmark was evaluated.
 
 To reproduce the six-model energy table, learning curves and held-domain
 comparisons from the included scores, follow [Rebuild the manuscript tables](REPRODUCIBILITY.md#rebuild-the-manuscript-tables).

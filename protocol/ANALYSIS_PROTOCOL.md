@@ -8,11 +8,14 @@ post hoc choices. In simple terms, we write down the rules before seeing the
 final answers, and then we follow those rules even if a different choice would
 make a result look better.
 
-V2 is a **prospectively frozen confirmatory reevaluation of model families
-selected during exploratory V1 work**. It is not an independent discovery of
-SchNet, PaiNN, MACE, or NatQ-based models. The old random test set influenced
-V1 decisions and is therefore treated as development data. No V1 test result
-is a confirmatory V2 result.
+In the earlier random-split experiments, we compared geometry-only SchNet and PaiNN.
+Their test scores informed our choice of PaiNN as the geometry backbone for the
+hybrid models. We retained SchNet as a geometry-only comparator. Each model’s
+neural hyperparameters stayed fixed throughout those experiments.
+
+For the identity-grouped benchmark, we kept the hidden dimension, interaction
+depth and optimization settings from the earlier configuration. We chose the
+loss weights heuristically and fixed them before training (SI §S4.1).
 
 This protocol is frozen locally because no public repository is currently
 available. A local Git commit, annotated tag, and SHA-256 manifest preserve the
@@ -276,20 +279,18 @@ input fingerprints differ from the checkpoint.
 
 ## 11. Reporting limitation
 
-The new grouped test set comes from the same approximately 74,000-complex pool
-that was explored during V1. The numerical V2 evaluation is protected from
-test-result-driven choices, but the model families and scientific questions
-were informed by V1. The manuscript must state this distinction plainly.
+The grouped benchmark drew from the same approximately 74,000 complexes used
+in the earlier experiments. We kept each molecular identity group in one
+partition, fitted the models on the training partition and selected checkpoints
+on the validation partition. The model configurations, loss weights and
+evaluation rules were fixed before we first examined grouped test results.
 
-## Clarification added during peer review
+The grouped scores therefore measure performance on molecular groups held out
+from fitting. The earlier model-family comparison had already used the broader
+collection to guide the choice of PaiNN. Later comparisons reused the same
+grouped test partition.
 
-In the early random-split experiments, we compared geometry-only SchNet and PaiNN. The test results informed our choice of PaiNN as the geometry backbone for the hybrid models. SchNet remained a geometry-only comparator in the subsequent identity-grouped benchmark. The neural hyperparameters for each configuration remained fixed throughout the early experiments. We performed no neural hyperparameter search or tuning.
-
-For the identity-grouped benchmark, we retained the same hidden dimension, interaction depth and optimization settings used in the earlier project configuration. We chose the loss weights for the grouped benchmark heuristically and fixed them before training. SI §S4.1 gives the settings and loss weights used.
-
-The identity-grouped benchmark used the same collection of approximately 74,000 complexes as the earlier random-split experiments. We assigned each molecular identity group to a single partition, fitted the models on the training partition and selected checkpoints on the validation partition. The model configurations, loss weights and evaluation rules were fixed before we first examined the grouped test results.
-
-The grouped test scores measure performance on molecular groups held out from those fits. The broader collection had already informed our choice of PaiNN as the hybrid backbone. Subsequent comparisons reused the same grouped test partition and therefore do not provide an additional independent evaluation.
+*Sections 1 and 11 were clarified during peer review.*
 
 ## Release note (November 26, 2026)
 
