@@ -103,9 +103,23 @@ from `weights/painn/xtb/`. Each filename identifies the training seed.
 
 ### Download the study data from Zenodo
 
-1. Open the [Zenodo archive for this study](https://doi.org/10.5281/zenodo.24474362). For the processed benchmark tables and original train, validation and test assignments, download `Zenodo_GNN_part_01_of_12.zip`. For the full archive, download all 12 ZIPs (108.35 GB total).
-2. Create a folder beside your cloned repository and extract the selected ZIPs **into that same folder**, preserving their internal paths. Each ZIP contributes files to a shared `Zenodo_GNN/` directory.
-3. Open `Zenodo_GNN/README.md` for the archive layout. The processed tables are in `Zenodo_GNN/reproducibility/outputs/phase1/`, with the split assignments in its `splits/` subfolder. For the archived study workflow, open `Zenodo_GNN/reproducibility/REPRODUCIBILITY.md`. For upstream molecular data and path setup, see `SOURCE_INPUTS.md` beside it.
+The [Zenodo archive](https://doi.org/10.5281/zenodo.24474362) contains 12 ZIPs (108.35 GB total). Download the parts you need and extract them into a shared folder beside your clone. Paths in the table start inside `Zenodo_GNN/reproducibility/`.
+
+| What you need | ZIP download | Where to find it after extraction |
+| --- | --- | --- |
+| Five DFT-trained PaiNN weights | [Part 1][zenodo-01] | `outputs/runs/painn_3d_seed<seed>/best.pt` |
+| Five scratch-trained GFN2-xTB PaiNN weights | [Part 12][zenodo-12] | `revision/results/xtb_training/scratch_seed<seed>/best.pt` |
+| Processed benchmark tables and original train, validation and test IDs | [Part 1][zenodo-01] | `outputs/phase1/` contains the tables. Its `splits/` folder contains `development.json`, `locked_test_ids.json` and `identity_groups.csv`. |
+| Predictions for the nine-model energy comparison | [Part 1][zenodo-01] | `outputs/locked_predictions/` contains the model arrays. `revision/protocol_test_eligibility.json` lists the 7,424 complexes used in the comparison. |
+| Reference array used to recalculate those errors | [Part 10][zenodo-10] | `revision/results/generalization_evaluation/task_065/predictions.npz` contains the reference energies. |
+
+[zenodo-01]: https://zenodo.org/records/24474362/files/Zenodo_GNN_part_01_of_12.zip?download=1
+[zenodo-10]: https://zenodo.org/records/24474362/files/Zenodo_GNN_part_10_of_12.zip?download=1
+[zenodo-12]: https://zenodo.org/records/24474362/files/Zenodo_GNN_part_12_of_12.zip?download=1
+
+If you obtained the weights and prediction arrays with `git lfs pull`, you can use those copies directly. To install the predictor weights from Zenodo instead, copy each `best.pt` into the clone as `weights/painn/dft/seed_<seed>.pt` or `weights/painn/xtb/seed_<seed>.pt`, using the seed number from its archive folder. The [model manifest](manifests/web_models.json) gives all ten destination paths and SHA-256 checksums.
+
+For the full archived workflow, download all 12 parts and start with `Zenodo_GNN/README.md`. Inside `reproducibility/`, see `REPRODUCIBILITY.md` for the workflow and `SOURCE_INPUTS.md` for upstream data and path setup.
 
 ## Installation
 
