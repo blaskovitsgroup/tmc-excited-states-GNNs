@@ -17,6 +17,7 @@ tmc-excited-states-GNNs/
   configs/           Model settings
   protocol/          Benchmark design, amendments and evaluation rules
   manifests/         Ensemble membership and model asset records
+  weights/painn/     Predictor checkpoints grouped by training geometry (dft/ and xtb/)
   predictor_webapp/  Local predictor for DFT and GFN2-xTB geometries
   tools/             Command-line predictions from XYZ structures
   manuscript/        Tables and descriptor catalogue supplied with the revision
@@ -85,16 +86,18 @@ tested environment, not a portable CUDA installation recipe.
 
 ## Download
 
-Clone the manuscript branch to obtain the source code.
+Install Git LFS, then clone the manuscript branch and download its model files.
 
 ```sh
+git lfs install
 git clone --branch manuscript-revision https://github.com/blaskovitsgroup/tmc-excited-states-GNNs.git
 cd tmc-excited-states-GNNs
+git lfs pull
 ```
 
-The ten PaiNN checkpoints listed in `manifests/web_models.json` are pending release. In the meantime, you can [predict from an XYZ structure in your browser](https://blaskovits-lab.github.io/tmc-excited-state-predictor/). If you already have the reviewed checkpoints, place them at the paths listed in the manifest to use the local predictor.
-
-Once the checkpoints are released on this branch, update your clone and run `git lfs pull` to download them.
+The local predictor loads five checkpoints from `weights/painn/dft/` and five
+from `weights/painn/xtb/`. Each filename identifies the training seed.
+`manifests/web_models.json` lists the paths and checksums.
 
 ## Installation
 
@@ -284,7 +287,7 @@ Prediction needs the implementation, frozen protocol and ten checkpoints in
 diagnostic additionally uses `outputs/locked_predictions/painn_3d.npz` when
 present. Without it, prediction still works but no percentile is reported.
 
-The study bundle inventory in `distribution/study_asset_availability.json` records which files the authors supplied for review. The ten prediction arrays for the [nine-model rescoring and plotting workflow](REPRODUCIBILITY.md#recalculate-the-nine-model-errors-and-plot) are included via Git LFS. Training coordinates, graph caches and model checkpoints are separate assets.
+The study bundle inventory in `distribution/study_asset_availability.json` records which files the authors supplied for review. The ten predictor checkpoints and the ten prediction arrays for the [nine-model rescoring and plotting workflow](REPRODUCIBILITY.md#recalculate-the-nine-model-errors-and-plot) are included via Git LFS. Full-study training coordinates, graph caches and other model checkpoints are separate assets.
 
 Licensed CSD files and extracted CSD coordinates are excluded. Obtain
 external data under its original terms. Retain the supplied split and

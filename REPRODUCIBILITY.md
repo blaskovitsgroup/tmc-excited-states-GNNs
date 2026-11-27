@@ -1,15 +1,14 @@
 # Reproduction map
 
-The paths below describe the full revised study bundle. This source release includes code, protocol files and model manifests. Checkpoints, prediction arrays and archived run records are separate study assets.
+This release includes the ten PaiNN predictor checkpoints in `weights/painn/`, the saved arrays for the nine-model energy comparison and the evaluation records for the manuscript tables. The review bundle also contains records from other training and evaluation runs.
 
 ## Model inputs and targets
 
 The web interface uses the current implementation in `tmqmg_es/` and the
 checkpoint files named in `manifests/web_models.json`. Each geometry-trained
 option retains the same five prescribed seeds. The xTB option is the model
-trained from scratch, not the fine-tuned condition. The fine-tuning code,
-weights and saved comparison records are supplied for reviewing that study,
-but fine-tuning is not a third web option.
+trained from scratch. The fine-tuned condition belongs to a separate study
+comparison. Its weights are outside the ten predictor checkpoints.
 
 Both options predict the original DFT-geometry TD-DFT targets. No xTB
 excited-state labels are substituted, and neither model optimizes structures.
