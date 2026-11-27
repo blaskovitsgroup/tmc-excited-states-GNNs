@@ -116,9 +116,9 @@ unavailable contrasts remain in the records rather than being replaced.
 
 `distribution/study_asset_availability.json` describes the selected files in
 the review bundle. An `included` value of `true` refers to that bundle.
-Use `git ls-files` to list the files distributed in this checkout. Contact the
-maintainers through the project repository about access to archived records.
-The full-study archive and MLIP supplement are preserved separately.
+Use `git ls-files` to list the files distributed in this checkout. For the
+processed benchmark tables, original split assignments and archived model fits,
+follow [Download the study data from Zenodo](README.md#download-the-study-data-from-zenodo).
 Licensed CSD files and extracted CSD coordinates are excluded.
 Processed source tables, training coordinates, graph caches and many
 full-study model binaries are not supplied in this distribution.

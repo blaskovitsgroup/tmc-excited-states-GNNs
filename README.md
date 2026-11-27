@@ -8,6 +8,8 @@ The study compares descriptor-based XGBoost, molecular-graph models, SchNet, Pai
 
 In the TMC Excitation Explorer, upload an optimized XYZ structure of a closed-shell, mononuclear complex and enter its formal charge (−1, 0 or +1). Choose the PaiNN ensemble trained on DFT or GFN2-xTB geometries to match how you prepared your structure. The site displays predicted transitions and absorption spectra in gas phase and acetone. Geometry optimization is a separate step.
 
+To check the published results, start with the [table and figure instructions](REPRODUCIBILITY.md#rebuild-the-manuscript-tables). For the processed dataset, full split assignments and archived model fits, see [Download the study data from Zenodo](#download-the-study-data-from-zenodo).
+
 ## Repository structure
 
 ```text
@@ -98,6 +100,12 @@ git lfs pull
 The local predictor loads five checkpoints from `weights/painn/dft/` and five
 from `weights/painn/xtb/`. Each filename identifies the training seed.
 `manifests/web_models.json` lists the paths and checksums.
+
+### Download the study data from Zenodo
+
+1. Open the [Zenodo archive for this study](https://doi.org/10.5281/zenodo.24474362). For the processed benchmark tables and original train, validation and test assignments, download `Zenodo_GNN_part_01_of_12.zip`. For the full archive, download all 12 ZIPs (108.35 GB total).
+2. Create a folder beside your cloned repository and extract the selected ZIPs **into that same folder**, preserving their internal paths. Each ZIP contributes files to a shared `Zenodo_GNN/` directory.
+3. Open `Zenodo_GNN/README.md` for the archive layout. The processed tables are in `Zenodo_GNN/reproducibility/outputs/phase1/`, with the split assignments in its `splits/` subfolder. For the archived study workflow, open `Zenodo_GNN/reproducibility/REPRODUCIBILITY.md`. For upstream molecular data and path setup, see `SOURCE_INPUTS.md` beside it.
 
 ## Installation
 
@@ -312,6 +320,6 @@ When using this work, cite the manuscript **Graph Neural Networks for
 Accelerated Prediction of Excited-State Properties in Transition-Metal
 Complexes**, by Ismael A. Elayan, J. Diego Castro-Miyashiro and J. Terence
 Blaskovits, together with the original data/software sources used in your
-analysis. No publication DOI or archived-release identifier is assigned
-here. Contact the maintainers through the project repository for questions
+analysis. Cite the [Zenodo archive](https://doi.org/10.5281/zenodo.24474362)
+when using its data or models. Contact the maintainers through the project repository for questions
 about source access or model assets.
