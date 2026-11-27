@@ -1,12 +1,10 @@
-# Frozen Confirmatory V2 Analysis Protocol
+# Analysis protocol for the identity-grouped benchmark
 
 ## 1. Purpose
 
-This protocol defines the analysis before any V2 model is trained or evaluated
-on the new test set. Its purpose is to prevent accidental test-set leakage and
-post hoc choices. In simple terms, we write down the rules before seeing the
-final answers, and then we follow those rules even if a different choice would
-make a result look better.
+Before training the models for this benchmark, we specified how to split the
+data, train the models and evaluate their predictions. Each molecular identity
+group was assigned to a single partition: training, validation or test.
 
 In the earlier random-split experiments, we compared geometry-only SchNet and PaiNN.
 Their test scores informed our choice of PaiNN as the geometry backbone for the
@@ -43,10 +41,10 @@ The neural models are trained to predict:
    visible band is defined.
 6. The occupied and virtual NTO metal fractions when their labels are defined.
 
-Solvatochromic energy shifts are derived from paired acetone and gas-phase
-predictions. V2 does not train a direct wavelength-shift or intensity-shift
-head. This removes the ambiguous and partially corrupted V1 shift target from
-the optimization objective.
+We calculate solvatochromic energy shifts from each complex’s paired acetone
+and gas-phase predictions. The shift target used in the earlier experiments
+was ambiguous and partly corrupted, so we exclude it from training and omit
+the direct wavelength-shift and intensity-shift heads.
 
 ## 3. Source data and exclusions
 
@@ -65,7 +63,7 @@ Predeclared label handling:
 - No direct `lambda_delta`, `f_delta`, or categorical shift flag is used for
   training, model selection, or a confirmatory claim.
 
-No molecule may be removed because a V2 model predicts it poorly.
+A poor prediction for a molecule is never grounds for excluding it from the benchmark.
 
 ## 4. Identity-aware split
 
@@ -118,8 +116,8 @@ freeze. The following previously motivated families are included:
     weights.
 11. The same exact MACE-MP-0 architecture initialized from MACE-MP-0 weights.
 
-The legacy custom MACE and non-invariant MACE variants are excluded. They are
-preserved in V1 for provenance but cannot support V2 claims.
+The earlier study code preserves the custom MACE and non-invariant MACE
+variants. Both are excluded from the identity-grouped benchmark and its conclusions.
 
 The two MACE-MP conditions must have identical architecture, cutoff, element
 table, radial basis, readout, heads, loss, optimizer, schedule, data, and
