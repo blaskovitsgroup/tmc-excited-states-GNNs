@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "status": "current_v2_release",
+  "completed_utc": "2026-08-03T01:28:01.314616+00:00",
+  "git_commit": "357ed3d2014540ee3468ef7c78f8cfee45a3c73c",
+  "protocol_sha256": "eb78297bf97fc064c8f037af33664aa7234a9f4e68a3a028991dd6796b715f3a",
+  "ensemble_manifest_sha256": "409d5c34eedcd928bfe2ca099886719eaf7817b95d45b2e85cc648e05e1370cb",
+  "release_authorization_sha256": "d55fa877663d4c1fd660aeb912f22e0605a93b9731c5ebde91a9b2e76baa7c52",
+  "original_unlock_record_sha256": "095bcdce52353723e6e9bcd721981c7e88cfcff1c5999e531f35e44835c548a2",
+  "prediction_sha256": {
+    "schnet_3d": "303a9a58df4cf2eac8274a299cbb91ef9bd1407d5942460df0bc98fe324e1c7c",
+    "painn_3d": "0de46b69d84a11f4755229202abb496e79d8775061d8093bd0a7445505641998",
+    "graph_baseline": "b4fc15110167857c0a5e5ba46f4f53c6501349d88c0da9d6ffabb9b55e07d363",
+    "graph_unatq": "17f5338a063621242c0b0565c8f4a7c7fc50e8d71c613b8486bf71d467c8374e",
+    "graph_dnatq": "85e3ddfe6521b5efaf3556e7ece964011356a1d3ce71e6eb8f2729f191f17fe2",
+    "painn_baseline_fusion": "80aac0ee39146c19385a9cc927c63b9ac827c6ab831c78c8c9678ddb6d9e22df",
+    "painn_unatq_fusion": "8614915c12649eb1ef36af955b19ac2c77fb61dacc9825959c48743729a0021e",
+    "painn_dnatq_fusion": "73211a62508be96b8008fab000007a5bd15253db54e68028e4c1232e99d73cd3",
+    "mace_mp_exact_random": "59a84c2f198aa91b16a60516f5f7e943d1cc94ffe24bac7ccaf61a2914c6e0d1",
+    "mace_mp_exact_pretrained": "893d284f538016e0898127c55197684ea74c8ebe42ca727ab4244de0c7f72523",
+    "xgboost_descriptors": "21cd6253feb966a418e5c9a0512740a5709d5c2959454fd4108f8f4f15ca0428"
+  },
+  "prediction_metadata_sha256": {
+    "schnet_3d": "8ad17a5ffe8dd5bcc18d7950a18d67c75f34885c6613ee56b5418ab902677a3e",
+    "painn_3d": "35a18439d5c1e5f3c2ead5e53b848cca7b0378dd91d5fc40bb2de2b1a542b6ca",
+    "graph_baseline": "7f1ddbe8c80698ca15347e51f7e23c966faf62690ec01260290284cfe2d92f67",
+    "graph_unatq": "5fd72bfc84f8a4495dbcca63a4bd9d7925a324e62a738301ecaff70091f0545f",
+    "graph_dnatq": "201a94225685df2ef5c3133359be996d4ca576cad102f4d5521181b4ad9efaef",
+    "painn_baseline_fusion": "0581392fec338f0a83b331a9943b32fd8ac401fe31e5ceac7351f7437cefc337",
+    "painn_unatq_fusion": "e3825c0f3ffb2611d981edb05a3229b64ea386365100d4f3eae5501b0b283939",
+    "painn_dnatq_fusion": "812ae037caf5970aa05768a56f37414e121a69982f927511ae176cecdf53a768",
+    "mace_mp_exact_random": "a71f06b5bf7f42dc6c0d2233a71995042d08a38d1e72a66b4eb6dbd9b911fc61",
+    "mace_mp_exact_pretrained": "fc1759968595bcac92bcf0c0c13b8f7874e1372b849e5bd4f086b1cf7984366d",
+    "xgboost_descriptors": "dfd24b82f5f573b31e55c7dcb90824570766535733e7585f30e14cd505009f75"
+  },
+  "results_sha256": "39c7d1ac9da35c5f47429af9bee5cad351433b2afe221b44358dc870309ed6d2",
+  "per_molecule_errors_sha256": "3428ee74c76a766d30da0f08fd0955ab46ea48c8ce5929b2737714faf28b2014",
+  "n_test_molecules": 7425,
+  "models_evaluated": [
+    "schnet_3d",
+    "painn_3d",
+    "graph_baseline",
+    "graph_unatq",
+    "graph_dnatq",
+    "painn_baseline_fusion",
+    "painn_unatq_fusion",
+    "painn_dnatq_fusion",
+    "mace_mp_exact_random",
+    "mace_mp_exact_pretrained",
+    "xgboost_descriptors"
+  ],
+  "ensemble_manifest_content_sha256": "672bc6925103894236757443b622d94e4886f3724ed4738830f4a5e4776552db",
+  "post_confirmatory_models": [
+    "graph_baseline",
+    "graph_unatq",
+    "painn_baseline_fusion",
+    "painn_unatq_fusion"
+  ]
+}

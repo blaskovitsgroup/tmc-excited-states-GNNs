@@ -75,15 +75,28 @@ python -m revision.build_audited_learning_tables
 python -m revision.build_audited_ood_tables
 ```
 
-**Recomputing scores from predictions** requires additional files. For example,
-`revision/build/matched_all_models_20261030.py` uses the original locked
-evaluation ledger, nine prediction arrays and their metadata under
-`outputs/locked_predictions/`, and the task 065 prediction array under
-`revision/results/generalization_evaluation/`. Those arrays are separate
-review-bundle assets. The adjacent `verify_and_plot.py` uses the scorer's
-`scores.json` and the prediction arrays to check the figures. Full training
-and execution audits also use archived inputs such as graph caches, member
-checkpoints and source hashes under `provenance/execution_manifests/`.
+## Recalculate the nine-model errors and plot
+
+From a fresh clone with Git LFS, use Python 3.11 to run:
+
+```sh
+git lfs pull
+python -m pip install numpy==2.2.2 matplotlib==3.10.0
+python revision/build/matched_all_models_20261030.py
+python revision/build/matched_all_models_20261030/verify_and_plot.py
+```
+
+The scorer aligns 7,424 complexes by ID, averages predictions across five
+members per model, and computes errors for 30 states in each solvent.
+Open `revision/build/matched_all_models_20261030/scores.json` for the nine
+models. The plotting script independently checks the errors and writes
+`verification.json` beside the scores. It replaces the local copies of
+`energy_complete.pdf` and `parity_matched.pdf` under
+`manuscript/RSC_DD/descriptor_comparison_20261030/`. The energy figure combines
+original model scores with the revised comparisons, including the revised
+PaiNN value. The acetone parity plot gives MAE 0.124 eV and R² 0.973.
+This calculation uses saved predictions and reference values; it requires
+neither model checkpoints nor a scheduler.
 
 ## Cohorts
 

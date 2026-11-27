@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "model_id": "xgboost_descriptors",
+  "created_utc": "2026-07-26T16:16:45.027793+00:00",
+  "source_git_commit": "4714c09abb837b5cdc7f6b86ef9fea2cc7e19611",
+  "source_metadata_sha256": "831f8c7954331ca67800525256d5ce641596edc62804595974011b4b4c8983e1",
+  "source_prediction_provenance": "original_v2_confirmatory",
+  "ensemble_manifest_sha256": "409d5c34eedcd928bfe2ca099886719eaf7817b95d45b2e85cc648e05e1370cb",
+  "release_authorization_sha256": "d55fa877663d4c1fd660aeb912f22e0605a93b9731c5ebde91a9b2e76baa7c52",
+  "original_unlock_record_sha256": "095bcdce52353723e6e9bcd721981c7e88cfcff1c5999e531f35e44835c548a2",
+  "prediction_sha256": "21cd6253feb966a418e5c9a0512740a5709d5c2959454fd4108f8f4f15ca0428",
+  "n_members": 5,
+  "member_seeds": [
+    2737188456,
+    1409281222,
+    2696188251,
+    3663425383,
+    451851728
+  ],
+  "confirmatory_eligible": true,
+  "reporting_status": "original_v2_confirmatory",
+  "metrics_computed": false
+}

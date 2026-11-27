@@ -1,0 +1,22 @@
+{
+  "schema_version": 2,
+  "model_id": "graph_baseline",
+  "created_utc": "2026-08-03T00:56:34.849667+00:00",
+  "source_git_commit": "d55f0bea20ea6e4fcef246ad0a3d53d218a341ab",
+  "source_prediction_provenance": "post_confirmatory_rerun",
+  "ensemble_manifest_sha256": "409d5c34eedcd928bfe2ca099886719eaf7817b95d45b2e85cc648e05e1370cb",
+  "release_authorization_sha256": "d55fa877663d4c1fd660aeb912f22e0605a93b9731c5ebde91a9b2e76baa7c52",
+  "original_unlock_record_sha256": "095bcdce52353723e6e9bcd721981c7e88cfcff1c5999e531f35e44835c548a2",
+  "prediction_sha256": "b4fc15110167857c0a5e5ba46f4f53c6501349d88c0da9d6ffabb9b55e07d363",
+  "n_members": 5,
+  "member_seeds": [
+    2737188456,
+    1409281222,
+    2696188251,
+    3663425383,
+    451851728
+  ],
+  "confirmatory_eligible": false,
+  "reporting_status": "post_confirmatory_rerun",
+  "metrics_computed": false
+}

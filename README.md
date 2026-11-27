@@ -284,7 +284,7 @@ Prediction needs the implementation, frozen protocol and ten checkpoints in
 diagnostic additionally uses `outputs/locked_predictions/painn_3d.npz` when
 present. Without it, prediction still works but no percentile is reported.
 
-The study bundle inventory in `distribution/study_asset_availability.json` records which files the authors supplied for review. Training coordinates, graph caches, model checkpoints and saved prediction arrays are separate assets for the source release.
+The study bundle inventory in `distribution/study_asset_availability.json` records which files the authors supplied for review. The ten prediction arrays for the [nine-model rescoring and plotting workflow](REPRODUCIBILITY.md#recalculate-the-nine-model-errors-and-plot) are included via Git LFS. Training coordinates, graph caches and model checkpoints are separate assets.
 
 Licensed CSD files and extracted CSD coordinates are excluded. Obtain
 external data under its original terms. Retain the supplied split and

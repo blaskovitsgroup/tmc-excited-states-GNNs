@@ -6,3 +6,7 @@
 # The table builders verify the original bytes of these evaluation records.
 revision/results/**/*.json -text
 revision/protocol_generalization_evaluation.json text eol=lf
+
+# Preserve the archived bytes checked by the matched-energy scorer.
+outputs/locked_predictions/*.metadata.json -text
+outputs/results_v2/locked_evaluation_ledger.json -text
