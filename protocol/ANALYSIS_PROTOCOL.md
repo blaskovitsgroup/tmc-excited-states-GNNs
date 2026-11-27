@@ -283,10 +283,14 @@ were informed by V1. The manuscript must state this distinction plainly.
 
 ## Clarification added during peer review
 
-In the early random-split experiments,we compared geometry-only SchNet and PaiNN. The test results informed our choice of PaiNN as the geometry backbone for the hybrid models. SchNet remained a geometry-only comparator in the subsequent identity-grouped benchmark. The neural hyperparameters for each configuration remained fixed throughout the early experiments. We performed no neural hyperparameter search or tuning.
+In the early random-split experiments, we compared geometry-only SchNet and PaiNN. The test results informed our choice of PaiNN as the geometry backbone for the hybrid models. SchNet remained a geometry-only comparator in the subsequent identity-grouped benchmark. The neural hyperparameters for each configuration remained fixed throughout the early experiments. We performed no neural hyperparameter search or tuning.
 
 For the identity-grouped benchmark, we retained the same hidden dimension, interaction depth and optimization settings used in the earlier project configuration. We chose the loss weights for the grouped benchmark heuristically and fixed them before training. SI §S4.1 gives the settings and loss weights used.
 
 The identity-grouped benchmark used the same collection of approximately 74,000 complexes as the earlier random-split experiments. We assigned each molecular identity group to a single partition, fitted the models on the training partition and selected checkpoints on the validation partition. The model configurations, loss weights and evaluation rules were fixed before we first examined the grouped test results.
 
 The grouped test scores measure performance on molecular groups held out from those fits. The broader collection had already informed our choice of PaiNN as the hybrid backbone. Subsequent comparisons reused the same grouped test partition and therefore do not provide an additional independent evaluation.
+
+## Release note (November 26, 2026)
+
+The local freeze described in §1 records how the protocol was preserved at the time of the study. This checkout includes the ten PaiNN predictor checkpoints and the saved predictions used for the nine-model energy comparison. See the [README](../README.md#download) for the checkpoint locations and the [reproduction guide](../REPRODUCIBILITY.md) for commands to rebuild the tables and recalculate the errors.
