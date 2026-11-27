@@ -9,3 +9,9 @@ build/
 dist/
 
 !revision/build/
+
+# Downloads and figures recreated from the published study archive.
+/weights/painn/
+/outputs/locked_predictions/*.npz
+/revision/results/generalization_evaluation/task_065/predictions.npz
+/manuscript/RSC_DD/descriptor_comparison_20261030/*.pdf

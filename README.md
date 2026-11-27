@@ -88,18 +88,26 @@ tested environment, not a portable CUDA installation recipe.
 
 ## Download
 
-Install Git LFS, then clone the manuscript branch and download its model files.
+Clone the manuscript branch. From the repository root, use Python 3.11 to fetch the files for your task from [Zenodo](https://doi.org/10.5281/zenodo.24474362). On Windows, `py -3.11` can be used in place of `python`.
 
 ```sh
-git lfs install
 git clone --branch manuscript-revision https://github.com/blaskovitsgroup/tmc-excited-states-GNNs.git
 cd tmc-excited-states-GNNs
-git lfs pull
+python tools/fetch_zenodo.py predictor
 ```
 
 The local predictor loads five checkpoints from `weights/painn/dft/` and five
 from `weights/painn/xtb/`. Each filename identifies the training seed.
-`manifests/web_models.json` lists the paths and checksums.
+`predictor` also fetches the reference array for the DFT uncertainty diagnostic.
+
+| To do this | Run from the clone |
+| --- | --- |
+| Predict from an XYZ file with either PaiNN ensemble | `python tools/fetch_zenodo.py predictor` |
+| Recalculate the nine-model energy comparison and regenerate its plots | `python tools/fetch_zenodo.py scoring` |
+| Read the ten archived figure PDFs | `python tools/fetch_zenodo.py figures` |
+| Fetch all 30 files used by these workflows | `python tools/fetch_zenodo.py all` |
+
+The downloader reads individual files from the archived ZIPs and checks each SHA-256 digest before installing it. A repeated command reuses verified files. The manuscript table exporters read the score records already in the clone.
 
 ### Download the study data from Zenodo
 
@@ -117,7 +125,7 @@ The [Zenodo archive](https://doi.org/10.5281/zenodo.24474362) contains 12 ZIPs (
 [zenodo-10]: https://zenodo.org/records/24474362/files/Zenodo_GNN_part_10_of_12.zip?download=1
 [zenodo-12]: https://zenodo.org/records/24474362/files/Zenodo_GNN_part_12_of_12.zip?download=1
 
-If you obtained the weights and prediction arrays with `git lfs pull`, you can use those copies directly. To install the predictor weights from Zenodo instead, copy each `best.pt` into the clone as `weights/painn/dft/seed_<seed>.pt` or `weights/painn/xtb/seed_<seed>.pt`, using the seed number from its archive folder. The [model manifest](manifests/web_models.json) gives all ten destination paths and SHA-256 checksums.
+For manual installation from the ZIPs, copy each `best.pt` into the clone as `weights/painn/dft/seed_<seed>.pt` or `weights/painn/xtb/seed_<seed>.pt`, using the seed number from its archive folder. The [download manifest](manifests/zenodo_assets.json) maps each archived file to its destination and SHA-256 checksum.
 
 For the full archived workflow, download all 12 parts and start with `Zenodo_GNN/README.md`. Inside `reproducibility/`, see `REPRODUCIBILITY.md` for the workflow and `SOURCE_INPUTS.md` for upstream data and path setup.
 
@@ -311,7 +319,7 @@ Prediction needs the implementation, frozen protocol and ten checkpoints in
 diagnostic additionally uses `outputs/locked_predictions/painn_3d.npz` when
 present. Without it, prediction still works but no percentile is reported.
 
-The study bundle inventory in `distribution/study_asset_availability.json` records which files the authors supplied for review. The ten predictor checkpoints and the ten prediction arrays for the [nine-model rescoring and plotting workflow](REPRODUCIBILITY.md#recalculate-the-nine-model-errors-and-plot) are included via Git LFS. Full-study training coordinates, graph caches and other model checkpoints are separate assets.
+The study bundle inventory in `distribution/study_asset_availability.json` records which files the authors supplied for review. For the [nine-model rescoring and plotting workflow](REPRODUCIBILITY.md#recalculate-the-nine-model-errors-and-plot), fetch the ten arrays with the `scoring` command above. Full-study training coordinates, graph caches and other model checkpoints are separate assets.
 
 Licensed CSD files and extracted CSD coordinates are excluded. Obtain
 external data under its original terms. Retain the supplied split and

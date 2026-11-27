@@ -1,6 +1,6 @@
 # Reproduction map
 
-This release includes the ten PaiNN predictor checkpoints in `weights/painn/`, the saved arrays for the nine-model energy comparison and the evaluation records for the manuscript tables. The review bundle also contains records from other training and evaluation runs.
+The repository includes the evaluation records for the manuscript tables. The [download instructions](README.md#download) explain how to fetch the ten PaiNN predictor checkpoints, saved arrays for the nine-model energy comparison, and figure PDFs from Zenodo.
 
 ## Model inputs and targets
 
@@ -76,10 +76,10 @@ python -m revision.build_audited_ood_tables
 
 ## Recalculate the nine-model errors and plot
 
-From a fresh clone with Git LFS, use Python 3.11 to run:
+From a fresh clone, use Python 3.11 to run:
 
 ```sh
-git lfs pull
+python tools/fetch_zenodo.py scoring
 python -m pip install numpy==2.2.2 matplotlib==3.10.0
 python revision/build/matched_all_models_20261030.py
 python revision/build/matched_all_models_20261030/verify_and_plot.py

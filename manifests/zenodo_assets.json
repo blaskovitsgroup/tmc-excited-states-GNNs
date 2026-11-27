@@ -1,0 +1,336 @@
+{
+  "record": 24474362,
+  "files": [
+    {
+      "path": "manuscript/RSC_DD/descriptor_comparison_20261030/auxiliary.pdf",
+      "groups": [
+        "figures"
+      ],
+      "part": 1,
+      "member": "manuscript/RSC_DD/descriptor_comparison_20261030/auxiliary.pdf",
+      "header_offset": 3539868,
+      "compressed_size": 24168,
+      "sha256": "8b75bff34e5579b355166e036c38f370eab14166454d333c2e9a638d859592b0"
+    },
+    {
+      "path": "manuscript/RSC_DD/descriptor_comparison_20261030/energy.pdf",
+      "groups": [
+        "figures"
+      ],
+      "part": 1,
+      "member": "manuscript/RSC_DD/descriptor_comparison_20261030/energy.pdf",
+      "header_offset": 3564175,
+      "compressed_size": 22843,
+      "sha256": "fce647f9d71c8647797617bd7fdc1869ac99c6fcd3507e215e474aebf94b2445"
+    },
+    {
+      "path": "manuscript/RSC_DD/descriptor_comparison_20261030/energy_complete.pdf",
+      "groups": [
+        "figures"
+      ],
+      "part": 1,
+      "member": "manuscript/RSC_DD/descriptor_comparison_20261030/energy_complete.pdf",
+      "header_offset": 3587154,
+      "compressed_size": 30023,
+      "sha256": "b0217dbaee7c741d6f2e3b857ff64656802923b6321b556aae58de574e8b5f50"
+    },
+    {
+      "path": "manuscript/RSC_DD/descriptor_comparison_20261030/energy_overview.pdf",
+      "groups": [
+        "figures"
+      ],
+      "part": 1,
+      "member": "manuscript/RSC_DD/descriptor_comparison_20261030/energy_overview.pdf",
+      "header_offset": 3617322,
+      "compressed_size": 29659,
+      "sha256": "d46fb6c98bbf12480b5a5dfd2d16942fd02ad2babc401b092eb7fab1727d965f"
+    },
+    {
+      "path": "manuscript/RSC_DD/descriptor_comparison_20261030/feature_ladder.pdf",
+      "groups": [
+        "figures"
+      ],
+      "part": 1,
+      "member": "manuscript/RSC_DD/descriptor_comparison_20261030/feature_ladder.pdf",
+      "header_offset": 3664656,
+      "compressed_size": 13823,
+      "sha256": "4a4a49569ca81d2daf0d69f59c4a1f63375ef47d1b161c38af3f0551931de49e"
+    },
+    {
+      "path": "manuscript/RSC_DD/descriptor_comparison_20261030/nto.pdf",
+      "groups": [
+        "figures"
+      ],
+      "part": 1,
+      "member": "manuscript/RSC_DD/descriptor_comparison_20261030/nto.pdf",
+      "header_offset": 3678623,
+      "compressed_size": 13324,
+      "sha256": "b7e74117e26f4d693c16d0d8f835c426a601fb15c9bfcba1241f2a65711d70c8"
+    },
+    {
+      "path": "manuscript/RSC_DD/descriptor_comparison_20261030/parity_matched.pdf",
+      "groups": [
+        "figures"
+      ],
+      "part": 1,
+      "member": "manuscript/RSC_DD/descriptor_comparison_20261030/parity_matched.pdf",
+      "header_offset": 3692080,
+      "compressed_size": 30650,
+      "sha256": "5d626738e0596dbbcb8561d1add9811b80fb6bcdc0f820a7535dc576f6a2dfca"
+    },
+    {
+      "path": "manuscript/RSC_DD/descriptor_comparison_20261030/states.pdf",
+      "groups": [
+        "figures"
+      ],
+      "part": 1,
+      "member": "manuscript/RSC_DD/descriptor_comparison_20261030/states.pdf",
+      "header_offset": 3724133,
+      "compressed_size": 19694,
+      "sha256": "244744cd057f675237e7e888af79431a88bd34bedde8b7821c4bef80f4ce0f05"
+    },
+    {
+      "path": "manuscript/RSC_DD/descriptor_comparison_20261030/states_with_reference.pdf",
+      "groups": [
+        "figures"
+      ],
+      "part": 1,
+      "member": "manuscript/RSC_DD/descriptor_comparison_20261030/states_with_reference.pdf",
+      "header_offset": 3743963,
+      "compressed_size": 20920,
+      "sha256": "7b66d2df0371c2c88aa11ac191c67598cb9b8390b9d505497f33d032f4dce53c"
+    },
+    {
+      "path": "manuscript/RSC_DD/descriptor_comparison_20261030/workflow_extension.pdf",
+      "groups": [
+        "figures"
+      ],
+      "part": 1,
+      "member": "manuscript/RSC_DD/descriptor_comparison_20261030/workflow_extension.pdf",
+      "header_offset": 3765034,
+      "compressed_size": 15209,
+      "sha256": "2948fd1e4a3090c50ffb1e8ece5ba576d8b2e97f9605cf2919b3f2febc939a7c"
+    },
+    {
+      "path": "outputs/locked_predictions/graph_baseline.npz",
+      "groups": [
+        "scoring"
+      ],
+      "part": 1,
+      "member": "outputs/locked_predictions/graph_baseline.npz",
+      "header_offset": 3781036,
+      "compressed_size": 22935284,
+      "sha256": "b4fc15110167857c0a5e5ba46f4f53c6501349d88c0da9d6ffabb9b55e07d363"
+    },
+    {
+      "path": "outputs/locked_predictions/graph_dnatq.npz",
+      "groups": [
+        "scoring"
+      ],
+      "part": 1,
+      "member": "outputs/locked_predictions/graph_dnatq.npz",
+      "header_offset": 26717135,
+      "compressed_size": 22989584,
+      "sha256": "85e3ddfe6521b5efaf3556e7ece964011356a1d3ce71e6eb8f2729f191f17fe2"
+    },
+    {
+      "path": "outputs/locked_predictions/graph_unatq.npz",
+      "groups": [
+        "scoring"
+      ],
+      "part": 1,
+      "member": "outputs/locked_predictions/graph_unatq.npz",
+      "header_offset": 49707479,
+      "compressed_size": 23020762,
+      "sha256": "17f5338a063621242c0b0565c8f4a7c7fc50e8d71c613b8486bf71d467c8374e"
+    },
+    {
+      "path": "outputs/locked_predictions/painn_3d.npz",
+      "groups": [
+        "scoring",
+        "predictor"
+      ],
+      "part": 1,
+      "member": "outputs/locked_predictions/painn_3d.npz",
+      "header_offset": 110705902,
+      "compressed_size": 22913426,
+      "sha256": "0de46b69d84a11f4755229202abb496e79d8775061d8093bd0a7445505641998"
+    },
+    {
+      "path": "outputs/locked_predictions/painn_baseline_fusion.npz",
+      "groups": [
+        "scoring"
+      ],
+      "part": 1,
+      "member": "outputs/locked_predictions/painn_baseline_fusion.npz",
+      "header_offset": 133620099,
+      "compressed_size": 22920087,
+      "sha256": "80aac0ee39146c19385a9cc927c63b9ac827c6ab831c78c8c9678ddb6d9e22df"
+    },
+    {
+      "path": "outputs/locked_predictions/painn_dnatq_fusion.npz",
+      "groups": [
+        "scoring"
+      ],
+      "part": 1,
+      "member": "outputs/locked_predictions/painn_dnatq_fusion.npz",
+      "header_offset": 156541018,
+      "compressed_size": 22917070,
+      "sha256": "73211a62508be96b8008fab000007a5bd15253db54e68028e4c1232e99d73cd3"
+    },
+    {
+      "path": "outputs/locked_predictions/painn_unatq_fusion.npz",
+      "groups": [
+        "scoring"
+      ],
+      "part": 1,
+      "member": "outputs/locked_predictions/painn_unatq_fusion.npz",
+      "header_offset": 179458866,
+      "compressed_size": 22915197,
+      "sha256": "8614915c12649eb1ef36af955b19ac2c77fb61dacc9825959c48743729a0021e"
+    },
+    {
+      "path": "outputs/locked_predictions/schnet_3d.npz",
+      "groups": [
+        "scoring"
+      ],
+      "part": 1,
+      "member": "outputs/locked_predictions/schnet_3d.npz",
+      "header_offset": 202374875,
+      "compressed_size": 22992253,
+      "sha256": "303a9a58df4cf2eac8274a299cbb91ef9bd1407d5942460df0bc98fe324e1c7c"
+    },
+    {
+      "path": "outputs/locked_predictions/xgboost_descriptors.npz",
+      "groups": [
+        "scoring"
+      ],
+      "part": 1,
+      "member": "outputs/locked_predictions/xgboost_descriptors.npz",
+      "header_offset": 225367949,
+      "compressed_size": 8921277,
+      "sha256": "21cd6253feb966a418e5c9a0512740a5709d5c2959454fd4108f8f4f15ca0428"
+    },
+    {
+      "path": "revision/results/generalization_evaluation/task_065/predictions.npz",
+      "groups": [
+        "scoring"
+      ],
+      "part": 10,
+      "member": "revision/results/generalization_evaluation/task_065/predictions.npz",
+      "header_offset": 5058421445,
+      "compressed_size": 28539911,
+      "sha256": "48ab8727fb6e7f62db037942378faead639a46e85afdbefdcd1e6c6b9182a8e7"
+    },
+    {
+      "path": "weights/painn/dft/seed_1409281222.pt",
+      "groups": [
+        "predictor"
+      ],
+      "part": 1,
+      "member": "outputs/runs/painn_3d_seed1409281222/best.pt",
+      "header_offset": 599524276,
+      "compressed_size": 10851590,
+      "sha256": "3486a7852a239a62fef364479c6875a5f4e3902ec6b1c9bdba04bf4f469ae2bf"
+    },
+    {
+      "path": "weights/painn/dft/seed_2696188251.pt",
+      "groups": [
+        "predictor"
+      ],
+      "part": 1,
+      "member": "outputs/runs/painn_3d_seed2696188251/best.pt",
+      "header_offset": 613298623,
+      "compressed_size": 10853109,
+      "sha256": "d40cb65b7e23ead0b297b34d24bccd6649508f6235cdbd7a5e17fb27d651dbad"
+    },
+    {
+      "path": "weights/painn/dft/seed_2737188456.pt",
+      "groups": [
+        "predictor"
+      ],
+      "part": 1,
+      "member": "outputs/runs/painn_3d_seed2737188456/best.pt",
+      "header_offset": 627072862,
+      "compressed_size": 10849794,
+      "sha256": "b975225798e422a28ea97a02212663357f4c72332ff625b0d695ceccc1bd9e5f"
+    },
+    {
+      "path": "weights/painn/dft/seed_3663425383.pt",
+      "groups": [
+        "predictor"
+      ],
+      "part": 1,
+      "member": "outputs/runs/painn_3d_seed3663425383/best.pt",
+      "header_offset": 640843110,
+      "compressed_size": 10852658,
+      "sha256": "9bd41c7a93ddaee88ab0487636f2a475bffcda6333aaf8dcc31856e01823b538"
+    },
+    {
+      "path": "weights/painn/dft/seed_451851728.pt",
+      "groups": [
+        "predictor"
+      ],
+      "part": 1,
+      "member": "outputs/runs/painn_3d_seed451851728/best.pt",
+      "header_offset": 654617629,
+      "compressed_size": 10849710,
+      "sha256": "75f4fb55a4e10be85abc2d428fb11db0c34609d4a47475c2fdb4c622a363e85c"
+    },
+    {
+      "path": "weights/painn/xtb/seed_1409281222.pt",
+      "groups": [
+        "predictor"
+      ],
+      "part": 12,
+      "member": "revision/results/xtb_training/scratch_seed1409281222/best.pt",
+      "header_offset": 3057936596,
+      "compressed_size": 10854000,
+      "sha256": "e6bea049048b18d079ca7e494f03ea0f71a719d956214171f68e4f79539fb05d"
+    },
+    {
+      "path": "weights/painn/xtb/seed_2696188251.pt",
+      "groups": [
+        "predictor"
+      ],
+      "part": 12,
+      "member": "revision/results/xtb_training/scratch_seed2696188251/best.pt",
+      "header_offset": 3106069947,
+      "compressed_size": 10855998,
+      "sha256": "a3b990b8b02f072056920f79a7492dc9f7e29ee80fd62e1c1e30fc91c630f6d9"
+    },
+    {
+      "path": "weights/painn/xtb/seed_2737188456.pt",
+      "groups": [
+        "predictor"
+      ],
+      "part": 12,
+      "member": "revision/results/xtb_training/scratch_seed2737188456/best.pt",
+      "header_offset": 3154192133,
+      "compressed_size": 10850380,
+      "sha256": "9bfa60c5384b420419b9ec9265d767564e08b5b111f9b30577daf5be8f286f79"
+    },
+    {
+      "path": "weights/painn/xtb/seed_3663425383.pt",
+      "groups": [
+        "predictor"
+      ],
+      "part": 12,
+      "member": "revision/results/xtb_training/scratch_seed3663425383/best.pt",
+      "header_offset": 3202368196,
+      "compressed_size": 10853664,
+      "sha256": "ebdbd73d46bf256ce479fe537301208bb91e55da1d0ad8408e0754c7b8907b7e"
+    },
+    {
+      "path": "weights/painn/xtb/seed_451851728.pt",
+      "groups": [
+        "predictor"
+      ],
+      "part": 12,
+      "member": "revision/results/xtb_training/scratch_seed451851728/best.pt",
+      "header_offset": 3250586579,
+      "compressed_size": 10853468,
+      "sha256": "d0cab3dd35d4d68bb40d0f46454ed438a47a4b7d50032c0f89c0ae35a91810d4"
+    }
+  ]
+}

@@ -292,4 +292,4 @@ grouped test partition.
 
 ## Release note (November 26, 2026)
 
-The local freeze described in §1 records how the protocol was preserved at the time of the study. This checkout includes the ten PaiNN predictor checkpoints and the saved predictions used for the nine-model energy comparison. See the [README](../README.md#download) for the checkpoint locations and the [reproduction guide](../REPRODUCIBILITY.md) for commands to rebuild the tables and recalculate the errors.
+The local freeze described in §1 records how the protocol was preserved at the time of the study. The ten PaiNN predictor checkpoints and saved predictions used for the nine-model energy comparison are archived on Zenodo. See the [README](../README.md#download) to fetch them and the [reproduction guide](../REPRODUCIBILITY.md) for commands to rebuild the tables and recalculate the errors.
