@@ -4,7 +4,7 @@
 
 The study compares descriptor-based XGBoost, molecular-graph models, SchNet, PaiNN and graph/coordinate hybrids for predicting the photophysical properties of transition-metal complexes. Performance depends on the features and target. PaiNN provides the prediction interface because it uses atomic coordinates (XYZ file) and formal molecular charge without precomputed descriptors or NBO graphs.
 
-**[Predict from an XYZ structure in your browser →](https://blaskovits-lab.github.io/tmc-excited-state-predictor/)**
+**[Predict from an XYZ structure online (no install needed) →](https://blaskovits-lab.github.io/tmc-excited-state-predictor/)**
 
 In the TMC Excitation Explorer, upload an optimized XYZ structure of a closed-shell, mononuclear complex and enter its formal charge (−1, 0 or +1). Choose the PaiNN ensemble trained on DFT or GFN2-xTB geometries to match how you prepared your structure. The site displays predicted transitions and absorption spectra in gas phase and acetone. Geometry optimization is a separate step.
 
@@ -25,8 +25,6 @@ tmc-excited-states-GNNs/
   manuscript/        Tables and descriptor catalogue supplied with the revision
   tests/             Tests from the revised research package
 ```
-
-Repository: [blaskovitsgroup/tmc-excited-states-GNNs](https://github.com/blaskovitsgroup/tmc-excited-states-GNNs).
 
 ## Prediction outputs
 
@@ -55,8 +53,7 @@ have the same reliability as $\Delta E$.
 | **DFT-trained** (`dft`) | PBE-D3(BJ)/def2-SVP optimized geometries | Five |
 | **GFN2-xTB-trained** (`xtb`) | Matched GFN2-xTB optimized geometries | Five |
 
-The xTB option was trained from scratch on xTB coordinates for the same
-59,417 training complexes; it is not the fine-tuned condition. Both models
+The app’s xTB option is the model trained from scratch on GFN2-xTB coordinates for the same 59,417 training complexes (SI Table S36). Both models
 recover the original **DFT-geometry TD-DFT targets**, not xTB excited-state
 labels or TD-DFT recalculated at the alternative geometry. The xTB comparison
 uses 7,431 validation complexes and is not a new independent test.
@@ -88,7 +85,7 @@ tested environment, not a portable CUDA installation recipe.
 
 ## Download
 
-Clone the manuscript branch. From the repository root, use Python 3.11 to fetch the files for your task from [Zenodo](https://doi.org/10.5281/zenodo.24474362). On Windows, `py -3.11` can be used in place of `python`.
+Clone the manuscript branch. From the repository root, use Python 3.11 to download the files needed for prediction, benchmark scoring, or viewing the published figures from [Zenodo](https://doi.org/10.5281/zenodo.24474362). On Windows, `py -3.11` can be used in place of `python`.
 
 ```sh
 git clone --branch manuscript-revision https://github.com/blaskovitsgroup/tmc-excited-states-GNNs.git
@@ -100,10 +97,10 @@ The local predictor loads five checkpoints from `weights/painn/dft/` and five
 from `weights/painn/xtb/`. Each filename identifies the training seed.
 `predictor` also fetches the reference array for the DFT uncertainty diagnostic.
 
-| To do this | Run from the clone |
+| Files needed for | Download command |
 | --- | --- |
 | Predict from an XYZ file with either PaiNN ensemble | `python tools/fetch_zenodo.py predictor` |
-| Recalculate the nine-model energy comparison and regenerate its plots | `python tools/fetch_zenodo.py scoring` |
+| Nine-model energy comparison and plots | `python tools/fetch_zenodo.py scoring`, then [run the scorer and plotter](REPRODUCIBILITY.md#recalculate-the-nine-model-errors-and-plot). |
 | Read the ten archived figure PDFs | `python tools/fetch_zenodo.py figures` |
 | Fetch all 30 files used by these workflows | `python tools/fetch_zenodo.py all` |
 
@@ -120,12 +117,13 @@ The [Zenodo archive](https://doi.org/10.5281/zenodo.24474362) contains 12 ZIPs (
 | Processed benchmark tables and original train, validation and test IDs | [Part 1][zenodo-01] | `outputs/phase1/` contains the tables. Its `splits/` folder contains `development.json`, `locked_test_ids.json` and `identity_groups.csv`. |
 | Predictions for the nine-model energy comparison | [Part 1][zenodo-01] | `outputs/locked_predictions/` contains the model arrays. `revision/protocol_test_eligibility.json` lists the 7,424 complexes used in the comparison. |
 | Reference array used to recalculate those errors | [Part 10][zenodo-10] | `revision/results/generalization_evaluation/task_065/predictions.npz` contains the reference energies. |
+| Figure 9 geometry comparison | [Part 11](https://zenodo.org/records/24474362/files/Zenodo_GNN_part_11_of_12.zip?download=1) and [Part 1][zenodo-01] | Part 11 contains the plotted values in `revision/results/mlip_polar_geometry_comparison_20261023.json`. Part 1 contains the published figure in `paper/geometry_comparison/geometry_energy.pdf`. |
 
 [zenodo-01]: https://zenodo.org/records/24474362/files/Zenodo_GNN_part_01_of_12.zip?download=1
 [zenodo-10]: https://zenodo.org/records/24474362/files/Zenodo_GNN_part_10_of_12.zip?download=1
 [zenodo-12]: https://zenodo.org/records/24474362/files/Zenodo_GNN_part_12_of_12.zip?download=1
 
-For manual installation from the ZIPs, copy each `best.pt` into the clone as `weights/painn/dft/seed_<seed>.pt` or `weights/painn/xtb/seed_<seed>.pt`, using the seed number from its archive folder. The [download manifest](manifests/zenodo_assets.json) maps each archived file to its destination and SHA-256 checksum.
+For manual installation from the ZIPs, copy each `best.pt` into the clone as `weights/painn/dft/seed_<seed>.pt` or `weights/painn/xtb/seed_<seed>.pt`, using the seed number from its archive folder. The [download manifest](manifests/zenodo_assets.json) maps each archived file to its destination and SHA-256 checksum. For the optional DFT ensemble-disagreement percentile, also copy `outputs/locked_predictions/painn_3d.npz` from Part 1 to the same path in the clone.
 
 For the full archived workflow, download all 12 parts and start with `Zenodo_GNN/README.md`. Inside `reproducibility/`, see `REPRODUCIBILITY.md` for the workflow and `SOURCE_INPUTS.md` for upstream data and path setup.
 
@@ -139,7 +137,6 @@ Run from the repository root:
 python3.11 --version
 python3.11 predictor_webapp/setup_painn.py
 python3.11 predictor_webapp/run_painn.py --selftest
-python3.11 predictor_webapp/run_painn.py --device cpu --port 8765
 ```
 
 Setup creates `.venv/`, installs the pinned dependencies and runs
@@ -155,7 +152,6 @@ Install Python 3.11, then run from the repository root:
 py -3.11 --version
 py -3.11 predictor_webapp/setup_painn.py
 py -3.11 predictor_webapp/run_painn.py --selftest
-py -3.11 predictor_webapp/run_painn.py --device cpu --port 8765
 ```
 
 The scripts select `.venv\Scripts\python.exe` on Windows. This launcher
@@ -187,7 +183,7 @@ install an xTB executable, MACE potential or licensed data. The broader
 scientific workflows require their protocol-defined inputs and environments;
 they are not necessary for running either PaiNN predictor.
 
-## Browser interface
+## Start the local predictor
 
 The browser page needs a running local prediction server. This is the
 Python application that loads the trained PaiNN models and handles prediction

@@ -1,14 +1,17 @@
 # Reproduction map
 
-The repository includes the evaluation records for the manuscript tables. The [download instructions](README.md#download) explain how to fetch the ten PaiNN predictor checkpoints, saved arrays for the nine-model energy comparison, and figure PDFs from Zenodo.
+The repository includes saved evaluation results used to build tables for the manuscript and Supporting Information. The [download instructions](README.md#download) explain how to fetch the ten PaiNN predictor checkpoints, saved arrays for the nine-model energy comparison, and figure PDFs from Zenodo.
 
 ## Model inputs and targets
 
-The web interface uses the current implementation in `tmqmg_es/` and the
-checkpoint files named in `manifests/web_models.json`. Each geometry-trained
-option retains the same five prescribed seeds. The xTB option is the model
-trained from scratch. The fine-tuned condition belongs to a separate study
-comparison. Its weights are outside the ten predictor checkpoints.
+The local PaiNN predictor runs on your computer. In your browser, you supply
+an XYZ structure and its formal charge, then select the DFT-trained or
+GFN2-xTB-trained model. The local Python server uses the model code in
+`tmqmg_es/` and loads the five checkpoints listed for your selection in
+`manifests/web_models.json`. Each checkpoint contains the weights from one
+training run, and the predictor combines all five runs into an ensemble
+prediction. The GFN2-xTB option uses the ensemble trained from scratch on
+xTB geometries (SI Table S36).
 
 Both options predict the original DFT-geometry TD-DFT targets. No xTB
 excited-state labels are substituted, and neither model optimizes structures.
@@ -21,11 +24,13 @@ when those outputs are inapplicable.
 
 `protocol/frozen_protocol.yaml` and `manifests/final_ensemble_manifest.json`
 record the prescribed model settings, member identities and provenance.
-`revision/protocol_xtb_training.json` describes the scratch and fine-tuned
-xTB conditions, data matching, optimization budget and validation selection.
-`revision/protocol_xtb_ensemble_scratch.json` identifies the deployed xTB
-members and their validation calibration. The fine-tuned ensemble has a
-separate protocol and is not silently substituted for the scratch model.
+`revision/protocol_xtb_training.json` describes how the xTB structures were
+matched to the training data and how the from-scratch and fine-tuned runs were
+initialized. Both could train for up to 300 epochs, with early stopping based
+on validation energy error.
+`revision/protocol_xtb_ensemble_scratch.json` lists the five xTB models used
+by the predictor and records how their energy uncertainty was calibrated on
+the validation set.
 
 The descriptor implementation and feature selection are in
 the `revision/` descriptor modules and their
@@ -55,11 +60,11 @@ complexes. The visible-peak value uses 3,097 with a reference visible peak.
 The exporter calls the manuscript's XGBoost (295) and XGBoost (2,487) rows
 “XGBoost, geometry” and “XGBoost, structure + NBO + GS”.
 
-The 75 inputs for this table comprise the evaluation index, two records of
-paired comparisons, and 12 files for each of tasks 065–070. Each task folder
-contains its run record, scores and ten audit records. The exporter checks
-the recorded file hashes, cohort and paired differences. It reads the scores
-already calculated from the predictions. No checkpoints are needed.
+The table builder reads saved results for PaiNN, three capacity-matched graph
+models (Connectivity, u-NatQ, and d-NatQ), and two XGBoost models (295 and
+2,487 features). It checks that all six were evaluated on the same complexes
+and verifies the reported differences between models. You can rebuild the
+table without downloading model checkpoints.
 
 After building the first table, run the other five exporters from the same
 directory. Each creates a separate folder under `revision/tables/`. The
@@ -67,10 +72,19 @@ exporters preserve existing output directories; use a new checkout for a
 second run.
 
 ```sh
+# Oscillator strengths, charge transfer, NTO metal fractions, and band presence
 python revision/build_audited_auxiliary_tables.py
+
+# Regional peak errors in gas phase and acetone
 python revision/build_audited_peak_tables.py
+
+# Per-state R² and comparisons of predicted and reference spectra
 python revision/build_audited_metric_context.py
+
+# Effect of training-set size
 python -m revision.build_audited_learning_tables
+
+# Performance on held-out metals, charges, molecular sizes, and ligand groups
 python -m revision.build_audited_ood_tables
 ```
 
@@ -85,6 +99,10 @@ python revision/build/matched_all_models_20261030.py
 python revision/build/matched_all_models_20261030/verify_and_plot.py
 ```
 
+For manuscript Figure 4, open
+`manuscript/RSC_DD/descriptor_comparison_20261030/states.pdf`. It shows the
+acetone energy error for each of the 30 singlet states.
+
 The scorer aligns 7,424 complexes by ID, averages predictions across five
 members per model, and computes errors for 30 states in each solvent.
 Open `revision/build/matched_all_models_20261030/scores.json` for the nine
@@ -97,35 +115,34 @@ PaiNN value. The acetone parity plot gives MAE 0.124 eV and R² 0.973.
 This calculation uses saved predictions and reference values; it requires
 neither model checkpoints nor a scheduler.
 
-## Cohorts
+## Which complexes were used in each comparison?
 
-Training contains 59,417 complexes and validation contains 7,431. The
-generalization test comparisons use the 7,424 identities allowed by
-`revision/protocol_test_eligibility.json`. KADCOI remains excluded because of
-the audited identity linkage; no prediction-error-based exclusion is made.
-The historical test is not a fresh holdout. The 7,136-complex topology
-intersection is a separate comparison and must not replace that denominator.
+The original split contained 59,417 training, 7,431 validation, and 7,425 test
+complexes. A geometry check linked the test complex KADCOI to four training
+complexes. The authors excluded it before examining the new predictions,
+leaving 7,424 complexes for the revised energy comparison (SI §S1, p. 6).
+Their IDs are listed in `revision/protocol_test_eligibility.json`. The revised
+comparison reuses the original test partition. The separate graph-topology
+comparison uses 7,136 complexes.
 
-Geometry comparisons use matched identities within each question: 856 for
-all five preparation conditions, 6,527 for the broader accepted POLAR
-comparison, and 7,431 for coordinate-noise/xTB-training comparisons. Original
-targets are unchanged. Failed preparation, invalid predictions and
-unavailable contrasts remain in the records rather than being replaced.
+Figure 9a compares five geometry preparation methods on the same 856 validation
+complexes. Figure 9b compares four methods on 6,527 validation complexes,
+omitting UFF because it covered fewer structures. The coordinate-noise and
+xTB-training comparisons use 7,431 validation complexes. All geometry
+comparisons retain the original TD-DFT targets. The evaluation records
+identify failed preparations, invalid predictions, and unavailable comparisons.
 
 ## External inputs and full-study reproduction
 
-`distribution/study_asset_availability.json` describes the selected files in
-the review bundle. An `included` value of `true` refers to that bundle.
-Use `git ls-files` to list the files distributed in this checkout. For the
-processed benchmark tables, original split assignments and archived model fits,
-follow [Download the study data from Zenodo](README.md#download-the-study-data-from-zenodo).
-Licensed CSD files and extracted CSD coordinates are excluded.
-Processed source tables, training coordinates, graph caches and many
-full-study model binaries are not supplied in this distribution.
+Use `git ls-files` to see which files come with the GitHub checkout. In
+`distribution/study_asset_availability.json`, `included: true` means the
+file was supplied in the review bundle. The README’s
+[Zenodo download guide](README.md#download-the-study-data-from-zenodo) lists
+the archive parts containing the processed benchmark tables, original split
+assignments, and saved models.
 
-The study scripts retain frozen-cohort, directory, source-integrity and
-one-time-execution checks. Installation does not relax them or submit jobs.
-A full study reproduction requires the corresponding authorized inputs,
-complete assets and documented frozen layout; changing directory checks just
-to obtain a passing test is not part of this distribution. The standalone
-web predictor has no such external study-data requirement.
+To run the local predictor, download the ten predictor checkpoints. To
+repeat training, obtain the source data and arrange the inputs as described
+in `SOURCE_INPUTS.md`. The training scripts check the input files and cohort
+assignments. Analyses that require licensed CSD files or extracted CSD
+coordinates require separate access to those data.
