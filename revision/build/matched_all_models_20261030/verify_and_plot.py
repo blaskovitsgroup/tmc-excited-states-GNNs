@@ -19,7 +19,30 @@ for key,row in rows.items():
         err=abs(total[:,j]-target[:,j]);state=np.sum(err,axis=0)/7424
         assert np.allclose(state,row['solvents'][env]['per_state_mae_eV'],rtol=0,atol=1e-12)
         assert abs(float(sum(np.sum(err,axis=1))/(7424*30))-row['solvents'][env]['all30_mae_eV'])<1e-12
-saved=json.loads((a/'presentation_data.json').read_text())['energy'];metrics=[json.loads((r/f'revision/results/generalization_evaluation/task_{k:03}/metrics.json').read_text()) for k in range(65,71)]
+saved=json.loads((a/'presentation_data.json').read_text())['energy']
+curve_models = [
+    (65, 'painn_3d', 'PaiNN'),
+    (66, 'graph_baseline_matched_capacity', 'Connectivity'),
+    (67, 'graph_unatq_matched_capacity', 'u-NatQ'),
+    (68, 'graph_dnatq_matched_capacity', 'd-NatQ'),
+    (69, 'descriptor_geometry', 'XGB (295)'),
+    (70, 'descriptor_structure_nbo_gs', 'XGB (2,487)'),
+]
+metrics = []
+curve_labels = []
+for task_id, condition, label in curve_models:
+    directory = r / f'revision/results/generalization_evaluation/task_{task_id:03}'
+    run = json.loads((directory / 'run.json').read_text())
+    if run['condition'] != condition or run['task_id'] != task_id:
+        raise ValueError(f'{label}: expected task {task_id} for {condition} in {directory}')
+    metric_file = directory / 'metrics.json'
+    content = metric_file.read_bytes()
+    if hashlib.sha256(content).hexdigest() != run['output_sha256']['metrics.json']:
+        raise ValueError(f'{label}: metrics do not match the run record in {directory}')
+    metrics.append(json.loads(content))
+    curve_labels.append(label)
+curve_labels.append('SchNet')  # Scored separately from the named schnet_3d prediction archive.
+
 anchor_difference=rows['painn_3d']['solvents']['acetone']['all30_mae_eV']-metrics[0]['continuous']['energy']['solvents']['acetone']['pooled']['mae']
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':12,'axes.labelsize':12,'xtick.labelsize':11,'ytick.labelsize':11,'legend.fontsize':10.5,'pdf.fonttype':42,'axes.linewidth':1,'legend.frameon':False})
 labels=['XGBoost (9)','XGBoost (295)','XGBoost (2,487)','Connectivity Graph','u-NatQ','d-NatQ','SchNet','PaiNN','PaiNN + Connectivity','PaiNN + u-NatQ','PaiNN + d-NatQ'];keys=['xgboost_descriptors',None,None,None,None,None,'schnet_3d','painn_3d','painn_baseline_fusion','painn_unatq_fusion','painn_dnatq_fusion']
@@ -38,7 +61,7 @@ fig,ax=plt.subplots(figsize=(4.,5.8))
 for k in range(7):
     y=metrics[k]['continuous']['energy']['solvents']['acetone']['by_output'] if k<6 else None
     values=[x['mae'] for x in y] if y else rows['schnet_3d']['solvents']['acetone']['per_state_mae_eV']
-    ax.plot(range(1,31),values,label=['PaiNN','Connectivity','u-NatQ','d-NatQ','XGB (295)','XGB (2,487)','SchNet'][k],color=['#377EB8','#1B9E77','#1B9E77','#1B9E77','#D95F02','#D95F02','#377EB8'][k],lw=1.35,marker=['D','o','s','^','o','s','^'][k],linestyle=['-','-',':','--','--','-',':'][k],markersize=3,markeredgecolor='black',markeredgewidth=.3)
+    ax.plot(range(1,31),values,label=curve_labels[k],color=['#377EB8','#1B9E77','#1B9E77','#1B9E77','#D95F02','#D95F02','#377EB8'][k],lw=1.35,marker=['D','o','s','^','o','s','^'][k],linestyle=['-','-',':','--','--','-',':'][k],markersize=3,markeredgecolor='black',markeredgewidth=.3)
 ax.set(xlabel='Singlet State Index',ylabel=r'$\Delta E$ MAE (eV, Acetone)',xlim=(1,30));ax.set_xticks([1,5,10,15,20,25,30]);ax.legend(fontsize=7.3,ncol=2,loc='lower center',bbox_to_anchor=(.5,1.005),columnspacing=.7);fig.subplots_adjust(left=.22,right=.97,bottom=.12,top=.78);fig.savefig(a/'states.pdf');plt.close(fig)
 p=anchor['energy_prediction'].mean(0)[:,1].ravel();t=anchor['energy_target'][:,1].ravel();mae=float(abs(p-t).mean());r2=1-float(np.sum((p-t)**2)/np.sum((t-t.mean())**2))
 fig,ax=plt.subplots(figsize=(4.6,4.0));density=ax.hexbin(t,p,gridsize=120,bins='log',cmap='viridis',mincnt=1,linewidths=0);ax.plot([.5,8],[.5,8],'--',color='white',lw=1.3);ax.set(xlim=(.5,8),ylim=(.5,8),aspect='equal',xlabel=r'TD-DFT $\Delta E$ (eV, Acetone)',ylabel=r'PaiNN $\Delta E$ (eV, Acetone)');ax.text(.04,.96,f'MAE = {mae:.3f}\n$R^2$ = {r2:.3f}',transform=ax.transAxes,va='top',fontsize=10.5,bbox={'facecolor':'white','edgecolor':'#666666','alpha':.9,'boxstyle':'round,pad=0.25','linewidth':.7});fig.colorbar(density,ax=ax);fig.tight_layout();fig.savefig(a/'parity_matched.pdf');plt.close(fig)
