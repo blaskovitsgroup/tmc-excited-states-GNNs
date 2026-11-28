@@ -85,10 +85,10 @@ tested environment, not a portable CUDA installation recipe.
 
 ## Download
 
-Clone the manuscript branch. From the repository root, use Python 3.11 to download the files needed for prediction, benchmark scoring, or viewing the published figures from [Zenodo](https://doi.org/10.5281/zenodo.24474362). On Windows, `py -3.11` can be used in place of `python`.
+Clone the repository. From the repository root, use Python 3.11 to download the files needed for prediction, benchmark scoring, or viewing the published figures from [Zenodo](https://doi.org/10.5281/zenodo.24474362). On Windows, `py -3.11` can be used in place of `python`.
 
 ```sh
-git clone --branch manuscript-revision https://github.com/blaskovitsgroup/tmc-excited-states-GNNs.git
+git clone https://github.com/blaskovitsgroup/tmc-excited-states-GNNs.git
 cd tmc-excited-states-GNNs
 python tools/fetch_zenodo.py predictor
 ```
